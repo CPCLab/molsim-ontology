@@ -2297,7 +2297,7 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000504 "A relation that links a c
 AnnotationAssertion(rdfs:label obo:MOLSIM_000504 "has molecular dynamics suite utility"@en)
 SubObjectPropertyOf(obo:MOLSIM_000504 owl:topObjectProperty)
 ObjectPropertyDomain(obo:MOLSIM_000504 obo:MOLSIM_000000)
-ObjectPropertyRange(obo:MOLSIM_000504 obo:MOLSIM_000001)
+ObjectPropertyRange(obo:MOLSIM_000504 obo:IAO_0000010)
 
 # Object Property: obo:MOLSIM_000507 (has alignment tool)
 
@@ -2305,7 +2305,7 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000507 "A relation that links a s
 AnnotationAssertion(rdfs:label obo:MOLSIM_000507 "has alignment tool"@en)
 SubObjectPropertyOf(obo:MOLSIM_000507 owl:topObjectProperty)
 ObjectPropertyDomain(obo:MOLSIM_000507 obo:MOLSIM_000004)
-ObjectPropertyRange(obo:MOLSIM_000507 obo:MOLSIM_000001)
+ObjectPropertyRange(obo:MOLSIM_000507 obo:IAO_0000010)
 
 # Object Property: obo:MOLSIM_000508 (has protein structure source)
 
@@ -3018,8 +3018,11 @@ SubClassOf(obo:MOLSIM_000000 ObjectSomeValuesFrom(obo:RO_0002233 obo:MOLSIM_0018
 
 # Class: obo:MOLSIM_000001 (software)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000001 "A set of instructions and data that a computer follows to carry out a task. In molecular simulation it covers everything from a program that runs a simulation to a small script that converts one file format into another. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_000001 "software"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000001 "OBSOLETE. A set of instructions and data that a computer follows to carry out a task. In molecular simulation it covers everything from a program that runs a simulation to a small script that converts one file format into another."@en)
+AnnotationAssertion(obo:IAO_0100001 obo:MOLSIM_000001 obo:IAO_0000010)
+AnnotationAssertion(owl:deprecated obo:MOLSIM_000001 "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:comment obo:MOLSIM_000001 "Retired 2026-11-30 in favour of IAO:0000010 software, the same concept in the Information Artifact Ontology. Its 10 child classes moved under the IAO class, and the 3 properties that pointed at it now point at the IAO class.")
+AnnotationAssertion(rdfs:label obo:MOLSIM_000001 "obsolete software"@en)
 
 # Class: obo:MOLSIM_000002 (preparation)
 
@@ -3259,8 +3262,11 @@ SubClassOf(obo:MOLSIM_000036 obo:MOLSIM_000032)
 
 # Class: obo:MOLSIM_000037 (algorithm)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000037 "A well-defined sequence of steps or rules designed to perform a specific task or solve a particular problem. In computational science, algorithms provide the precise instructions a computer follows to reach a desired result, such as simulating molecular motion or analyzing data. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_000037 "algorithm"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000037 "OBSOLETE. A well-defined sequence of steps or rules designed to perform a specific task or solve a particular problem. In computational science, algorithms provide the precise instructions a computer follows to reach a desired result, such as simulating molecular motion or analyzing data."@en)
+AnnotationAssertion(obo:IAO_0100001 obo:MOLSIM_000037 obo:IAO_0000064)
+AnnotationAssertion(owl:deprecated obo:MOLSIM_000037 "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:comment obo:MOLSIM_000037 "Retired 2026-11-30 in favour of IAO:0000064 algorithm, the same concept in the Information Artifact Ontology. Its 16 child classes moved under the IAO class.")
+AnnotationAssertion(rdfs:label obo:MOLSIM_000037 "obsolete algorithm"@en)
 
 # Class: obo:MOLSIM_000038 (thermostat algorithm)
 
@@ -3344,7 +3350,7 @@ SubClassOf(obo:MOLSIM_000048 obo:MOLSIM_000038)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000049 "An algorithm used in molecular dynamics simulations to fix certain geometric parameters, most commonly bond lengths involving light atoms like hydrogen. By constraining these fast vibrations, longer simulation time steps can be used, significantly speeding up the simulation while having minimal impact on slower, large-scale motions. These algorithms iteratively adjust particle positions or use analytical solutions to satisfy the constraint conditions. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000049 "constraint algorithm"@en)
-SubClassOf(obo:MOLSIM_000049 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000049 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000050 (SHAKE algorithm)
 
@@ -3504,7 +3510,7 @@ SubClassOf(obo:MOLSIM_000073 obo:MOLSIM_000068)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000074 "An algorithm used to quantify the degree of resemblance between two objects, often molecules represented by chemical fingerprints or structural features, or between simulation data like conformations or trajectories. These methods employ various mathematical formulas (metrics or coefficients) to compute a numerical score indicating similarity or distance. They are widely used in cheminformatics, drug discovery, and simulation analysis. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000074 "similarity calculation algorithm"@en)
-SubClassOf(obo:MOLSIM_000074 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000074 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000075 (Tanimoto similarity algorithm)
 
@@ -3592,7 +3598,7 @@ SubClassOf(obo:MOLSIM_000086 obo:MOLSIM_000074)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000087 "An algorithm designed to find the best path or connection between states or nodes according to some defined criteria, such as minimum cost, shortest distance, or maximum flow. These algorithms are used in various contexts, including finding minimum energy pathways for reactions, constructing minimum spanning trees for clustering, optimizing network routes, or solving complex search problems. They employ different strategies ranging from exact graph traversals to heuristic searches. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000087 "optimal transformation path algorithm"@en)
-SubClassOf(obo:MOLSIM_000087 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000087 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000088 (Kruskal's algorithm)
 
@@ -3624,7 +3630,7 @@ SubClassOf(obo:MOLSIM_000091 obo:MOLSIM_000087)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000092 "An algorithm that answers a question about a point by looking at whichever recorded points lie closest to it. It is used to classify, to cluster, and to build lists of which atoms are near enough to interact. It makes no assumption about the shape of the data, only that closeness is meaningful. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000092 "nearest neighbor algorithm"@en)
-SubClassOf(obo:MOLSIM_000092 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000092 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000093 (genetic algorithm)
 
@@ -4058,13 +4064,13 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000157 "A reusable software platf
 AnnotationAssertion(dcterms:source obo:MOLSIM_000157 <https://doi.org/10.1002/jcc>)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000157 "framework"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000157 "simulation framework"@en)
-SubClassOf(obo:MOLSIM_000157 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000157 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000158 (simulation and modeling software)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000158 "A software program that builds or runs a computational model of a physical system, such as a simulation engine or a modelling and setup tool. What separates it from other software is that its subject is a model of something real. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000158 "simulation and modeling software"@en)
-SubClassOf(obo:MOLSIM_000158 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000158 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000159 (mdcrd format)
 
@@ -4098,21 +4104,21 @@ SubClassOf(obo:MOLSIM_000162 obo:MOLSIM_001850)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000163 "A software program that turns data into images, either as interactive 3-dimensional views of molecular structures, surfaces, densities and trajectories, or as plots and graphs of numerical results. It lets a person look at a system or a result rather than only measure it. Many faults in a prepared system, such as a molecule sitting half outside its box, are obvious on sight and invisible to any numerical check. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000163 "visualization tool"@en)
-SubClassOf(obo:MOLSIM_000163 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000163 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000164 (analysis tool)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000164 "Software designed to process raw data generated from biomolecular simulations (like trajectories, energy files) to calculate specific quantitative properties and extract meaningful insights. Analysis tools implement algorithms for calculating metrics like RMSD, RMSF, radius of gyration, hydrogen bonds, interaction energies, principal components (PCA), free energy estimations (MM/PBSA), clustering, etc. Examples include cpptraj (AmberTools), GROMACS analysis utilities, MDAnalysis (Python library), and specialized scripts or programs."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000164 "analysis tool"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000164 orcid:0000-0002-8291-8071)
-SubClassOf(obo:MOLSIM_000164 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000164 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000165 (data processing tool)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000165 "A tool focused on manipulating, converting, filtering, or extracting information from data files. This can involve tasks like converting file formats, extracting specific columns or frames, merging datasets, calculating simple statistics, or preparing data for input into other analysis or visualization tools."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000165 "data processing tool"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000165 orcid:0000-0002-8291-8071)
-SubClassOf(obo:MOLSIM_000165 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000165 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000166 (file conversion tool)
 
@@ -4144,13 +4150,13 @@ SubClassOf(obo:MOLSIM_000169 obo:MOLSIM_001802)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000170 "A reusable part of a larger software system that provides a defined set of functions to whatever calls it. Unlike a program, it is not run on its own; it is built into something else. A library that reads a file format is the usual example. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000170 "software component"@en)
-SubClassOf(obo:MOLSIM_000170 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000170 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000171 (software development and management tool)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000171 "A software program that helps in writing, building, installing, testing or maintaining other software, rather than in doing any science itself. Examples are compilers, build systems, package managers and version control systems. A simulation result can depend on which versions of these tools produced the software that computed it. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000171 "software development and management tool"@en)
-SubClassOf(obo:MOLSIM_000171 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000171 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000172 (topology and parameterization tool)
 
@@ -4699,7 +4705,7 @@ SubClassOf(obo:MOLSIM_000252 obo:MOLSIM_000251)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000253 "An algorithm used in data analysis to group a set of objects (e.g., molecular conformations, data points) such that objects in the same group (cluster) are more similar to each other than to those in other groups. Clustering algorithms use various criteria and methods (e.g., distance-based, density-based, hierarchical) to identify inherent structures or patterns within unlabeled data. They are essential tools for exploring and understanding complex datasets. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000253 "clustering algorithm"@en)
-SubClassOf(obo:MOLSIM_000253 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000253 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000254 (hierarchical agglomerative bottom-up algorithm)
 
@@ -5057,7 +5063,7 @@ SubClassOf(obo:MOLSIM_000306 obo:MOLSIM_000164)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000307 "A free software environment and programming language for statistical computing and graphics. Users worldwide contribute packages to it, covering most areas of statistics, data visualization and data science. In simulation analysis it is used to plot results such as energy or root mean square deviation time series, to run statistical tests on sampled properties and to cluster conformations. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000307 "R"@en)
 SubClassOf(obo:MOLSIM_000307 obo:MOLSIM_000306)
-SubClassOf(obo:MOLSIM_000307 obo:MOLSIM_001659)
+SubClassOf(obo:MOLSIM_000307 obo:IAO_0000025)
 
 # Class: obo:MOLSIM_000308 (simulation method)
 
@@ -5569,7 +5575,7 @@ SubClassOf(obo:MOLSIM_000381 obo:MOLSIM_000038)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000382 "An algorithm that governs how a molecular simulation advances in time and how its physical conditions are held steady. It covers the integrator that moves the atoms forward in time, the methods that compute the forces and share the work between processors, and the thermostats and barostats that keep temperature and pressure at their targets. The integrator, thermostat and barostat together determine which ensemble, that is which set of fixed conditions such as constant temperature, the simulation samples. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000382 "simulation control algorithm"@en)
-SubClassOf(obo:MOLSIM_000382 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000382 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000383 (mathematical analysis)
 
@@ -5739,7 +5745,7 @@ SubClassOf(obo:MOLSIM_000406 obo:MOLSIM_000856)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000407 "An algorithm that searches for the input values that give the lowest or highest value of a given function. In molecular simulation the function is often an energy and the inputs are atomic positions, as in energy minimization, but it can also be the error of a fit to data or the energy of an electronic structure calculation. Many such algorithms find only the nearest minimum, not the lowest one overall. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000407 "optimization algorithm"@en)
-SubClassOf(obo:MOLSIM_000407 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000407 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000408 (energy minimization algorithm)
 
@@ -5921,8 +5927,11 @@ SubClassOf(obo:MOLSIM_000435 obo:MOLSIM_000843)
 
 # Class: obo:MOLSIM_000436 (data format)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000436 "A defined set of rules and conventions for how data are laid out, structured and encoded, most often within a computer file. In molecular simulation, separate formats exist for structures, topologies, trajectories, input settings and results, and a program can read only the formats it was written to handle. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_000436 "data format"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000436 "OBSOLETE. A defined set of rules and conventions for how data are laid out, structured and encoded, most often within a computer file. In molecular simulation, separate formats exist for structures, topologies, trajectories, input settings and results, and a program can read only the formats it was written to handle."@en)
+AnnotationAssertion(obo:IAO_0100001 obo:MOLSIM_000436 obo:IAO_0000098)
+AnnotationAssertion(owl:deprecated obo:MOLSIM_000436 "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:comment obo:MOLSIM_000436 "Retired 2026-11-30 in favour of IAO:0000098 data format specification, the same concept in the Information Artifact Ontology. Its 6 child classes moved under the IAO class, and the 2 properties that pointed at it now point at the IAO class.")
+AnnotationAssertion(rdfs:label obo:MOLSIM_000436 "obsolete data format"@en)
 
 # Class: obo:MOLSIM_000437 (simulation input format)
 
@@ -5950,7 +5959,7 @@ SubClassOf(obo:MOLSIM_000439 obo:MOLSIM_001085)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000440 "A category of data formats for files containing information derived from Nuclear Magnetic Resonance (NMR) experiments. These formats are used to store and exchange experimental data, such as structural restraints, that can be used in simulations."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000440 "NMR data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000440 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_000440 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_000440 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_000441 (simulation state format)
 
@@ -5996,6 +6005,7 @@ SubClassOf(obo:MOLSIM_000446 obo:MOLSIM_001088)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000447 "A name, code or label assigned to an entity, a data record or a concept that distinguishes it unambiguously from others within a given context. Accession numbers in databases, chain letters in a protein structure and atom names in a topology are all examples. Identifiers are what let a piece of information be referred to, retrieved and linked reliably. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000447 "identifier"@en)
+SubClassOf(obo:MOLSIM_000447 obo:IAO_0000030)
 
 # Class: obo:MOLSIM_000448 (protein database ID)
 
@@ -6321,8 +6331,9 @@ SubClassOf(obo:MOLSIM_000493 obo:MOLSIM_002041)
 
 # Class: obo:MOLSIM_000494 (minimization)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000494 "A simulation preparation stage in which the atomic coordinates of a molecular system are adjusted to reach a nearby minimum of the potential energy, removing clashes between atoms and strain from the initial model. It uses energy minimization algorithms, such as steepest descent or conjugate gradient, which reduce the forces on the atoms step by step until a convergence criterion is met. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_000494 "minimization"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000494 "A simulation preparation stage in which the atomic coordinates of a molecular system are adjusted to reach a nearby minimum of the potential energy, removing clashes between atoms and strain from the initial model. It uses algorithms such as steepest descent or conjugate gradient, which reduce the forces on the atoms step by step until a convergence criterion is met. (UNVERIFIED)"@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000494 "minimization"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_000494 "energy minimization"@en)
 SubClassOf(obo:MOLSIM_000494 obo:MOLSIM_000002)
 
 # Class: obo:MOLSIM_000495 (parse radii)
@@ -6897,7 +6908,7 @@ SubClassOf(obo:MOLSIM_000589 obo:MOLSIM_000588)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000590 "A category for file formats designed to store numerical data in a specific structure that is easily parsed and read by graphing or plotting software (e.g., Grace, Gnuplot). These are structured data files typically containing columns of numbers and plotting directives."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000590 "plot data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000590 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_000590 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_000590 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_000591 (agr format)
 
@@ -9009,20 +9020,20 @@ SubClassOf(obo:MOLSIM_000907 obo:MOLSIM_001088)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000908 "Sequence formats are standardized ways to represent the primary structure of biological macromolecules, such as the order of amino acids in a protein or nucleotides in DNA/RNA, using strings of characters. These formats usually include a header line providing an identifier and description, followed by the sequence itself using standard codes (e.g., one-letter codes). They are fundamental in bioinformatics for storing and exchanging sequence data."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000908 "sequence data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000908 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_000908 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_000908 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_000909 (volumetric data format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000909 "A data format that stores a property varying continuously through 3-dimensional space, such as electron density or electrostatic potential, as values on a regular grid of points. A file in one of these formats states the grid's origin, its dimensions and its spacing, then lists a value for each point. They are used to visualize and analyse spatial distributions from simulation or from experiment. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000909 "volumetric data format"@en)
-SubClassOf(obo:MOLSIM_000909 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_000909 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_000910 (general data format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000910 "General data formats are versatile, often standardized ways to structure and exchange data that are not tied to a specific application domain like molecular simulation. Formats like XML or JSON use tags or key-value pairs to create hierarchical and self-describing data structures. They are sometimes employed in simulation contexts for storing metadata, configuration, or for facilitating data exchange between different tools."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000910 "general data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000910 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_000910 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_000910 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_000911 (analysis script)
 
@@ -9870,7 +9881,7 @@ SubClassOf(obo:MOLSIM_001084 obo:MOLSIM_001075)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001085 "A category for file formats designed to store information about molecules, such as their structure, movement, or the forces governing them. These formats provide standardized ways to represent molecular systems for use in computational chemistry and biology software. This class includes formats for atomic coordinates, trajectories, and force field parameters."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001085 "molecular data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001085 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_001085 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_001085 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_001086 (prep (internal) format)
 
@@ -11058,6 +11069,7 @@ SubClassOf(obo:MOLSIM_001291 obo:MOLSIM_001290)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001292 "A quantitative or qualitative output data item generated by a simulation or analysis process. It represents the actual measured state, derived metric, or calculated result of the system (e.g., instantaneous potential energy, calculated RMSD, assigned cluster IDs). (UNVERIFIED)"@en)
 AnnotationAssertion(obo:IAO_0000116 obo:MOLSIM_001292 "MOLSIM has no class for a statistic of a quantity, such as mean temperature or average density. Record a statistic as a value with 2 types: the MOLSIM class for the quantity, for example temperature, and the STATO class for the statistic, for example sample mean (STATO:0000401). The page Writing data with MOLSIM terms in the MOLSIM documentation shows an example."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001292 "computed observable"@en)
+SubClassOf(obo:MOLSIM_001292 obo:IAO_0000027)
 
 # Class: obo:MOLSIM_001293 (thermodynamic property)
 
@@ -13529,16 +13541,18 @@ SubClassOf(obo:MOLSIM_001658 obo:MOLSIM_000259)
 
 # Class: obo:MOLSIM_001659 (programming language)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001659 "A formal system of instructions and syntax rules in which computer programs are written. Which one a tool is written in affects how fast it runs and how easily it can be changed or extended. Reproducing a computational result may require the same language version. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_001659 "programming language"@en)
-SubClassOf(obo:MOLSIM_001659 obo:MOLSIM_000001)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001659 "OBSOLETE. A formal system of instructions and syntax rules in which computer programs are written. Which one a tool is written in affects how fast it runs and how easily it can be changed or extended. Reproducing a computational result may require the same language version."@en)
+AnnotationAssertion(obo:IAO_0100001 obo:MOLSIM_001659 obo:IAO_0000025)
+AnnotationAssertion(owl:deprecated obo:MOLSIM_001659 "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:comment obo:MOLSIM_001659 "Retired 2026-11-30 in favour of IAO:0000025 programming language, the same concept in the Information Artifact Ontology, as decided on 2026-07-29. Its 2 child classes, R and NAB, moved under the IAO class.")
+AnnotationAssertion(rdfs:label obo:MOLSIM_001659 "obsolete programming language"@en)
 
 # Class: obo:MOLSIM_001660 (NAB)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001660 "NAB, or Nucleic Acid Builder, is a specialized programming language designed specifically for the purpose of constructing and manipulating three-dimensional models of nucleic acids and proteins. For experts, NAB provides a powerful and scriptable way to build complex or non-standard biomolecular structures that would be difficult to create with standard graphical tools. Originally distributed with the AmberTools software suite, it is now only available from an independent GitHub repository."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001660 "NAB"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001660 orcid:0000-0002-8291-8071)
-SubClassOf(obo:MOLSIM_001660 obo:MOLSIM_001659)
+SubClassOf(obo:MOLSIM_001660 obo:IAO_0000025)
 
 # Class: obo:MOLSIM_001661 (FE-ToolKit)
 
@@ -13563,7 +13577,7 @@ SubClassOf(obo:MOLSIM_001663 obo:MOLSIM_001961)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001664 "A collection of separate programs distributed and installed together, sharing file formats and conventions so that the output of one is directly usable by the next. AmberTools and GROMACS are examples. The distinction from a single program matters, because a suite's name is often used loosely for the one program in it that a study actually ran. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001664 "software suite"@en)
-SubClassOf(obo:MOLSIM_001664 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_001664 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_001665 (MoFT)
 
@@ -13605,7 +13619,7 @@ SubClassOf(obo:MOLSIM_001670 obo:MOLSIM_000160)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001671 "A software service, reached through a web browser, that runs a computational tool or searches a database on the user's behalf and returns the result. Nothing is installed locally, so people can use methods they could not otherwise run. The cost is that the input leaves the user's machine, and the exact software version used may not be recorded. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001671 "web server"@en)
-SubClassOf(obo:MOLSIM_001671 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_001671 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_001672 (GLYCAM-Web)
 
@@ -13721,7 +13735,7 @@ SubClassOf(obo:MOLSIM_001687 obo:MOLSIM_000296)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001688 "An algorithm that computes an approximate solution to a mathematical equation or a system of equations that has no exact formula for its solution or is too large to solve directly. Many such solvers improve a trial solution step by step until it is accurate enough. Examples are the conjugate gradient methods used to solve the large systems of linear equations that arise in implicit solvent models such as the Poisson-Boltzmann equation. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001688 "numerical solver algorithm"@en)
-SubClassOf(obo:MOLSIM_001688 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001688 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001689 (biconjugate gradient solver algorithm)
 
@@ -13758,7 +13772,7 @@ SubClassOf(obo:MOLSIM_001693 obo:MOLSIM_001688)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001694 "An algorithm that computes the approximate value of a definite integral from values sampled at discrete points. It is used wherever the function being integrated is known only at the points where it was measured or computed. The free energy of a thermodynamic integration calculation is obtained this way. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001694 "numerical integration algorithm"@en)
-SubClassOf(obo:MOLSIM_001694 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001694 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001695 (Lebedev quadrature algorithm)
 
@@ -13770,7 +13784,7 @@ SubClassOf(obo:MOLSIM_001695 obo:MOLSIM_001694)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001696 "An algorithm that computes a property or finds a pattern in raw simulation data. It is the concrete procedure an analysis method is carried out by, as distinct from the idea of the method itself. Two programs implementing the same method can use different algorithms and give slightly different numbers. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001696 "analysis algorithm"@en)
-SubClassOf(obo:MOLSIM_001696 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001696 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001697 (signal processing algorithm)
 
@@ -13794,7 +13808,7 @@ SubClassOf(obo:MOLSIM_001699 obo:MOLSIM_001694)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001700 "An algorithm designed to produce a sequence of numbers that shows no discernible pattern and so appears to be random. In computational science, such generators supply the element of chance that stochastic simulation methods need. In simulation these are pseudo-random generators, which compute the sequence from a starting value called a seed, and they supply the random numbers used by stochastic thermostats and Monte Carlo methods. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001700 "random number generator algorithm"@en)
-SubClassOf(obo:MOLSIM_001700 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001700 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001701 (Marsaglia random number generator algorithm)
 
@@ -13967,7 +13981,7 @@ SubClassOf(obo:MOLSIM_001727 obo:MOLSIM_001726)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001728 "An algorithm that approximately solves the equations of quantum mechanics for a molecular system, to obtain how its electrons are distributed and the energy of that arrangement. The equations can be solved exactly in closed form only for systems with a single electron, so practical methods each make an approximation. Methods differ in which approximation they make and in how much computing time they need. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001728 "quantum mechanics algorithm"@en)
-SubClassOf(obo:MOLSIM_001728 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001728 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001729 (divide and conquer algorithm)
 
@@ -14048,7 +14062,7 @@ SubClassOf(obo:MOLSIM_001739 obo:MOLSIM_000408)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001740 "An enhanced sampling algorithm is a computational procedure that modifies a standard simulation to accelerate the exploration of a molecule's possible states or to observe rare events. These algorithms are designed to overcome the high energy barriers that can trap a simulation in a single state for a long time."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001740 "enhanced sampling algorithm"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001740 orcid:0009-0007-1391-4986)
-SubClassOf(obo:MOLSIM_001740 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001740 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001741 (multiple-walkers algorithm)
 
@@ -14463,7 +14477,7 @@ SubClassOf(obo:MOLSIM_001801 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001802 "A program written in a language that is interpreted as it runs rather than compiled first, used to drive a sequence of steps automatically. Being interpreted makes it quick to change and slow to execute, which suits work that is mostly waiting on other programs. Most of the workflow around a simulation is scripts rather than compiled code. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001802 "script"@en)
-SubClassOf(obo:MOLSIM_001802 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_001802 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_001803 (interaction energy)
 
@@ -15671,7 +15685,7 @@ SubClassOf(obo:MOLSIM_001978 obo:MOLSIM_001566)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001979 "A parallel computing method that divides the simulation box into regions and gives each to a different processor, which handles the atoms currently inside it. Because interactions are short-ranged, a processor mostly needs data from its own region and its immediate neighbours. It is what allows a single simulation to use hundreds of processors at once. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001979 "domain decomposition algorithm"@en)
-SubClassOf(obo:MOLSIM_001979 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001979 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001980 (GROMOS force field)
 
@@ -15715,7 +15729,7 @@ SubClassOf(obo:MOLSIM_001985 obo:MOLSIM_000014)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001986 "An algorithm for systems with periodic boundary conditions in which, for short-range interactions, each particle interacts only with the nearest copy of every other particle, whether that copy is in the simulation box itself or in a neighboring periodic image. It keeps the number of interacting pairs finite in a system that repeats without end. It requires the cutoff radius to be less than half the shortest box vector, so that no particle interacts with 2 copies of the same particle or with its own image. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001986 "minimum image convention"@en)
-SubClassOf(obo:MOLSIM_001986 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001986 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001987 (minimum distance)
 
@@ -16230,7 +16244,7 @@ SubClassOf(obo:MOLSIM_002062 obo:MOLSIM_001088)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002063 "A sampling algorithm that proposes a random change to a system, always accepts it if the energy falls, and otherwise accepts it with probability exp(-ΔE/kT), where ΔE is the energy rise, k the Boltzmann constant and T the temperature. Repeating this generates configurations in the right proportions for the temperature, without ever computing a force. It samples equilibrium properties correctly but says nothing about how fast anything happens. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002063 "metropolis Monte Carlo"@en)
-SubClassOf(obo:MOLSIM_002063 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_002063 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_002064 (mdrun)
 
@@ -17366,7 +17380,7 @@ Declaration(ObjectProperty(obo:MOLSIM_002172))
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002172 "A relation that links a data format to the specific convention or schema variant that a file follows. One named format often covers several incompatible layouts, so naming the format alone does not say how to read a file. The convention is what a reader has to match. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002172 "has format convention"@en)
 SubObjectPropertyOf(obo:MOLSIM_002172 owl:topObjectProperty)
-ObjectPropertyDomain(obo:MOLSIM_002172 obo:MOLSIM_000436)
+ObjectPropertyDomain(obo:MOLSIM_002172 obo:IAO_0000098)
 ObjectPropertyRange(obo:MOLSIM_002172 obo:MOLSIM_002161)
 
 # Object Property: obo:MOLSIM_002173 (has restraint mask)
@@ -17682,7 +17696,7 @@ Declaration(ObjectProperty(obo:MOLSIM_002307))
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002307 "A relation that links a data file, such as a trajectory or a coordinate file, to the data format it is written in. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002307 "has data format"@en)
 SubObjectPropertyOf(obo:MOLSIM_002307 owl:topObjectProperty)
-ObjectPropertyRange(obo:MOLSIM_002307 obo:MOLSIM_000436)
+ObjectPropertyRange(obo:MOLSIM_002307 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_002308 (temperature schedule)
 
@@ -18370,7 +18384,7 @@ Declaration(DataProperty(obo:MOLSIM_002231))
 AnnotationAssertion(rdfs:label obo:MOLSIM_002231 "software version"@en)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002231 "A relation that records the version number of a piece of software, such as an MD engine, the program that runs the simulation (for example, version 2024.1). Recording the version helps make a simulation reproducible, because software behaviour can change between versions. (UNVERIFIED)"@en)
 SubDataPropertyOf(obo:MOLSIM_002231 owl:topDataProperty)
-DataPropertyDomain(obo:MOLSIM_002231 obo:MOLSIM_000001)
+DataPropertyDomain(obo:MOLSIM_002231 obo:IAO_0000010)
 DataPropertyRange(obo:MOLSIM_002231 xsd:string)
 
 # Class: obo:MOLSIM_002232 (compiler)
