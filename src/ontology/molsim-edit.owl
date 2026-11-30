@@ -3259,8 +3259,11 @@ SubClassOf(obo:MOLSIM_000036 obo:MOLSIM_000032)
 
 # Class: obo:MOLSIM_000037 (algorithm)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000037 "A well-defined sequence of steps or rules designed to perform a specific task or solve a particular problem. In computational science, algorithms provide the precise instructions a computer follows to reach a desired result, such as simulating molecular motion or analyzing data. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_000037 "algorithm"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000037 "OBSOLETE. A well-defined sequence of steps or rules designed to perform a specific task or solve a particular problem. In computational science, algorithms provide the precise instructions a computer follows to reach a desired result, such as simulating molecular motion or analyzing data."@en)
+AnnotationAssertion(obo:IAO_0100001 obo:MOLSIM_000037 obo:IAO_0000064)
+AnnotationAssertion(owl:deprecated obo:MOLSIM_000037 "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:comment obo:MOLSIM_000037 "Retired 2026-11-30 in favour of IAO:0000064 algorithm, the same concept in the Information Artifact Ontology. Its 16 child classes moved under the IAO class.")
+AnnotationAssertion(rdfs:label obo:MOLSIM_000037 "obsolete algorithm"@en)
 
 # Class: obo:MOLSIM_000038 (thermostat algorithm)
 
@@ -3344,7 +3347,7 @@ SubClassOf(obo:MOLSIM_000048 obo:MOLSIM_000038)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000049 "An algorithm used in molecular dynamics simulations to fix certain geometric parameters, most commonly bond lengths involving light atoms like hydrogen. By constraining these fast vibrations, longer simulation time steps can be used, significantly speeding up the simulation while having minimal impact on slower, large-scale motions. These algorithms iteratively adjust particle positions or use analytical solutions to satisfy the constraint conditions. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000049 "constraint algorithm"@en)
-SubClassOf(obo:MOLSIM_000049 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000049 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000050 (SHAKE algorithm)
 
@@ -3504,7 +3507,7 @@ SubClassOf(obo:MOLSIM_000073 obo:MOLSIM_000068)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000074 "An algorithm used to quantify the degree of resemblance between two objects, often molecules represented by chemical fingerprints or structural features, or between simulation data like conformations or trajectories. These methods employ various mathematical formulas (metrics or coefficients) to compute a numerical score indicating similarity or distance. They are widely used in cheminformatics, drug discovery, and simulation analysis. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000074 "similarity calculation algorithm"@en)
-SubClassOf(obo:MOLSIM_000074 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000074 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000075 (Tanimoto similarity algorithm)
 
@@ -3592,7 +3595,7 @@ SubClassOf(obo:MOLSIM_000086 obo:MOLSIM_000074)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000087 "An algorithm designed to find the best path or connection between states or nodes according to some defined criteria, such as minimum cost, shortest distance, or maximum flow. These algorithms are used in various contexts, including finding minimum energy pathways for reactions, constructing minimum spanning trees for clustering, optimizing network routes, or solving complex search problems. They employ different strategies ranging from exact graph traversals to heuristic searches. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000087 "optimal transformation path algorithm"@en)
-SubClassOf(obo:MOLSIM_000087 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000087 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000088 (Kruskal's algorithm)
 
@@ -3624,7 +3627,7 @@ SubClassOf(obo:MOLSIM_000091 obo:MOLSIM_000087)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000092 "An algorithm that answers a question about a point by looking at whichever recorded points lie closest to it. It is used to classify, to cluster, and to build lists of which atoms are near enough to interact. It makes no assumption about the shape of the data, only that closeness is meaningful. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000092 "nearest neighbor algorithm"@en)
-SubClassOf(obo:MOLSIM_000092 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000092 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000093 (genetic algorithm)
 
@@ -4699,7 +4702,7 @@ SubClassOf(obo:MOLSIM_000252 obo:MOLSIM_000251)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000253 "An algorithm used in data analysis to group a set of objects (e.g., molecular conformations, data points) such that objects in the same group (cluster) are more similar to each other than to those in other groups. Clustering algorithms use various criteria and methods (e.g., distance-based, density-based, hierarchical) to identify inherent structures or patterns within unlabeled data. They are essential tools for exploring and understanding complex datasets. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000253 "clustering algorithm"@en)
-SubClassOf(obo:MOLSIM_000253 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000253 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000254 (hierarchical agglomerative bottom-up algorithm)
 
@@ -5569,7 +5572,7 @@ SubClassOf(obo:MOLSIM_000381 obo:MOLSIM_000038)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000382 "An algorithm that governs how a molecular simulation advances in time and how its physical conditions are held steady. It covers the integrator that moves the atoms forward in time, the methods that compute the forces and share the work between processors, and the thermostats and barostats that keep temperature and pressure at their targets. The integrator, thermostat and barostat together determine which ensemble, that is which set of fixed conditions such as constant temperature, the simulation samples. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000382 "simulation control algorithm"@en)
-SubClassOf(obo:MOLSIM_000382 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000382 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000383 (mathematical analysis)
 
@@ -5739,7 +5742,7 @@ SubClassOf(obo:MOLSIM_000406 obo:MOLSIM_000856)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000407 "An algorithm that searches for the input values that give the lowest or highest value of a given function. In molecular simulation the function is often an energy and the inputs are atomic positions, as in energy minimization, but it can also be the error of a fit to data or the energy of an electronic structure calculation. Many such algorithms find only the nearest minimum, not the lowest one overall. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000407 "optimization algorithm"@en)
-SubClassOf(obo:MOLSIM_000407 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_000407 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000408 (energy minimization algorithm)
 
@@ -13724,7 +13727,7 @@ SubClassOf(obo:MOLSIM_001687 obo:MOLSIM_000296)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001688 "An algorithm that computes an approximate solution to a mathematical equation or a system of equations that has no exact formula for its solution or is too large to solve directly. Many such solvers improve a trial solution step by step until it is accurate enough. Examples are the conjugate gradient methods used to solve the large systems of linear equations that arise in implicit solvent models such as the Poisson-Boltzmann equation. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001688 "numerical solver algorithm"@en)
-SubClassOf(obo:MOLSIM_001688 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001688 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001689 (biconjugate gradient solver algorithm)
 
@@ -13761,7 +13764,7 @@ SubClassOf(obo:MOLSIM_001693 obo:MOLSIM_001688)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001694 "An algorithm that computes the approximate value of a definite integral from values sampled at discrete points. It is used wherever the function being integrated is known only at the points where it was measured or computed. The free energy of a thermodynamic integration calculation is obtained this way. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001694 "numerical integration algorithm"@en)
-SubClassOf(obo:MOLSIM_001694 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001694 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001695 (Lebedev quadrature algorithm)
 
@@ -13773,7 +13776,7 @@ SubClassOf(obo:MOLSIM_001695 obo:MOLSIM_001694)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001696 "An algorithm that computes a property or finds a pattern in raw simulation data. It is the concrete procedure an analysis method is carried out by, as distinct from the idea of the method itself. Two programs implementing the same method can use different algorithms and give slightly different numbers. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001696 "analysis algorithm"@en)
-SubClassOf(obo:MOLSIM_001696 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001696 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001697 (signal processing algorithm)
 
@@ -13797,7 +13800,7 @@ SubClassOf(obo:MOLSIM_001699 obo:MOLSIM_001694)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001700 "An algorithm designed to produce a sequence of numbers that shows no discernible pattern and so appears to be random. In computational science, such generators supply the element of chance that stochastic simulation methods need. In simulation these are pseudo-random generators, which compute the sequence from a starting value called a seed, and they supply the random numbers used by stochastic thermostats and Monte Carlo methods. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001700 "random number generator algorithm"@en)
-SubClassOf(obo:MOLSIM_001700 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001700 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001701 (Marsaglia random number generator algorithm)
 
@@ -13970,7 +13973,7 @@ SubClassOf(obo:MOLSIM_001727 obo:MOLSIM_001726)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001728 "An algorithm that approximately solves the equations of quantum mechanics for a molecular system, to obtain how its electrons are distributed and the energy of that arrangement. The equations can be solved exactly in closed form only for systems with a single electron, so practical methods each make an approximation. Methods differ in which approximation they make and in how much computing time they need. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001728 "quantum mechanics algorithm"@en)
-SubClassOf(obo:MOLSIM_001728 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001728 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001729 (divide and conquer algorithm)
 
@@ -14051,7 +14054,7 @@ SubClassOf(obo:MOLSIM_001739 obo:MOLSIM_000408)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001740 "An enhanced sampling algorithm is a computational procedure that modifies a standard simulation to accelerate the exploration of a molecule's possible states or to observe rare events. These algorithms are designed to overcome the high energy barriers that can trap a simulation in a single state for a long time."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001740 "enhanced sampling algorithm"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001740 orcid:0009-0007-1391-4986)
-SubClassOf(obo:MOLSIM_001740 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001740 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001741 (multiple-walkers algorithm)
 
@@ -15674,7 +15677,7 @@ SubClassOf(obo:MOLSIM_001978 obo:MOLSIM_001566)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001979 "A parallel computing method that divides the simulation box into regions and gives each to a different processor, which handles the atoms currently inside it. Because interactions are short-ranged, a processor mostly needs data from its own region and its immediate neighbours. It is what allows a single simulation to use hundreds of processors at once. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001979 "domain decomposition algorithm"@en)
-SubClassOf(obo:MOLSIM_001979 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001979 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001980 (GROMOS force field)
 
@@ -15718,7 +15721,7 @@ SubClassOf(obo:MOLSIM_001985 obo:MOLSIM_000014)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001986 "An algorithm for systems with periodic boundary conditions in which, for short-range interactions, each particle interacts only with the nearest copy of every other particle, whether that copy is in the simulation box itself or in a neighboring periodic image. It keeps the number of interacting pairs finite in a system that repeats without end. It requires the cutoff radius to be less than half the shortest box vector, so that no particle interacts with 2 copies of the same particle or with its own image. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001986 "minimum image convention"@en)
-SubClassOf(obo:MOLSIM_001986 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_001986 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_001987 (minimum distance)
 
@@ -16233,7 +16236,7 @@ SubClassOf(obo:MOLSIM_002062 obo:MOLSIM_001088)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002063 "A sampling algorithm that proposes a random change to a system, always accepts it if the energy falls, and otherwise accepts it with probability exp(-ΔE/kT), where ΔE is the energy rise, k the Boltzmann constant and T the temperature. Repeating this generates configurations in the right proportions for the temperature, without ever computing a force. It samples equilibrium properties correctly but says nothing about how fast anything happens. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002063 "metropolis Monte Carlo"@en)
-SubClassOf(obo:MOLSIM_002063 obo:MOLSIM_000037)
+SubClassOf(obo:MOLSIM_002063 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_002064 (mdrun)
 
