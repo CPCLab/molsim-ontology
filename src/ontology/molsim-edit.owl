@@ -4131,20 +4131,20 @@ SubClassOf(obo:MOLSIM_000166 obo:MOLSIM_000165)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000167 "A script specifically designed to automate a series of steps in a workflow that would otherwise need to be performed manually. In simulations, this could involve automatically setting up multiple simulation replicas, submitting jobs to a computing cluster, checking job status, and organizing output files, thereby reducing manual effort and potential errors. Workflow management systems often rely heavily on automation scripts. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000167 "automation script"@en)
-SubClassOf(obo:MOLSIM_000167 obo:MOLSIM_001802)
+SubClassOf(obo:MOLSIM_000167 obo:IAO_0000595)
 
 # Class: obo:MOLSIM_000168 (data analysis script)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000168 "A script written to perform specific analysis tasks on data generated from simulations, often going beyond the standard capabilities of packaged analysis tools or requiring custom calculations. Examples include scripts to calculate specific geometric parameters over time, parse log files for specific energy terms, perform advanced statistical analysis or time-series analysis on trajectory data, or generate data for custom plots."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000168 "data analysis script"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000168 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_000168 obo:MOLSIM_001802)
+SubClassOf(obo:MOLSIM_000168 obo:IAO_0000595)
 
 # Class: obo:MOLSIM_000169 (workflow script)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000169 "A script that defines and executes an entire sequence of computational tasks constituting a specific workflow, often involving multiple steps like data preparation, running simulations (potentially submitting to clusters), performing analysis, and summarizing results. These scripts orchestrate the execution of various tools and other scripts, manage intermediate data, and handle dependencies between steps, ensuring the entire process runs smoothly and reproducibly. Tools like Snakemake or Nextflow help in creating robust workflow scripts. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000169 "workflow script"@en)
-SubClassOf(obo:MOLSIM_000169 obo:MOLSIM_001802)
+SubClassOf(obo:MOLSIM_000169 obo:IAO_0000595)
 
 # Class: obo:MOLSIM_000170 (software component)
 
@@ -4402,7 +4402,7 @@ SubClassOf(obo:MOLSIM_000206 obo:MOLSIM_000204)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000207 "A script written by a researcher for one specific purpose in their own project, rather than distributed as part of a tool. It exists because no available program did quite what was needed. It is worth recording because a result may depend on it entirely, and it is usually the least documented part of a workflow. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000207 "custom script"@en)
-SubClassOf(obo:MOLSIM_000207 obo:MOLSIM_001802)
+SubClassOf(obo:MOLSIM_000207 obo:IAO_0000595)
 
 # Class: obo:MOLSIM_000208 (thermalization)
 
@@ -12980,7 +12980,7 @@ SubClassOf(obo:MOLSIM_001568 obo:MOLSIM_000160)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001569 "A small script that performs one well-defined supporting task inside a larger workflow, such as converting between file formats or pulling one value out of an output file. It does no science itself; it makes the pieces that do fit together. A published workflow usually depends on several of them. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001569 "utility script"@en)
-SubClassOf(obo:MOLSIM_001569 obo:MOLSIM_001802)
+SubClassOf(obo:MOLSIM_001569 obo:IAO_0000595)
 
 # Class: obo:MOLSIM_001570 (metalpdb2mol2.py)
 
@@ -14475,9 +14475,11 @@ SubClassOf(obo:MOLSIM_001801 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001802 (script)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001802 "A program written in a language that is interpreted as it runs rather than compiled first, used to drive a sequence of steps automatically. Being interpreted makes it quick to change and slow to execute, which suits work that is mostly waiting on other programs. Most of the workflow around a simulation is scripts rather than compiled code. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_001802 "script"@en)
-SubClassOf(obo:MOLSIM_001802 obo:IAO_0000010)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001802 "OBSOLETE. A program written in a language that is interpreted as it runs rather than compiled first, used to drive a sequence of steps automatically. Being interpreted makes it quick to change and slow to execute, which suits work that is mostly waiting on other programs. Most of the workflow around a simulation is scripts rather than compiled code."@en)
+AnnotationAssertion(obo:IAO_0100001 obo:MOLSIM_001802 obo:IAO_0000595)
+AnnotationAssertion(owl:deprecated obo:MOLSIM_001802 "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:comment obo:MOLSIM_001802 "Retired 2026-11-30 in favour of IAO:0000595 software script, the same concept in the Information Artifact Ontology. Its 5 child classes moved under the IAO class.")
+AnnotationAssertion(rdfs:label obo:MOLSIM_001802 "obsolete script"@en)
 
 # Class: obo:MOLSIM_001803 (interaction energy)
 
