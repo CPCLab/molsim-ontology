@@ -2297,7 +2297,7 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000504 "A relation that links a c
 AnnotationAssertion(rdfs:label obo:MOLSIM_000504 "has molecular dynamics suite utility"@en)
 SubObjectPropertyOf(obo:MOLSIM_000504 owl:topObjectProperty)
 ObjectPropertyDomain(obo:MOLSIM_000504 obo:MOLSIM_000000)
-ObjectPropertyRange(obo:MOLSIM_000504 obo:MOLSIM_000001)
+ObjectPropertyRange(obo:MOLSIM_000504 obo:IAO_0000010)
 
 # Object Property: obo:MOLSIM_000507 (has alignment tool)
 
@@ -2305,7 +2305,7 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000507 "A relation that links a s
 AnnotationAssertion(rdfs:label obo:MOLSIM_000507 "has alignment tool"@en)
 SubObjectPropertyOf(obo:MOLSIM_000507 owl:topObjectProperty)
 ObjectPropertyDomain(obo:MOLSIM_000507 obo:MOLSIM_000004)
-ObjectPropertyRange(obo:MOLSIM_000507 obo:MOLSIM_000001)
+ObjectPropertyRange(obo:MOLSIM_000507 obo:IAO_0000010)
 
 # Object Property: obo:MOLSIM_000508 (has protein structure source)
 
@@ -3018,8 +3018,11 @@ SubClassOf(obo:MOLSIM_000000 ObjectSomeValuesFrom(obo:RO_0002233 obo:MOLSIM_0018
 
 # Class: obo:MOLSIM_000001 (software)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000001 "A set of instructions and data that a computer follows to carry out a task. In molecular simulation it covers everything from a program that runs a simulation to a small script that converts one file format into another. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_000001 "software"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000001 "OBSOLETE. A set of instructions and data that a computer follows to carry out a task. In molecular simulation it covers everything from a program that runs a simulation to a small script that converts one file format into another."@en)
+AnnotationAssertion(obo:IAO_0100001 obo:MOLSIM_000001 obo:IAO_0000010)
+AnnotationAssertion(owl:deprecated obo:MOLSIM_000001 "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:comment obo:MOLSIM_000001 "Retired 2026-11-30 in favour of IAO:0000010 software, the same concept in the Information Artifact Ontology. Its 10 child classes moved under the IAO class, and the 3 properties that pointed at it now point at the IAO class.")
+AnnotationAssertion(rdfs:label obo:MOLSIM_000001 "obsolete software"@en)
 
 # Class: obo:MOLSIM_000002 (preparation)
 
@@ -4061,13 +4064,13 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000157 "A reusable software platf
 AnnotationAssertion(dcterms:source obo:MOLSIM_000157 <https://doi.org/10.1002/jcc>)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000157 "framework"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000157 "simulation framework"@en)
-SubClassOf(obo:MOLSIM_000157 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000157 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000158 (simulation and modeling software)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000158 "A software program that builds or runs a computational model of a physical system, such as a simulation engine or a modelling and setup tool. What separates it from other software is that its subject is a model of something real. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000158 "simulation and modeling software"@en)
-SubClassOf(obo:MOLSIM_000158 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000158 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000159 (mdcrd format)
 
@@ -4101,21 +4104,21 @@ SubClassOf(obo:MOLSIM_000162 obo:MOLSIM_001850)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000163 "A software program that turns data into images, either as interactive 3-dimensional views of molecular structures, surfaces, densities and trajectories, or as plots and graphs of numerical results. It lets a person look at a system or a result rather than only measure it. Many faults in a prepared system, such as a molecule sitting half outside its box, are obvious on sight and invisible to any numerical check. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000163 "visualization tool"@en)
-SubClassOf(obo:MOLSIM_000163 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000163 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000164 (analysis tool)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000164 "Software designed to process raw data generated from biomolecular simulations (like trajectories, energy files) to calculate specific quantitative properties and extract meaningful insights. Analysis tools implement algorithms for calculating metrics like RMSD, RMSF, radius of gyration, hydrogen bonds, interaction energies, principal components (PCA), free energy estimations (MM/PBSA), clustering, etc. Examples include cpptraj (AmberTools), GROMACS analysis utilities, MDAnalysis (Python library), and specialized scripts or programs."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000164 "analysis tool"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000164 orcid:0000-0002-8291-8071)
-SubClassOf(obo:MOLSIM_000164 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000164 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000165 (data processing tool)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000165 "A tool focused on manipulating, converting, filtering, or extracting information from data files. This can involve tasks like converting file formats, extracting specific columns or frames, merging datasets, calculating simple statistics, or preparing data for input into other analysis or visualization tools."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000165 "data processing tool"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000165 orcid:0000-0002-8291-8071)
-SubClassOf(obo:MOLSIM_000165 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000165 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000166 (file conversion tool)
 
@@ -4147,13 +4150,13 @@ SubClassOf(obo:MOLSIM_000169 obo:MOLSIM_001802)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000170 "A reusable part of a larger software system that provides a defined set of functions to whatever calls it. Unlike a program, it is not run on its own; it is built into something else. A library that reads a file format is the usual example. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000170 "software component"@en)
-SubClassOf(obo:MOLSIM_000170 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000170 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000171 (software development and management tool)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000171 "A software program that helps in writing, building, installing, testing or maintaining other software, rather than in doing any science itself. Examples are compilers, build systems, package managers and version control systems. A simulation result can depend on which versions of these tools produced the software that computed it. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000171 "software development and management tool"@en)
-SubClassOf(obo:MOLSIM_000171 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_000171 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_000172 (topology and parameterization tool)
 
@@ -13569,7 +13572,7 @@ SubClassOf(obo:MOLSIM_001663 obo:MOLSIM_001961)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001664 "A collection of separate programs distributed and installed together, sharing file formats and conventions so that the output of one is directly usable by the next. AmberTools and GROMACS are examples. The distinction from a single program matters, because a suite's name is often used loosely for the one program in it that a study actually ran. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001664 "software suite"@en)
-SubClassOf(obo:MOLSIM_001664 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_001664 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_001665 (MoFT)
 
@@ -13611,7 +13614,7 @@ SubClassOf(obo:MOLSIM_001670 obo:MOLSIM_000160)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001671 "A software service, reached through a web browser, that runs a computational tool or searches a database on the user's behalf and returns the result. Nothing is installed locally, so people can use methods they could not otherwise run. The cost is that the input leaves the user's machine, and the exact software version used may not be recorded. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001671 "web server"@en)
-SubClassOf(obo:MOLSIM_001671 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_001671 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_001672 (GLYCAM-Web)
 
@@ -14469,7 +14472,7 @@ SubClassOf(obo:MOLSIM_001801 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001802 "A program written in a language that is interpreted as it runs rather than compiled first, used to drive a sequence of steps automatically. Being interpreted makes it quick to change and slow to execute, which suits work that is mostly waiting on other programs. Most of the workflow around a simulation is scripts rather than compiled code. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001802 "script"@en)
-SubClassOf(obo:MOLSIM_001802 obo:MOLSIM_000001)
+SubClassOf(obo:MOLSIM_001802 obo:IAO_0000010)
 
 # Class: obo:MOLSIM_001803 (interaction energy)
 
@@ -18376,7 +18379,7 @@ Declaration(DataProperty(obo:MOLSIM_002231))
 AnnotationAssertion(rdfs:label obo:MOLSIM_002231 "software version"@en)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002231 "A relation that records the version number of a piece of software, such as an MD engine, the program that runs the simulation (for example, version 2024.1). Recording the version helps make a simulation reproducible, because software behaviour can change between versions. (UNVERIFIED)"@en)
 SubDataPropertyOf(obo:MOLSIM_002231 owl:topDataProperty)
-DataPropertyDomain(obo:MOLSIM_002231 obo:MOLSIM_000001)
+DataPropertyDomain(obo:MOLSIM_002231 obo:IAO_0000010)
 DataPropertyRange(obo:MOLSIM_002231 xsd:string)
 
 # Class: obo:MOLSIM_002232 (compiler)
