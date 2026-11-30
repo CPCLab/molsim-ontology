@@ -4131,20 +4131,20 @@ SubClassOf(obo:MOLSIM_000166 obo:MOLSIM_000165)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000167 "A script specifically designed to automate a series of steps in a workflow that would otherwise need to be performed manually. In simulations, this could involve automatically setting up multiple simulation replicas, submitting jobs to a computing cluster, checking job status, and organizing output files, thereby reducing manual effort and potential errors. Workflow management systems often rely heavily on automation scripts. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000167 "automation script"@en)
-SubClassOf(obo:MOLSIM_000167 obo:MOLSIM_001802)
+SubClassOf(obo:MOLSIM_000167 obo:IAO_0000595)
 
 # Class: obo:MOLSIM_000168 (data analysis script)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000168 "A script written to perform specific analysis tasks on data generated from simulations, often going beyond the standard capabilities of packaged analysis tools or requiring custom calculations. Examples include scripts to calculate specific geometric parameters over time, parse log files for specific energy terms, perform advanced statistical analysis or time-series analysis on trajectory data, or generate data for custom plots."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000168 "data analysis script"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000168 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_000168 obo:MOLSIM_001802)
+SubClassOf(obo:MOLSIM_000168 obo:IAO_0000595)
 
 # Class: obo:MOLSIM_000169 (workflow script)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000169 "A script that defines and executes an entire sequence of computational tasks constituting a specific workflow, often involving multiple steps like data preparation, running simulations (potentially submitting to clusters), performing analysis, and summarizing results. These scripts orchestrate the execution of various tools and other scripts, manage intermediate data, and handle dependencies between steps, ensuring the entire process runs smoothly and reproducibly. Tools like Snakemake or Nextflow help in creating robust workflow scripts. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000169 "workflow script"@en)
-SubClassOf(obo:MOLSIM_000169 obo:MOLSIM_001802)
+SubClassOf(obo:MOLSIM_000169 obo:IAO_0000595)
 
 # Class: obo:MOLSIM_000170 (software component)
 
@@ -4402,7 +4402,7 @@ SubClassOf(obo:MOLSIM_000206 obo:MOLSIM_000204)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000207 "A script written by a researcher for one specific purpose in their own project, rather than distributed as part of a tool. It exists because no available program did quite what was needed. It is worth recording because a result may depend on it entirely, and it is usually the least documented part of a workflow. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000207 "custom script"@en)
-SubClassOf(obo:MOLSIM_000207 obo:MOLSIM_001802)
+SubClassOf(obo:MOLSIM_000207 obo:IAO_0000595)
 
 # Class: obo:MOLSIM_000208 (thermalization)
 
@@ -7547,10 +7547,11 @@ SubClassOf(obo:MOLSIM_000687 obo:MOLSIM_000447)
 
 # Class: obo:MOLSIM_000688 (data source)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000688 "Any origin from which data used in a biomolecular study is obtained, whether a database, a document, a laboratory record or a person. It covers where a structure, a parameter or a measurement came from. Recording it is what lets a claim in a dataset be traced back and checked. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:comment obo:MOLSIM_000688 "TODO:may be be replacable with IAO's information content entity (http://purl.obolibrary.org/obo/IAO_0000030 ) as an import. discussion needed: the definition there is however rather abstract. #ontologyengineer #import"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000688 "An information content entity from which data used in a biomolecular study are obtained, such as a database, a document, a laboratory notebook or the record of a personal communication. It shows where a structure, a parameter or a measurement came from. Recording it lets a claim in a dataset be traced back and checked."@en)
+AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000688 orcid:0000-0003-4846-8051)
 AnnotationAssertion(rdfs:comment obo:MOLSIM_000688 "How this branch is built. The classes here are KINDS of data source, for example protein structural database, pathway database, or simulation data repository. Each real, named resource is then added as an individual of one of those classes, not as a class of its own. PDB, UniProt, ChEMBL, Reactome, MoDEL and AlphaFold DB are individuals in this way. This is on purpose: a named database is one single thing in the world, not a kind of thing, so it fits better as an individual. Please keep this pattern, and do not turn these individuals into classes as a tidy-up. Two things to know. First, individuals are not copied into the OBO-format file (see the release-format note in the ontology header). Second, most OBO ontologies use classes for everything, so a reviewer may ask why we did this."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000688 "data source"@en)
+SubClassOf(obo:MOLSIM_000688 obo:IAO_0000030)
 
 # Class: obo:MOLSIM_000689 (database source)
 
@@ -10117,8 +10118,9 @@ SubClassOf(obo:MOLSIM_001120 obo:MOLSIM_000440)
 
 # Class: obo:MOLSIM_001163 (parameter)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001163 "An input variable or algorithmic setting defined prior to execution that governs the behavior, conditions, or numerical rules of a computational process (encompassing both simulation generation and post-run analysis). (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001163 "A data entity that records an input value or algorithmic setting, chosen before a computational process runs, that governs its behaviour, conditions or numerical rules, for a simulation or for a post-run analysis. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001163 "parameter"@en)
+SubClassOf(obo:MOLSIM_001163 obo:IAO_0000027)
 
 # Class: obo:MOLSIM_001164 (simulation parameter)
 
@@ -12980,7 +12982,7 @@ SubClassOf(obo:MOLSIM_001568 obo:MOLSIM_000160)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001569 "A small script that performs one well-defined supporting task inside a larger workflow, such as converting between file formats or pulling one value out of an output file. It does no science itself; it makes the pieces that do fit together. A published workflow usually depends on several of them. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001569 "utility script"@en)
-SubClassOf(obo:MOLSIM_001569 obo:MOLSIM_001802)
+SubClassOf(obo:MOLSIM_001569 obo:IAO_0000595)
 
 # Class: obo:MOLSIM_001570 (metalpdb2mol2.py)
 
@@ -14475,9 +14477,11 @@ SubClassOf(obo:MOLSIM_001801 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001802 (script)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001802 "A program written in a language that is interpreted as it runs rather than compiled first, used to drive a sequence of steps automatically. Being interpreted makes it quick to change and slow to execute, which suits work that is mostly waiting on other programs. Most of the workflow around a simulation is scripts rather than compiled code. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_001802 "script"@en)
-SubClassOf(obo:MOLSIM_001802 obo:IAO_0000010)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001802 "OBSOLETE. A program written in a language that is interpreted as it runs rather than compiled first, used to drive a sequence of steps automatically. Being interpreted makes it quick to change and slow to execute, which suits work that is mostly waiting on other programs. Most of the workflow around a simulation is scripts rather than compiled code."@en)
+AnnotationAssertion(obo:IAO_0100001 obo:MOLSIM_001802 obo:IAO_0000595)
+AnnotationAssertion(owl:deprecated obo:MOLSIM_001802 "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:comment obo:MOLSIM_001802 "Retired 2026-11-30 in favour of IAO:0000595 software script, the same concept in the Information Artifact Ontology. Its 5 child classes moved under the IAO class.")
+AnnotationAssertion(rdfs:label obo:MOLSIM_001802 "obsolete script"@en)
 
 # Class: obo:MOLSIM_001803 (interaction energy)
 
@@ -17333,7 +17337,7 @@ SubClassOf(obo:MOLSIM_002166 obo:MOLSIM_001696)
 Declaration(ObjectProperty(obo:MOLSIM_002167))
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002167 "A relation that links a molecular dynamics process to one of the discrete stages that make it up. The stages belong to the run rather than to the protocol, because one protocol may be followed by many runs. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002167 "has simulation stage"@en)
-SubObjectPropertyOf(obo:MOLSIM_002167 owl:topObjectProperty)
+SubObjectPropertyOf(obo:MOLSIM_002167 obo:BFO_0000051)
 ObjectPropertyDomain(obo:MOLSIM_002167 obo:MOLSIM_000000)
 ObjectPropertyRange(obo:MOLSIM_002167 obo:MOLSIM_002156)
 
@@ -17816,7 +17820,7 @@ SubClassOf(obo:MOLSIM_002322 obo:MOLSIM_002319)
 Declaration(ObjectProperty(obo:MOLSIM_002304))
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002304 "A relation that links a simulation run to the earlier run whose restart file it started from, so that it carries on from the positions and velocities that run ended with. Whether the simulated times of the 2 runs join without a gap is a separate check. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002304 "continues from"@en)
-SubObjectPropertyOf(obo:MOLSIM_002304 owl:topObjectProperty)
+SubObjectPropertyOf(obo:MOLSIM_002304 obo:BFO_0000062)
 ObjectPropertyDomain(obo:MOLSIM_002304 obo:MOLSIM_000000)
 ObjectPropertyRange(obo:MOLSIM_002304 obo:MOLSIM_000000)
 
