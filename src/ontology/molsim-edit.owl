@@ -5927,8 +5927,11 @@ SubClassOf(obo:MOLSIM_000435 obo:MOLSIM_000843)
 
 # Class: obo:MOLSIM_000436 (data format)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000436 "A defined set of rules and conventions for how data are laid out, structured and encoded, most often within a computer file. In molecular simulation, separate formats exist for structures, topologies, trajectories, input settings and results, and a program can read only the formats it was written to handle. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_000436 "data format"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000436 "OBSOLETE. A defined set of rules and conventions for how data are laid out, structured and encoded, most often within a computer file. In molecular simulation, separate formats exist for structures, topologies, trajectories, input settings and results, and a program can read only the formats it was written to handle."@en)
+AnnotationAssertion(obo:IAO_0100001 obo:MOLSIM_000436 obo:IAO_0000098)
+AnnotationAssertion(owl:deprecated obo:MOLSIM_000436 "true"^^xsd:boolean)
+AnnotationAssertion(rdfs:comment obo:MOLSIM_000436 "Retired 2026-11-30 in favour of IAO:0000098 data format specification, the same concept in the Information Artifact Ontology. Its 6 child classes moved under the IAO class, and the 2 properties that pointed at it now point at the IAO class.")
+AnnotationAssertion(rdfs:label obo:MOLSIM_000436 "obsolete data format"@en)
 
 # Class: obo:MOLSIM_000437 (simulation input format)
 
@@ -5956,7 +5959,7 @@ SubClassOf(obo:MOLSIM_000439 obo:MOLSIM_001085)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000440 "A category of data formats for files containing information derived from Nuclear Magnetic Resonance (NMR) experiments. These formats are used to store and exchange experimental data, such as structural restraints, that can be used in simulations."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000440 "NMR data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000440 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_000440 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_000440 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_000441 (simulation state format)
 
@@ -6904,7 +6907,7 @@ SubClassOf(obo:MOLSIM_000589 obo:MOLSIM_000588)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000590 "A category for file formats designed to store numerical data in a specific structure that is easily parsed and read by graphing or plotting software (e.g., Grace, Gnuplot). These are structured data files typically containing columns of numbers and plotting directives."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000590 "plot data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000590 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_000590 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_000590 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_000591 (agr format)
 
@@ -9016,20 +9019,20 @@ SubClassOf(obo:MOLSIM_000907 obo:MOLSIM_001088)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000908 "Sequence formats are standardized ways to represent the primary structure of biological macromolecules, such as the order of amino acids in a protein or nucleotides in DNA/RNA, using strings of characters. These formats usually include a header line providing an identifier and description, followed by the sequence itself using standard codes (e.g., one-letter codes). They are fundamental in bioinformatics for storing and exchanging sequence data."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000908 "sequence data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000908 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_000908 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_000908 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_000909 (volumetric data format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000909 "A data format that stores a property varying continuously through 3-dimensional space, such as electron density or electrostatic potential, as values on a regular grid of points. A file in one of these formats states the grid's origin, its dimensions and its spacing, then lists a value for each point. They are used to visualize and analyse spatial distributions from simulation or from experiment. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000909 "volumetric data format"@en)
-SubClassOf(obo:MOLSIM_000909 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_000909 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_000910 (general data format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000910 "General data formats are versatile, often standardized ways to structure and exchange data that are not tied to a specific application domain like molecular simulation. Formats like XML or JSON use tags or key-value pairs to create hierarchical and self-describing data structures. They are sometimes employed in simulation contexts for storing metadata, configuration, or for facilitating data exchange between different tools."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000910 "general data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000910 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_000910 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_000910 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_000911 (analysis script)
 
@@ -9877,7 +9880,7 @@ SubClassOf(obo:MOLSIM_001084 obo:MOLSIM_001075)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001085 "A category for file formats designed to store information about molecules, such as their structure, movement, or the forces governing them. These formats provide standardized ways to represent molecular systems for use in computational chemistry and biology software. This class includes formats for atomic coordinates, trajectories, and force field parameters."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001085 "molecular data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001085 orcid:0000-0002-2294-5393)
-SubClassOf(obo:MOLSIM_001085 obo:MOLSIM_000436)
+SubClassOf(obo:MOLSIM_001085 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_001086 (prep (internal) format)
 
@@ -17375,7 +17378,7 @@ Declaration(ObjectProperty(obo:MOLSIM_002172))
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002172 "A relation that links a data format to the specific convention or schema variant that a file follows. One named format often covers several incompatible layouts, so naming the format alone does not say how to read a file. The convention is what a reader has to match. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002172 "has format convention"@en)
 SubObjectPropertyOf(obo:MOLSIM_002172 owl:topObjectProperty)
-ObjectPropertyDomain(obo:MOLSIM_002172 obo:MOLSIM_000436)
+ObjectPropertyDomain(obo:MOLSIM_002172 obo:IAO_0000098)
 ObjectPropertyRange(obo:MOLSIM_002172 obo:MOLSIM_002161)
 
 # Object Property: obo:MOLSIM_002173 (has restraint mask)
@@ -17691,7 +17694,7 @@ Declaration(ObjectProperty(obo:MOLSIM_002307))
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002307 "A relation that links a data file, such as a trajectory or a coordinate file, to the data format it is written in. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002307 "has data format"@en)
 SubObjectPropertyOf(obo:MOLSIM_002307 owl:topObjectProperty)
-ObjectPropertyRange(obo:MOLSIM_002307 obo:MOLSIM_000436)
+ObjectPropertyRange(obo:MOLSIM_002307 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_002308 (temperature schedule)
 
