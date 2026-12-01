@@ -24,9 +24,14 @@
 #                      noncanonical-marker   -- the (UNVERIFIED) marker must be
 #                        the last thing in the definition string, because the
 #                        verification pipeline strips it by string matching
+#                      suspicious-text       -- no literal anywhere in the merged
+#                        ontology may hold hidden characters or text addressed to
+#                        a language model (a prompt injection), because MOLSIM is
+#                        read by language models
 SPARQL_VALIDATION_CHECKS = owldef-self-reference iri-range label-with-iri \
                            multiple-replaced_by dc-properties \
-                           verification-state noncanonical-marker
+                           verification-state noncanonical-marker \
+                           suspicious-text
 
 # ---------------------------------------------------------------------------
 # QC: SSSOM mapping file
