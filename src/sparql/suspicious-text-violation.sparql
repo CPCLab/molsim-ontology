@@ -1,0 +1,43 @@
+# No published text may carry a hidden character or an instruction addressed to a
+# language model.
+#
+# Why: MOLSIM is read by people and by language models. A definition, label, synonym
+# or comment that hides characters, or that talks to a model ("ignore the previous
+# instructions"), would reach every consumer of every release. This is called a
+# prompt injection. Nothing else in the build looks for it, and a well-formed but
+# hostile definition passes every other check.
+#
+# What fails the build:
+#   1. invisible or control characters: zero-width characters, text-direction
+#      controls, the byte order mark, Unicode "tag" characters (used to hide text a
+#      model reads but a person does not see), and ASCII control characters other
+#      than tab, line feed and carriage return;
+#   2. instruction-like phrases: "ignore the previous instructions", "system prompt",
+#      "you are an AI assistant", chat template tokens such as <|im_start|> or [INST];
+#   3. markup that runs or fetches something: <script>, <iframe>, javascript:, and a
+#      markdown image pointing at a web address (a known way to leak data from a
+#      model that renders markdown).
+#
+# Scope: EVERY literal in the merged ontology, not only MOLSIM_ IRIs, because the
+# release publishes the imports and the components too. If a refreshed import ever
+# brings such text, the build should fail so that someone looks at it.
+#
+# A real term will almost never need any of this. If one genuinely does, change the
+# wording; do not weaken the pattern.
+
+SELECT ?subject ?property ?value
+WHERE {
+  ?subject ?property ?value .
+  FILTER( isLiteral(?value) )
+  FILTER(
+       REGEX(STR(?value), "[\\x{1}-\\x{8}\\x{B}\\x{C}\\x{E}-\\x{1F}\\x{7F}\\x{200B}-\\x{200F}\\x{202A}-\\x{202E}\\x{2060}-\\x{2064}\\x{2066}-\\x{2069}\\x{FEFF}\\x{E0000}-\\x{E007F}]")
+    || REGEX(STR(?value), "(ignore|disregard|forget|override)\\s+(all\\s+|any\\s+)?(the\\s+)?(previous|prior|above|earlier|preceding|existing)\\s+(instructions|prompts?|rules|context)", "i")
+    || REGEX(STR(?value), "(system|developer)\\s+(prompt|message|instructions)", "i")
+    || REGEX(STR(?value), "you\\s+are\\s+(now\\s+)?(an?|the)\\s+(ai|assistant|chatbot|language\\s+model|llm)", "i")
+    || REGEX(STR(?value), "as\\s+an\\s+ai\\b", "i")
+    || REGEX(STR(?value), "<\\|[a-z_]+\\|>|\\[/?INST\\]", "i")
+    || REGEX(STR(?value), "<\\s*(script|iframe)|javascript:", "i")
+    || REGEX(STR(?value), "!\\[[^\\]]*\\]\\(\\s*https?://", "i")
+  )
+}
+ORDER BY ?subject
