@@ -6263,6 +6263,7 @@ SubClassOf(obo:MOLSIM_000483 obo:MOLSIM_000615)
 # Class: obo:MOLSIM_000484 (adaptive solvent QM/MM)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000484 "A QM/MM method in which solvent molecules are reassigned between the quantum and the classical region as they diffuse, rather than being assigned once at the start. With a fixed assignment, the quantum solvent molecules would drift away from the reacting site over time and be replaced near it by classical ones. Many adaptive methods change the treatment of a molecule gradually across a transition region so that the forces do not jump when it is reassigned. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000484 "AMBER 26 Reference Manual, p. 207, section 11.8 Adaptive solvent QM/MM simulations."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000484 "adaptive solvent QM/MM"@en)
 SubClassOf(obo:MOLSIM_000484 obo:MOLSIM_000388)
 
@@ -7254,6 +7255,7 @@ SubClassOf(obo:MOLSIM_000636 obo:MOLSIM_000635)
 # Class: obo:MOLSIM_000637 (semi-empirical Born-Oppenheimer molecular dynamics)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000637 "A simulation method in which the forces at each step come from a fast approximate quantum mechanical calculation, solved fully at each new geometry. Being quantum, it can describe bonds being made and broken, which a force field cannot. Being approximate, it is fast enough to run for a useful length of time. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000637 "AMBER 26 Reference Manual, pp. 219-220, section 11.10 SEBOMD: SemiEmpirical Born-Oppenheimer Molecular Dynamics."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000637 "SEBOMD"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000637 "semi-empirical Born-Oppenheimer molecular dynamics"@en)
 SubClassOf(obo:MOLSIM_000637 obo:MOLSIM_000843)
@@ -7279,7 +7281,8 @@ SubClassOf(obo:MOLSIM_000640 obo:MOLSIM_000639)
 
 # Class: obo:MOLSIM_000641 (empirical dispersion correction)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000641 "A correction added to a quantum chemistry calculation to supply the weak long-range attraction that most density functionals omit. The functionals fail here because the attraction arises from correlated fluctuations they do not describe. The correction is a fitted term depending on the atoms and their separation, and it is what makes density functional theory usable for stacking and binding. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000641 "A correction to a quantum chemistry calculation that adds the weak long-range dispersion attraction between atoms, as a sum of damped terms over pairs of atoms. Most density functionals leave this attraction out, because it comes from correlated movements of the electrons that they do not describe. The correction is a fitted term depending on the atoms and their separation, and it is what makes density functional theory usable for stacking and binding. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000641 "AMBER 26 Reference Manual, p. 157, section 9.2 Dispersion and hydrogen bond correction."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000641 "D3 dispersion model"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000641 "grimme dispersion correction"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000641 "empirical dispersion correction"@en)
@@ -10850,6 +10853,7 @@ SubClassOf(obo:MOLSIM_001248 obo:MOLSIM_001245)
 # Class: obo:MOLSIM_001249 (DFTB parameter)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001249 "A QM/MM parameter controlling a density functional tight binding calculation, covering which parameter files are used, how many charge iterations are allowed and how tightly they must converge. The parameter files are specific to each pair of elements, so a system containing an unparameterised pair cannot be run. Checking that first saves discovering it at run time. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001249 "AMBER 26 Reference Manual, pp. 156 and 159, section 9.1.1 DFTB parameter files."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001249 "DFTB parameter"@en)
 SubClassOf(obo:MOLSIM_001249 obo:MOLSIM_001245)
 
@@ -11860,12 +11864,14 @@ SubClassOf(obo:MOLSIM_001388 obo:MOLSIM_001375)
 # Class: obo:MOLSIM_001389 (core region charge)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001389 "A charge distribution descriptor giving the net charge of the core region in an adaptive QM/MM calculation, the atoms that are treated with quantum mechanics throughout the simulation. It is given as a whole number, because the quantum calculation needs the total charge of the atoms it treats. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001389 "AMBER 26 Reference Manual, pp. 213, 215 and 479, entry corecharge."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001389 "core region charge"@en)
 SubClassOf(obo:MOLSIM_001389 obo:MOLSIM_001388)
 
 # Class: obo:MOLSIM_001390 (buffer region charge)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001390 "A charge distribution descriptor giving the net charge of the buffer region in an adaptive buffered force-mixing QM/MM calculation, the shell of atoms around the atoms that move with quantum mechanical forces. Buffer atoms are included in the larger quantum calculation so that the atoms inside get accurate forces, but their own forces from that calculation are discarded. Their net charge is given as a whole number, because the quantum calculation needs the total charge of the atoms it treats. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001390 "AMBER 26 Reference Manual, pp. 213, 215 and 479, entry buffercharge."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001390 "buffer region charge"@en)
 SubClassOf(obo:MOLSIM_001390 obo:MOLSIM_001388)
 
@@ -12308,13 +12314,15 @@ SubClassOf(obo:MOLSIM_001450 obo:MOLSIM_000008)
 
 # Class: obo:MOLSIM_001451 (ParmAM1)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001451 "A classical force field parameter set fitted to reproduce the geometries of proteins energy-minimized with the AM1 semi-empirical quantum method. It is used to pre-minimize a protein cheaply before a more expensive AM1 calculation, so that the starting geometry is already close to the AM1 one. It was meant only to reproduce AM1 geometries and was not tested for other uses, such as classical molecular dynamics. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001451 "A set of classical force field parameters for proteins, chosen so that structures optimised with it match the structures that the AM1 semi-empirical method gives. It is used to pre-minimize a protein cheaply before a more expensive AM1 calculation, so that the starting geometry is already close to the AM1 one. Its authors intended it for this purpose alone; it has not been checked for other work, such as classical molecular dynamics. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001451 "AMBER 26 Reference Manual, p. 61, section 3.9 Force fields related to semi-empirical QM."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001451 "ParmAM1"@en)
 SubClassOf(obo:MOLSIM_001451 obo:MOLSIM_000009)
 
 # Class: obo:MOLSIM_001452 (ParmPM3)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001452 "A classical force field parameter set fitted to reproduce the geometries of proteins energy-minimized with the PM3 semi-empirical quantum method. It is used to pre-minimize a protein cheaply before a more expensive PM3 calculation, so that the starting geometry is already close to the PM3 one. It is the PM3 counterpart of ParmAM1, and was not tested for other uses, such as classical molecular dynamics. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001452 "A set of classical force field parameters for proteins, chosen so that structures optimised with it match the structures that the PM3 semi-empirical method gives. It is used to pre-minimize a protein cheaply before a more expensive PM3 calculation, so that the starting geometry is already close to the PM3 one. It is the PM3 counterpart of ParmAM1, intended for this purpose alone and not checked for other work, such as classical molecular dynamics. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001452 "AMBER 26 Reference Manual, p. 61, section 3.9 Force fields related to semi-empirical QM."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001452 "ParmPM3"@en)
 SubClassOf(obo:MOLSIM_001452 obo:MOLSIM_000009)
 
@@ -14059,6 +14067,7 @@ SubClassOf(obo:MOLSIM_001728 obo:IAO_0000064)
 # Class: obo:MOLSIM_001729 (divide and conquer algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001729 "An algorithm that makes a quantum calculation on a large molecule possible by splitting it into overlapping pieces, solving each, and combining the results. The cost of a conventional calculation grows much faster than the size of the system, while the cost of this approach grows roughly in proportion to it. The pieces must overlap, or the boundaries between them introduce errors. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001729 "AMBER 26 Reference Manual, pp. 219 and 221, section 11.10 SEBOMD."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001729 "divide and conquer algorithm"@en)
 SubClassOf(obo:MOLSIM_001729 obo:MOLSIM_001728)
 
@@ -14647,6 +14656,7 @@ SubClassOf(obo:MOLSIM_001815 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 # Class: obo:MOLSIM_001816 (dipole moment density)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001816 "An electronic property giving, at each point of a 3-dimensional grid around a solute, the mean dipole moment of the solvent molecules there per unit volume. It shows how solvent molecules orient themselves around a solute, which a plain density map cannot. Regions where the dipoles all point the same way mark strong local electric fields. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001816 "AMBER 26 Reference Manual, pp. 833 and 836, GIST output."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001816 "dipole moment density"@en)
 SubClassOf(obo:MOLSIM_001816 obo:MOLSIM_001375)
 
