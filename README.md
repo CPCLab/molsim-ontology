@@ -24,17 +24,17 @@
 | | |
 | --- | --- |
 | **Prefix** | `MOLSIM`, namespace `http://purl.obolibrary.org/obo/MOLSIM_` |
-| **Live terms** | 2,271 on 2026-11-27: 2,066 classes, 111 data properties, 24 object properties, 69 named individuals, 1 annotation property |
+| **Live terms** | 2,266 on 2026-12-02: 2,061 classes, 111 data properties, 24 object properties, 69 named individuals, 1 annotation property |
 | **Source file** | [`src/ontology/molsim-edit.owl`](src/ontology/molsim-edit.owl), built with ODK and ROBOT |
 | **Browse** | [BioPortal](https://bioportal.bioontology.org/ontologies/MOLSIM) · [all terms on one page](https://cpclab.github.io/molsim-ontology/pylode.html) |
 
 ```mermaid
 pie showData
     accTitle: Review state of the live terms
-    accDescr: Of the 2,271 live terms on 2026-11-27, 602 had been checked by a reviewer and 1,669 had not been checked yet.
-    title Live terms by review state, 2026-11-27
-    "Checked by a reviewer" : 602
-    "Not checked yet (UNVERIFIED)" : 1669
+    accDescr: Of the 2,266 live terms on 2026-12-02, 603 had been checked by a reviewer and 1,663 had not been checked yet.
+    title Live terms by review state, 2026-12-02
+    "Checked by a reviewer" : 603
+    "Not checked yet (UNVERIFIED)" : 1663
 ```
 
 **Expert review is the main work now.** Definitions that end with `(UNVERIFIED)` were drafted with AI assistance and have not been checked yet, so please read them as drafts. A checked term names its reviewer by ORCID.
@@ -58,16 +58,16 @@ MOLSIM is built to answer questions such as: *Which engine, version and hardware
 ## How we decide what belongs
 
 ```mermaid
-flowchart TD
+flowchart LR
     accTitle: How we decide whether a new term belongs
     accDescr: A new term belongs only if a complete record of a simulation dataset would state it. Terms from a neighbouring field, such as quantum chemistry, go at most 2 levels below the point where that field enters MOLSIM; deeper detail is left to that field's own ontology.
-    q{"Would a complete record of a<br/>simulation dataset state it?"}
+    q(["Would a complete dataset<br/>record state it?"])
     q -- no --> out["Leave it out"]
-    q -- yes --> nb{"Does it come from a neighbouring field,<br/>such as quantum chemistry?"}
+    q -- yes --> nb(["From a neighbouring field,<br/>such as quantum chemistry?"])
     nb -- no --> add["Add it"]
-    nb -- yes --> depth{"At most 2 levels below the point<br/>where that field enters MOLSIM?"}
+    nb -- yes --> depth(["At most 2 levels below<br/>where that field enters?"])
     depth -- yes --> add
-    depth -- no --> map["Leave it to that field's ontology,<br/>and link to it with a mapping"]
+    depth -- no --> map["Leave it to that field's<br/>ontology; link with a mapping"]
 ```
 
 A complete record states what was **configured**, what was **computed**, where the inputs **came from**, and what the simulation **ran on**. Details: [Scope and reuse](https://cpclab.github.io/molsim-ontology/custom/ScopeAndReuse/).
