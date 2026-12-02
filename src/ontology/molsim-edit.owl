@@ -4584,6 +4584,8 @@ SubClassOf(obo:MOLSIM_000231 obo:MOLSIM_000006)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000232 "A component of the potential energy stored in the stretching or compression of covalent bonds away from their preferred length. It is usually modelled as a spring, whose energy rises ever more steeply the further the bond departs from that length, so the bond can never break. That is why an ordinary force field cannot describe a chemical reaction. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000232 "bond interaction energy"@en)
 SubClassOf(obo:MOLSIM_000232 obo:MOLSIM_001295)
+SubClassOf(obo:MOLSIM_000232 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_000232 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_000233 (gravitational interaction energy)
 
@@ -5142,6 +5144,8 @@ AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000316 "PMF"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000316 "potential of mean force"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000316 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000316 obo:MOLSIM_001314)
+SubClassOf(obo:MOLSIM_000316 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_000316 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_000317 (JSON format)
 
@@ -11268,72 +11272,96 @@ SubClassOf(obo:MOLSIM_001295 obo:MOLSIM_001294)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001296 "A potential energy summing every bonded and non-bonded contribution for 1 configuration of the system. It is reported at intervals during a run and is among the first quantities checked when a simulation is suspected of going wrong. It usually settles to a stable average once the system has equilibrated. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001296 "total potential energy"@en)
 SubClassOf(obo:MOLSIM_001296 obo:MOLSIM_001295)
+SubClassOf(obo:MOLSIM_001296 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001296 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001297 (electrostatic energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001297 "A component of the potential energy arising from the Coulomb interaction between the partial charges on the atoms. It falls off slowly with distance, so it reaches much further than the other non-bonded term and needs special treatment in a periodic system. It is what makes polarity, solvation and ionic binding come out right or wrong. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001297 "electrostatic energy"@en)
 SubClassOf(obo:MOLSIM_001297 obo:MOLSIM_001295)
+SubClassOf(obo:MOLSIM_001297 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001297 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001298 (1-4 electrostatic energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001298 "A component of the electrostatic energy covering only pairs of atoms separated by exactly 3 bonds. Such pairs are close enough that the plain Coulomb term would double-count what the torsion term already describes, so many force fields scale it down by a fixed factor. The factor differs between force fields, which is one reason their parameters cannot be mixed. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001298 "1-4 electrostatic energy"@en)
 SubClassOf(obo:MOLSIM_001298 obo:MOLSIM_001297)
+SubClassOf(obo:MOLSIM_001298 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001298 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001299 (Van der Waals energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001299 "A component of the potential energy covering the short-range interaction between atoms not bonded to each other: a steep repulsion when they approach too closely and a weaker attraction at slightly greater distance. The repulsion is what gives atoms an effective size. The attraction is what makes non-polar molecules condense into liquids at all. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001299 "Van der Waals energy"@en)
 SubClassOf(obo:MOLSIM_001299 obo:MOLSIM_001295)
+SubClassOf(obo:MOLSIM_001299 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001299 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001300 (1-4 Van der Waals energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001300 "A component of the van der Waals energy covering only pairs of atoms separated by exactly 3 bonds. Such pairs are close enough that the full interaction would double-count what the torsion term already describes, so many force fields scale it down or use separate parameters for these pairs. The treatment differs between force fields, which is one reason their parameters cannot be mixed. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001300 "1-4 Van der Waals energy"@en)
 SubClassOf(obo:MOLSIM_001300 obo:MOLSIM_001299)
+SubClassOf(obo:MOLSIM_001300 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001300 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001301 (angle energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001301 "A component of the potential energy stored in the bending of the angle between 3 bonded atoms away from its preferred value. It is softer than the bond stretching term, so angles deform more readily than bond lengths. It is the term that keeps, for example, a carbon atom with 4 single bonds close to a tetrahedral shape. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001301 "angle energy"@en)
 SubClassOf(obo:MOLSIM_001301 obo:MOLSIM_001295)
+SubClassOf(obo:MOLSIM_001301 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001301 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001302 (Urey-Bradley energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001302 "A component of the angle energy that adds a spring directly between the 2 outer atoms of a bonded triple, in addition to the angle term itself. It corrects the coupling between bending an angle and stretching the bonds around it, which the angle term alone cannot represent. It is used by the CHARMM force fields and not by most others. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001302 "Urey-Bradley energy"@en)
 SubClassOf(obo:MOLSIM_001302 obo:MOLSIM_001301)
+SubClassOf(obo:MOLSIM_001302 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001302 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001303 (dihedral energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001303 "A component of the potential energy associated with rotation about a bond, defined by 4 atoms in sequence and repeating as the rotation goes round. It is what makes some rotational positions preferred over others, which sets the shapes a molecule can adopt. It is the term most often refitted when a force field is improved, because conformational preferences depend on it most. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001303 "dihedral energy"@en)
 SubClassOf(obo:MOLSIM_001303 obo:MOLSIM_001295)
+SubClassOf(obo:MOLSIM_001303 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001303 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001304 (improper torsion energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001304 "A component of the potential energy that holds a group of 4 atoms flat, or holds a centre in one of its 2 mirror forms. Unlike an ordinary torsion it is defined over atoms that are not in a chain, and in many force fields it is a harmonic term with a single preferred value rather than a repeating one. Without it, a planar group such as an aromatic ring or an amide could bend out of its plane. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001304 "improper torsion energy"@en)
 SubClassOf(obo:MOLSIM_001304 obo:MOLSIM_001295)
+SubClassOf(obo:MOLSIM_001304 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001304 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001305 (dispersion energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001305 "A component of the potential energy arising from momentary fluctuations in an atom's electron cloud inducing matching fluctuations in its neighbours. It is always attractive and falls off rapidly with distance, so near neighbours contribute most. It is weak between any 2 atoms and dominant in large non-polar molecules simply because there are so many pairs. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001305 "dispersion energy"@en)
 SubClassOf(obo:MOLSIM_001305 obo:MOLSIM_001295)
+SubClassOf(obo:MOLSIM_001305 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001305 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001306 (polarization energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001306 "A component of the potential energy arising from a molecule's electron cloud being distorted by the electric field of its surroundings. A force field with fixed atomic charges cannot represent it and absorbs its average effect into those charges instead. Representing it explicitly is what distinguishes a polarizable force field and what makes it several times more expensive. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001306 "polarization energy"@en)
 SubClassOf(obo:MOLSIM_001306 obo:MOLSIM_001295)
+SubClassOf(obo:MOLSIM_001306 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001306 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001307 (restraint energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001307 "A component of the reported energy arising from artificial potentials added to hold atoms near chosen positions, or to keep a distance, angle or other value near a target. A large value shows that the system is being held far from where it would otherwise go. It is not part of the system's physical energy, so its effect must be removed or corrected for when thermodynamic quantities are computed. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001307 "restraint energy"@en)
 SubClassOf(obo:MOLSIM_001307 obo:MOLSIM_001294)
+SubClassOf(obo:MOLSIM_001307 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001307 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001308 (QM energy)
 
@@ -11357,6 +11385,8 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001310 "A component of the system
 AnnotationAssertion(rdfs:label obo:MOLSIM_001310 "boost energy"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001310 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001310 obo:MOLSIM_001294)
+SubClassOf(obo:MOLSIM_001310 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001310 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001311 (accelerated MD boost energy)
 
@@ -11364,6 +11394,8 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001311 "Accelerated Molecular Dyn
 AnnotationAssertion(rdfs:label obo:MOLSIM_001311 "accelerated MD boost energy"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001311 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001311 obo:MOLSIM_001310)
+SubClassOf(obo:MOLSIM_001311 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001311 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001312 (10-12 H-bond energy)
 
@@ -11371,12 +11403,16 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001312 "A special potential term 
 AnnotationAssertion(rdfs:label obo:MOLSIM_001312 "10-12 H-bond energy"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001312 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001312 obo:MOLSIM_001295)
+SubClassOf(obo:MOLSIM_001312 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001312 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001313 (locally enhanced sampling energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001313 "A component of the reported energy contributed by the several copies of a region that a locally enhanced sampling simulation contains, which do not interact with each other. Because the force field parameters of the copies are scaled by 1 over the number of copies, the value is an average over the copies rather than the energy of a single real structure. The term exists only in this kind of simulation. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001313 "locally enhanced sampling energy"@en)
 SubClassOf(obo:MOLSIM_001313 obo:MOLSIM_001294)
+SubClassOf(obo:MOLSIM_001313 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001313 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001314 (free energy property)
 
@@ -11389,54 +11425,72 @@ SubClassOf(obo:MOLSIM_001314 obo:MOLSIM_001293)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001315 "A free energy giving the change on taking 2 molecules from separate, solvated states to a bound complex. It is the quantity that determines binding affinity, so it is what a docking or free energy calculation is usually trying to predict. It is negative when binding is favourable. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001315 "binding free energy"@en)
 SubClassOf(obo:MOLSIM_001315 obo:MOLSIM_001314)
+SubClassOf(obo:MOLSIM_001315 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001315 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001316 (relative binding free energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001316 "A free energy giving the difference in binding free energy between 2 ligands binding the same receptor. It is usually computed by transforming 1 ligand into the other alchemically, which cancels the parts of the calculation the 2 have in common. That cancellation is why it can be computed more accurately than either absolute value. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001316 "relative binding free energy"@en)
 SubClassOf(obo:MOLSIM_001316 obo:MOLSIM_001314)
+SubClassOf(obo:MOLSIM_001316 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001316 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001317 (solvation free energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001317 "A free energy giving the change on moving a molecule from vacuum into a solvent. It measures how favourable it is for the molecule to be surrounded by that solvent, and so it underlies solubility and partitioning. It appears as a leg in most thermodynamic cycles used to compute binding. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001317 "solvation free energy"@en)
 SubClassOf(obo:MOLSIM_001317 obo:MOLSIM_001314)
+SubClassOf(obo:MOLSIM_001317 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001317 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001318 (hydration free energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001318 "A solvation free energy where the solvent is water. It gives the change on moving a molecule from the gas phase into aqueous solution. It is the most common benchmark for testing whether a force field treats solute-water interactions correctly, because accurate experimental values exist for many small molecules. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001318 "hydration free energy"@en)
 SubClassOf(obo:MOLSIM_001318 obo:MOLSIM_001317)
+SubClassOf(obo:MOLSIM_001318 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001318 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001319 (polar solvation energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001319 "A component of the solvation free energy arising from electrostatic interaction between the solute's charges and the solvent, which polarizes in response to them. It is favourable for any charged or polar molecule moved from vacuum into a polar solvent, and the part of it lost when polar groups are buried, for example on binding, is called the desolvation penalty. Continuum solvent models compute this electrostatic part and the non-polar part separately. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001319 "polar solvation energy"@en)
 SubClassOf(obo:MOLSIM_001319 obo:MOLSIM_001317)
+SubClassOf(obo:MOLSIM_001319 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001319 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001320 (nonpolar solvation energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001320 "A component of the solvation free energy arising from everything other than electrostatics, chiefly the cost of forming a cavity and the dispersion attraction between solute and solvent. It is often estimated as proportional to the solvent-accessible surface area, although some methods compute the cavity and dispersion parts separately. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001320 "nonpolar solvation energy"@en)
 SubClassOf(obo:MOLSIM_001320 obo:MOLSIM_001317)
+SubClassOf(obo:MOLSIM_001320 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001320 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001321 (surface area energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001321 "A non-polar solvation energy computed as a function of the solvent-accessible surface area of a molecule, usually a constant times the area plus an offset. It stands for the cost of opening a cavity in the solvent together with the dispersion attraction across its surface. It is the simplest of the non-polar treatments. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001321 "surface area energy"@en)
 SubClassOf(obo:MOLSIM_001321 obo:MOLSIM_001320)
+SubClassOf(obo:MOLSIM_001321 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001321 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001322 (Poisson-Boltzmann energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001322 "A polar solvation energy obtained by solving the Poisson-Boltzmann equation for a solute of low dielectric constant embedded in a continuum of high dielectric constant. It treats the electrostatics of solvation without approximating the shape of the molecule. It is more expensive and more faithful than the generalized Born alternative. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001322 "Poisson-Boltzmann energy"@en)
 SubClassOf(obo:MOLSIM_001322 obo:MOLSIM_001319)
+SubClassOf(obo:MOLSIM_001322 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001322 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001323 (Generalized Born energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001323 "A polar solvation energy obtained from the generalized Born model, which approximates the Poisson-Boltzmann result with a closed-form expression using an effective radius for each atom. It is far faster, which is what makes it usable inside a running simulation rather than only in post-processing. Its accuracy depends on how the effective radii are computed. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001323 "Generalized Born energy"@en)
 SubClassOf(obo:MOLSIM_001323 obo:MOLSIM_001319)
+SubClassOf(obo:MOLSIM_001323 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001323 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001324 (3D-RISM solvation energy)
 
@@ -11444,6 +11498,8 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001324 "A specific type of solvat
 AnnotationAssertion(rdfs:label obo:MOLSIM_001324 "3D-RISM solvation energy"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001324 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001324 obo:MOLSIM_001317)
+SubClassOf(obo:MOLSIM_001324 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001324 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001325 (excess chemical potential)
 
@@ -11451,6 +11507,8 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001325 "A type of thermodynamic p
 AnnotationAssertion(rdfs:label obo:MOLSIM_001325 "excess chemical potential"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001325 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001325 obo:MOLSIM_001314)
+SubClassOf(obo:MOLSIM_001325 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001325 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001326 (entropy)
 
@@ -11493,6 +11551,8 @@ SubClassOf(obo:MOLSIM_001331 obo:MOLSIM_001293)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001332 "A thermodynamic property giving the work done on a system while it is driven away from equilibrium, obtained by integrating the applied force along the path taken. It differs between repetitions of the same process, so it is a distribution rather than a single number. A fluctuation theorem relates that distribution to the equilibrium free energy difference. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001332 "nonequilibrium work"@en)
 SubClassOf(obo:MOLSIM_001332 obo:MOLSIM_001293)
+SubClassOf(obo:MOLSIM_001332 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001332 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001333 (structural property)
 
@@ -11893,6 +11953,8 @@ SubClassOf(obo:MOLSIM_001377 obo:MOLSIM_001376)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001378 "An electronic property giving the size and direction of the separation between a molecule's positive and negative charge, equal to the charge multiplied by the distance separating it. It is what makes a molecule polar, and it determines how the molecule aligns in an electric field and how strongly it interacts with other polar molecules. For a neutral molecule it can be measured and does not depend on how charge is divided between atoms. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001378 "dipole moment"@en)
 SubClassOf(obo:MOLSIM_001378 obo:MOLSIM_001375)
+SubClassOf(obo:MOLSIM_001378 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000411))
+SubClassOf(obo:MOLSIM_001378 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001379 (multipole moment)
 
@@ -11993,6 +12055,8 @@ SubClassOf(obo:MOLSIM_001391 obo:MOLSIM_001292)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001392 "A kinetic property giving how fast particles spread out through random thermal motion. It is obtained from the slope of the mean squared displacement against time, or from the integral of the velocity autocorrelation function. It is one of the few simulated quantities that can be compared directly with a straightforward experiment. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001392 "diffusion coefficient"@en)
 SubClassOf(obo:MOLSIM_001392 obo:MOLSIM_001391)
+SubClassOf(obo:MOLSIM_001392 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000405))
+SubClassOf(obo:MOLSIM_001392 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001393 (mean square displacement)
 
@@ -14693,12 +14757,16 @@ SubClassOf(obo:MOLSIM_001803 obo:MOLSIM_001294)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001804 "An interaction energy between a solute and all the water molecules around it. It sums the electrostatic and van der Waals contributions over every solute-water pair. Following it through a trajectory shows how the solute's contact with water changes as it moves. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001804 "solute-water interaction energy"@en)
 SubClassOf(obo:MOLSIM_001804 obo:MOLSIM_001803)
+SubClassOf(obo:MOLSIM_001804 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001804 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001805 (water-water interaction energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001805 "An interaction energy summing the interactions of every water molecule with every other water molecule in a system. It measures how strongly the solvent holds itself together, separately from anything the solute does. Changes in it show how a solute disturbs the interactions between the water molecules around it. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001805 "water-water interaction energy"@en)
 SubClassOf(obo:MOLSIM_001805 obo:MOLSIM_001803)
+SubClassOf(obo:MOLSIM_001805 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001805 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001806 (REMD round-trip time)
 
@@ -14843,6 +14911,8 @@ SubClassOf(obo:MOLSIM_001824 obo:MOLSIM_000364)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001825 "An energy term printed in a simulation's energy output that tracks part of an algorithm rather than any physical interaction. Thermostats and barostats that add extra degrees of freedom report such terms, as does the correction term of adaptive QM/MM, so that a conserved total can still be checked. Such a term is not part of the potential energy and must not be added to it. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001825 "book-keeping energy term"@en)
 SubClassOf(obo:MOLSIM_001825 obo:MOLSIM_001294)
+SubClassOf(obo:MOLSIM_001825 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001825 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001826 (solvent reaction field potential)
 
@@ -15949,18 +16019,24 @@ SubClassOf(obo:MOLSIM_001987 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001988 "A free energy defined as the internal energy minus the product of temperature and entropy, A = U − TS, whose decrease equals the largest amount of work a system can do at constant temperature. At constant temperature and volume a process goes forward on its own only if it lowers this quantity. It is the free energy estimated by simulations at constant volume and temperature (NVT, the canonical ensemble), usually as a difference between 2 states by methods such as thermodynamic integration or the Bennett acceptance ratio. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001988 "Helmholtz free energy"@en)
 SubClassOf(obo:MOLSIM_001988 obo:MOLSIM_001314)
+SubClassOf(obo:MOLSIM_001988 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001988 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001989 (Gibbs free energy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001989 "A free energy defined as the enthalpy minus the product of temperature and entropy, G = H − TS, whose decrease equals the largest amount of work other than expansion work that a system can do at constant temperature and pressure. At constant temperature and pressure a process goes forward on its own only if it lowers this quantity, so it decides the direction of change and the position of chemical equilibrium. It is the free energy estimated by simulations at constant pressure and temperature (NPT), for example for binding, solvation and phase equilibria. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001989 "Gibbs free energy"@en)
 SubClassOf(obo:MOLSIM_001989 obo:MOLSIM_001314)
+SubClassOf(obo:MOLSIM_001989 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001989 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001990 (virial)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001990 "A thermodynamic property computed as the sum, over all atoms, of each atom's position multiplied by the force acting on it, and used together with the kinetic energy to compute the pressure. In a periodic system it is computed from the distances and forces between pairs of atoms, and it is often reported as a 3-by-3 tensor from which the pressure tensor follows. Barostats rely on it, through the pressure, to decide how to change the box. (UNVERIFIED)"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001990 "virial"@en)
 SubClassOf(obo:MOLSIM_001990 obo:MOLSIM_001293)
+SubClassOf(obo:MOLSIM_001990 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_001990 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001991 (autocorrelation function)
 

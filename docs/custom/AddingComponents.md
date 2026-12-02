@@ -1,117 +1,84 @@
 # Using ROBOT Templates with MOLSIM Ontology
 
-This tutorial explains how to add custom components to the MOLSIM ontology using ROBOT templates for terms that are not available in imported ontologies, such as the Unit Ontology (UO).
+A ROBOT template is a table, saved as a TSV file, from which ROBOT builds ontology terms. Each row is one term, and each column is one kind of statement about it. The ontology file that ROBOT builds from a template is called a component. This page explains the one template MOLSIM has, the units template, so that you can read it or write a new template the same way.
 
-## Overview
+> **Do not add units to this template.** MOLSIM takes its units from the Unit Ontology (UO). A unit that UO lacks is proposed to UO; see [Importing and Defining Unit Terms](ImportingAndDefiningTerms.md).
 
-ROBOT templates provide a spreadsheet-based approach to ontology development, allowing domain experts to contribute to ontologies without needing to write OWL directly. This approach is particularly useful for adding multiple similar terms with consistent structure.
+## What the units template holds
 
-## Step-by-Step Process
+The template `src/ontology/templates/molsim_units_component.tsv` defined 10 units that UO did not have, such as femtosecond and kilocalorie per mole. UO added all 10 in its [pull request 97](https://github.com/bio-ontology-research-group/unit-ontology/pull/97), so on 2026-12-02 all 10 MOLSIM classes were retired. Each one now points at the UO class that replaces it.
 
-### 1. Create a Template File
+The template stays in the repository, because a retired term is never deleted: someone's data may still use its identifier.
 
-Create a TSV (Tab-Separated Values) file listing the terms you want to add, including their ID, Label, Alternative Term, Definition, and Parent Class. These are mapped to ontological terms in the header row.
+## The columns
 
-**Note**: to avoid conflict with auto-generated consecutive numerical ID from Protege, we start the URI ID with 10001, assuming we only need to define less than 10000 terms directly via Protege. 
+The first row names each column for people. The second row tells ROBOT what to build from the column. The units template has eight columns:
 
-Save this file as `/src/ontology/templates/molsim_units_component.tsv`:
+| Column | Second row, for ROBOT | What ROBOT builds from it |
+| --- | --- | --- |
+| ID | `ID` | the identifier of the term |
+| Label | `A rdfs:label` | the name of the term |
+| Alternative Term | `A oboInOwl:hasExactSynonym` | synonyms, separated by a vertical bar |
+| Definition | `A IAO:0000115` | the definition |
+| Parent Class | `SC %` | the parent: the term is a subclass of the class in this cell |
+| Deprecated | `AT owl:deprecated^^xsd:boolean` | `true` marks the term as retired |
+| Replaced By | `AI IAO:0100001` | the term that replaces a retired term |
+| Comment | `A rdfs:comment` | free text; here, the reason the term was retired |
 
-```
-ID    Label    Alternative Term    Definition    Parent Class
-ID    A rdfs:label    A oboInOwl:hasExactSynonym    A IAO:0000115    SC %
-MOLSIM:010001    femtosecond    fs    An SI unit of time equal to 10^-15 seconds or one quadrillionth of a second.    UO:1000010
-MOLSIM:010002    atmosphere    atm    A unit of pressure defined as 101,325 pascals (Pa) or 1.01325 bar, approximately equal to the average atmospheric pressure at sea level on Earth.    UO:0000109
-MOLSIM:010003    angstrom per nanosecond    Å/ns|angstrom/nanosecond    A unit of velocity, representing one angstrom (10^-10 meters) of distance traveled per nanosecond (10^-9 seconds) of time. It is commonly used in molecular dynamics simulations and studies of atomic-scale processes.    UO:0000060
-MOLSIM:010004    kilocalorie per mole    kcal/mol|kilocalorie/mole    A unit of energy per amount of substance, defined as one kilocalorie of energy (1000 thermochemical gram calories) per one mole of substance. It is commonly used in chemistry and biology for thermodynamic quantities.    UO:0000111
-MOLSIM:010005    kilocalorie per mole per square angstrom    kcal/mol/Å^2|kilocalorie/mole/angstrom^2    A unit of energy per amount of substance per area, commonly used in molecular dynamics simulations for expressing force constants and restraint weights.    UO:0000111
-```
+In the second row, `A` means an annotation with text as its value, `AT` an annotation with a typed value such as `true`, and `AI` an annotation whose value is the web address of another term.
 
-The table above looks like this on a readable view:
+## A row before and after it was retired
 
-| ID            | Label                                    | Alternative Term                          | Definition                                                                                                                                                                                                               | Parent Class |
-| ------------- | ---------------------------------------- | ----------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | ------------ |
-| ID            | A rdfs:label                             | A oboInOwl:hasExactSynonym                | A IAO:0000115                                                                                                                                                                                                            | SC %         |
-| MOLSIM:010001 | femtosecond                              | fs                                        | An SI unit of time equal to 10^-15 seconds or one quadrillionth of a second.                                                                                                                                             | UO:1000010   |
-| MOLSIM:010002 | atmosphere                               | atm                                       | A unit of pressure defined as 101,325 pascals (Pa) or 1.01325 bar, approximately equal to the average atmospheric pressure at sea level on Earth.                                                                        | UO:0000109   |
-| MOLSIM:010003 | angstrom per nanosecond                  | Å/ns\|angstrom/nanosecond                 | A unit of velocity, representing one angstrom (10^-10 meters) of distance traveled per nanosecond (10^-9 seconds) of time. It is commonly used in molecular dynamics simulations and studies of atomic-scale processes.  | UO:0000060   |
-| MOLSIM:010004 | kilocalorie per mole                     | kcal/mol\|kilocalorie/mole                | A unit of energy per amount of substance, defined as one kilocalorie of energy (1000 thermochemical gram calories) per one mole of substance. It is commonly used in chemistry and biology for thermodynamic quantities. | UO:0000111   |
-| MOLSIM:010005 | kilocalorie per mole per square angstrom | kcal/mol/Å^2\|kilocalorie/mole/angstrom^2 | A unit of energy per amount of substance per area, commonly used in molecular dynamics simulations for expressing force constants and restraint weights.                                                                 | UO:0000111   |
+This is `MOLSIM:010004 obsolete kilocalorie per mole` (class, deprecated), with the definition shortened:
 
-#### Template Structure Explanation
+| | Label | Alternative Term | Definition | Parent Class | Deprecated | Replaced By |
+| --- | --- | --- | --- | --- | --- | --- |
+| Before | kilocalorie per mole | kcal/mol, kilocalorie/mole | A unit of energy per amount of substance, … (UNVERIFIED) | `UO:0000111 energy unit` | | |
+| After | obsolete kilocalorie per mole | | OBSOLETE. A unit of energy per amount of substance, … | | true | `UO:1000416 kilocalorie per mole` |
 
-The template uses the following columns:
+Retiring a term in a template takes the same five steps as in the edit file:
 
-- **ID**: The unique identifier for the term (MOLSIM:xxxxxx)
-- **Label**: The primary name of the term (rdfs:label)
-- **Alternative Term**: Synonyms for the term (oboInOwl:hasExactSynonym)
-- **Definition**: The formal definition of the term (IAO:0000115)
-- **Parent Class**: The superclass of the term (SC %)
+1. Start the label with "obsolete ".
+2. Start the definition with "OBSOLETE. " and remove "(UNVERIFIED)".
+3. Empty the parent column, so the term no longer sits in the hierarchy.
+4. Write `true` in the Deprecated column.
+5. Give the replacing term in the Replaced By column, and the reason in the Comment column.
 
-Multiple alternative terms can be specified using the pipe character (|) as a separator.
+The synonyms were also removed, so that a search for "kcal/mol" finds the UO class `UO:1000416 kilocalorie per mole` (class) and not the retired one.
 
-### 2. Update the Makefile
+## How the component is built
 
-Open `/src/ontology/molsim.Makefile` and add the following rule to specify how the component should be generated:
+The rule in `src/ontology/molsim.Makefile` tells ROBOT how to turn the template into `src/ontology/components/molsim_units_component.owl`:
 
 ```makefile
 $(COMPONENTSDIR)/molsim_units_component.owl: $(SRC) templates/molsim_units_component.tsv
-    $(ROBOT) template --template templates/molsim_units_component.tsv \
-    --prefix "MOLSIM: http://purl.obolibrary.org/obo/MOLSIM_" \
-    --ontology-iri $(ONTBASE)/components/molsim_units_component.owl \
-    annotate --ontology-iri $(ONTBASE)/@ --output $(COMPONENTSDIR)/molsim_units_component.owl
+	$(ROBOT) template --template templates/molsim_units_component.tsv \
+		--prefix "MOLSIM: http://purl.obolibrary.org/obo/MOLSIM_" \
+		--ontology-iri $(ONTBASE)/components/molsim_units_component.owl \
+		annotate --ontology-iri $(ONTBASE)/$@ --output $@
 ```
 
-This rule tells ROBOT to:
+The component is listed in `src/ontology/molsim-odk.yaml`, which is what makes ODK include it in every release:
 
-- Use the template file we created
-- Define the MOLSIM prefix
-- Set the appropriate ontology IRI
-- Output the result to the components directory
-
-### 3. Create Components Directory
-
-Create the directory `/src/ontology/components/` if it doesn't already exist:
-
-```bash
-mkdir -p src/ontology/components/
+```yaml
+components:
+  products:
+    - filename: molsim_units_component.owl
 ```
 
-### 4. Generate the Component File
-
-Run the following command to create the component file:
+To rebuild the component after you change the template, run:
 
 ```bash
 sh run.sh make components/molsim_units_component.owl
 ```
 
-This will process the template and generate `/src/ontology/components/molsim_units_component.owl`.
+`sh run.sh make test` rebuilds it as well. Commit the template and the rebuilt component together.
 
-### 5. Update the ODK Configuration
+## Writing a new template
 
-Open `/src/ontology/molsim-odk.yaml` and add the following configuration to register the component:
-
-```yaml
-components:
-  products:
-    - filename: molsim_units_component.owl    
-```
-
-This tells ODK to include this component in the ontology build process.
-
-### 6. Update and Integrate
-
-Run the following ODK commands to update the repository and integrate the new component:
-
-```bash
-sh run.sh make update_repo         # update the repository
-sh run.sh make refresh-uo          # refresh unit ontology import
-sh run.sh make components/molsim_units_component.owl  # rebuild the component
-sh run.sh make prepare_release     # integrate ontology imports with components
-```
-
-### 7. Verify the Results
-
-After running these commands, verify that the components have been added to the ontology following the class hierarchy specified in the TSV template.
+- Take identifiers from your own range in `src/ontology/molsim-idranges.owl`, and never use an identifier that a retired term already has.
+- End each new definition with "(UNVERIFIED)" until a domain expert has checked it. The checks in `make test` fail on a term that has no verification state.
+- Registering a new component in `molsim-odk.yaml` needs `sh run.sh make update_repo`. That command also rewrites other files, including the CI workflow and `.gitignore`. Read `git diff --stat` afterwards, and undo every change you did not intend.
 
 ## Further Resources
 

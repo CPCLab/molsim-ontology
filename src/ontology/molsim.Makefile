@@ -120,6 +120,45 @@ mirror-go: | $(TMPDIR)
 
 endif # MIR=true
 
+# ---------------------------------------------------------------------------
+# Mirror download for uo, overriding the generated rule (added 2026-12-02)
+# ---------------------------------------------------------------------------
+# UO:1000400 to UO:1000443 were added to UO by its pull request #97
+# (bio-ontology-research-group/unit-ontology), merged on 2026-11-05. No UO
+# release holds them yet: the newest, v2026-10-12, is older than the merge. So
+# this rule downloads UO's edit file, src/ontology/uo-edit.owl, at a fixed
+# commit instead of the released uo.owl. A fixed commit gives the same module
+# on every rebuild, whatever happens on UO's master branch later.
+#
+# The edit file imports PATO through 1 Import() line. The UO module needs
+# nothing from PATO, so the line is removed before conversion.
+#
+# The edit file also gives many units a second, redundant parent, for example
+# nanometer under both meter based unit and length unit. UO's release build
+# removes these with robot relax and then robot reduce, with the settings
+# copied here. relax is needed for prefixed units such as picosecond, whose
+# based-unit parent is stated only inside an equivalence; reduce alone left 6
+# of them with 2 parents. Without both steps, 17 imported units appeared twice
+# in the class tree.
+#
+# DELETE THIS SECTION, and the comment annotation in the uo import rule below,
+# when UO publishes a release that holds UO:1000400 to UO:1000443. The
+# generated rule then downloads the release again. No MOLSIM term changes,
+# because the term addresses stay the same.
+UO_COMMIT = 5da8f423c8817986201f27bc26f7f66b2623de40
+
+ifeq ($(MIR),true)
+
+.PHONY: mirror-uo
+.PRECIOUS: $(MIRRORDIR)/uo.owl
+mirror-uo: | $(TMPDIR)
+	curl -L https://raw.githubusercontent.com/bio-ontology-research-group/unit-ontology/$(UO_COMMIT)/src/ontology/uo-edit.owl --create-dirs -o $(TMPDIR)/uo-download.ofn --retry 4 --max-time 200 && \
+	grep -v '^Import(' $(TMPDIR)/uo-download.ofn > $(TMPDIR)/uo-download-noimport.ofn && \
+	$(ROBOT) relax -i $(TMPDIR)/uo-download-noimport.ofn --include-subclass-of true \
+		reduce -r ELK --include-subproperties true -o $(TMPDIR)/$@.owl
+
+endif # MIR=true
+
 # Custom import modules. Guarded by IMP=true (like the standard rules in the main
 # Makefile) so that when imports are NOT being rebuilt (IMP=false, e.g. in CI/QC),
 # the committed imports/*_import.owl are treated as static files and do not require
@@ -137,6 +176,7 @@ $(IMPORTDIR)/uo_import.owl: $(MIRRORDIR)/uo.owl $(IMPORTDIR)/uo_terms.txt
 	$(ROBOT) extract --input $< \
 		--method MIREOT \
 		--lower-terms $(IMPORTDIR)/uo_terms.txt \
+		annotate --annotation rdfs:comment "Extracted from UO's uo-edit.owl at commit $(UO_COMMIT) on its master branch, not from a UO release." \
 		--output $@
 
 # SO: two extractions from the same mirror, merged into one file.
