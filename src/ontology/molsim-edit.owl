@@ -5253,12 +5253,15 @@ SubClassOf(obo:MOLSIM_000331 obo:MOLSIM_000006)
 # Class: obo:MOLSIM_000332 (SCF convergence algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000332 "An optimization algorithm that helps the iterative self-consistent field calculation of a molecule's electronic structure reach a solution in which the electron density and the field it creates agree. Simple repetition of the self-consistent field step can oscillate between 2 near-solutions instead of settling, particularly for metals and open-shell systems. Methods such as extrapolation from previous iterations and level shifting damp or remove this oscillation. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000332 "Pulay P. Improved SCF convergence acceleration. J. Comput. Chem. 3:556-560, 1982, p. 556. doi:10.1002/jcc.540030413"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000332 "GAMESS User's Guide, section 4 Further Information (21 June 2016), p. 4-35, convergence accelerators."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000332 "SCF convergence algorithm"@en)
 SubClassOf(obo:MOLSIM_000332 obo:MOLSIM_000407)
 
 # Class: obo:MOLSIM_000333 (level shifting algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000333 "An SCF convergence algorithm that raises the energies of the unoccupied orbitals by a fixed amount during the iterations of a self-consistent field calculation. Widening the gap between occupied and unoccupied orbitals damps the mixing between them from one iteration to the next, which is what causes oscillation. The converged solution is the same as without the shift, so the shift changes only how quickly and reliably the calculation converges. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000333 "Saunders V.R. and Hillier I.H. A 'level-shifting' method for converging closed shell Hartree-Fock wave functions. Int. J. Quantum Chem. 7:699-705, 1973, pp. 699, 703. doi:10.1002/qua.560070407"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000333 "level shifting algorithm"@en)
 SubClassOf(obo:MOLSIM_000333 obo:MOLSIM_000332)
 
@@ -11012,6 +11015,8 @@ SubClassOf(obo:MOLSIM_001251 obo:MOLSIM_001249)
 # Class: obo:MOLSIM_001252 (SCF parameter)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001252 "A QM/MM parameter controlling the self-consistent field procedure, the iterative calculation that finds the electronic structure of the quantum region. Its members set how closely successive iterations must agree, how many iterations are allowed, and which scheme is used to speed up or stabilise convergence. They are usually left at their defaults and adjusted when a difficult system fails to converge. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001252 "AMBER 26 Reference Manual, pp. 160-162, section 9.3 Usage."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001252 "AMBER 26 Reference Manual, p. 175, section 11.1.6 General QM/MM &qmmm Namelist Variables."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001252 "SCF parameter"@en)
 SubClassOf(obo:MOLSIM_001252 obo:MOLSIM_001245)
 
@@ -11039,6 +11044,8 @@ SubClassOf(obo:MOLSIM_001255 obo:MOLSIM_001252)
 # Class: obo:MOLSIM_001256 (DIIS parameter)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001256 "A self-consistent field parameter that controls the direct inversion in the iterative subspace procedure, which speeds up convergence by extrapolating from previous iterations. The values set how many previous iterations are kept and how many extrapolation attempts are made. Poor settings make a calculation converge slowly or oscillate without settling. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001256 "AMBER 26 Reference Manual, p. 162, section 9.3 Usage."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001256 "Pulay P. Improved SCF convergence acceleration. J. Comput. Chem. 3:556-560, 1982, p. 556. doi:10.1002/jcc.540030413"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001256 "DIIS parameter"@en)
 SubClassOf(obo:MOLSIM_001256 obo:MOLSIM_001252)
 
@@ -11052,6 +11059,8 @@ SubClassOf(obo:MOLSIM_001257 obo:MOLSIM_001256)
 # Class: obo:MOLSIM_001258 (number of DIIS matrices)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001258 "A DIIS parameter giving how many previous error vectors the convergence accelerator keeps and extrapolates from. It sets the size of the subspace used, so a larger value uses more history and more memory. Too few gives a poor extrapolation and too many can include iterations no longer relevant. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001258 "AMBER 26 Reference Manual, p. 162, section 9.3 Usage."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001258 "AMBER 26 Reference Manual, p. 479, section 23.14 Programmer's Corner: The sander API."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001258 "DIIS matrices"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001258 "number of DIIS matrices"@en)
 AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000217) obo:MOLSIM_002254 obo:MOLSIM_001258 "ndiis_matrices")
@@ -12600,12 +12609,14 @@ SubClassOf(obo:MOLSIM_001463 obo:MOLSIM_000006)
 # Class: obo:MOLSIM_001464 (integration grid)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001464 "A set of points at which a function is evaluated so that an integral over space can be computed as a weighted sum. Density functional theory needs one because part of its energy cannot be integrated analytically. Its density controls both the accuracy of the result and a noticeable share of the cost. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001464 "Gill P.M.W., Johnson B.G. and Pople J.A. A standard grid for density functional calculations. Chem. Phys. Lett. 209:506-512, 1993, pp. 506-507. doi:10.1016/0009-2614(93)80125-9"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001464 "integration grid"@en)
 SubClassOf(obo:MOLSIM_001464 obo:MOLSIM_001463)
 
 # Class: obo:MOLSIM_001465 (SG1 integration grid)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001465 "A standard pruned integration grid for density functional theory calculations, proposed by Gill, Johnson and Pople in 1993, with 50 radial points and up to 194 angular points around each atom. Pruning means fewer angular points are used near the nucleus and far from it, where the integrand varies less, which keeps the grid small. It is a small, low-cost grid accurate enough for many routine calculations, and because it is defined in advance, every program that implements it uses the same grid. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001465 "Gill P.M.W., Johnson B.G. and Pople J.A. A standard grid for density functional calculations. Chem. Phys. Lett. 209:506-512, 1993, pp. 506, 508-509. doi:10.1016/0009-2614(93)80125-9"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001465 "SG1 integration grid"@en)
 SubClassOf(obo:MOLSIM_001465 obo:MOLSIM_001464)
 
@@ -12753,6 +12764,7 @@ SubClassOf(obo:MOLSIM_001487 obo:MOLSIM_001464)
 # Class: obo:MOLSIM_001488 (Lebedev integration grid)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001488 "A set of points and weights on a sphere chosen so that a numerical integration over that sphere is exact for spherical harmonics up to a stated order. It reaches a given accuracy with far fewer points than an evenly spaced grid. It is the angular part of the grid a density functional theory calculation integrates on. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001488 "Gill P.M.W., Johnson B.G. and Pople J.A. A standard grid for density functional calculations. Chem. Phys. Lett. 209:506-512, 1993, p. 507. doi:10.1016/0009-2614(93)80125-9"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001488 "Lebedev integration grid"@en)
 SubClassOf(obo:MOLSIM_001488 obo:MOLSIM_001464)
 
@@ -14076,6 +14088,7 @@ SubClassOf(obo:MOLSIM_001694 obo:IAO_0000064)
 # Class: obo:MOLSIM_001695 (Lebedev quadrature algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001695 "A numerical integration algorithm for integrating a function over the surface of a sphere, using a fixed set of points and weights chosen to be exact for spherical harmonics up to a given order. It reaches a given accuracy with far fewer points than an evenly spaced arrangement. It supplies the angular part of the grid used in density functional theory. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001695 "Becke A.D. A multicenter numerical integration scheme for polyatomic molecules. J. Chem. Phys. 88:2547-2553, 1988, p. 2550. doi:10.1063/1.454033"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001695 "Lebedev quadrature algorithm"@en)
 SubClassOf(obo:MOLSIM_001695 obo:MOLSIM_001694)
 
@@ -14614,6 +14627,7 @@ SubClassOf(obo:MOLSIM_001778 obo:MOLSIM_001463)
 # Class: obo:MOLSIM_001779 (restricted closed-shell wavefunction)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001779 "A wavefunction model in which every occupied molecular orbital holds exactly 2 electrons of opposite spin. It applies to molecules with no unpaired electrons, which is most stable organic molecules in their ground state. It is the default assumption of a quantum chemistry calculation unless an open-shell model is asked for. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001779 "Seeger R. and Pople J.A. Self-consistent molecular orbital methods. XVIII. Constraints and stability in Hartree-Fock theory. J. Chem. Phys. 66:3045-3050, 1977, p. 3046. doi:10.1063/1.434318"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001779 "restricted closed-shell wavefunction"@en)
 SubClassOf(obo:MOLSIM_001779 obo:MOLSIM_001778)
 
