@@ -4544,7 +4544,8 @@ SubClassOf(obo:MOLSIM_000225 obo:MOLSIM_001556)
 
 # Class: obo:MOLSIM_000226 (PACKMOL-Memgen)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000226 "A membrane packing tool in AmberTools that builds simulation-ready systems of a lipid bilayer, with or without an embedded protein, together with water and ions. It orients the protein in the membrane with Memembed and uses Packmol to pack the lipids, and handles complex lipid mixtures, different compositions in each leaflet and systems with several bilayers. It can also run simple AMBER steps on the result, such as parameterization and minimization. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000226 "A membrane packing tool in AmberTools that builds simulation-ready systems of a lipid bilayer, with or without an embedded protein, together with water and ions. Memembed sets the position of the protein in the bilayer, and Packmol then places the lipids, water and ions around it. The membrane may mix many lipid types and differ between its 2 leaflets, the system may hold more than 1 bilayer, and the tool can also parameterize and minimize the result. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000226 "AMBER 26 Reference Manual, p. 17, section 1.1.1 Preparatory programs, p. 240 and p. 241, section 13.8 packmol-memgen, and p. 244, section 13.8.3 packmol-memgen-gui/packmol-memgen-web."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000226 "PACKMOL-Memgen"@en)
 SubClassOf(obo:MOLSIM_000226 obo:MOLSIM_000225)
 
@@ -13325,7 +13326,8 @@ SubClassOf(obo:MOLSIM_001556 obo:MOLSIM_001850)
 
 # Class: obo:MOLSIM_001557 (AddToBox)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001557 "A system preparation program in AmberTools that adds a stated number of copies of a solvent molecule or ion to a crystal unit cell or supercell, placing each at a random position and orientation where it does not clash with the biomolecule. Added molecules are allowed closer to one another than to the biomolecule, because enough solvent must be added to keep the cell at its crystallographic size. It is part of the AmberTools route for building simulations of biomolecular crystals. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001557 "A system preparation program in AmberTools that adds a stated number of copies of a solvent molecule or ion to a crystal unit cell or supercell, placing each at a random position and orientation where it does not clash with the biomolecule. Overlaps among the new molecules are tolerated at first, since the cell can keep its crystallographic dimensions only if it holds enough solvent. It is part of the AmberTools route for building simulations of biomolecular crystals. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001557 "AMBER 26 Reference Manual, p. 396, section 21 Setting up crystal simulations, and p. 397, section 21.3 AddToBox."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001557 "AddToBox"@en)
 SubClassOf(obo:MOLSIM_001557 obo:MOLSIM_001956)
 
@@ -13445,7 +13447,8 @@ SubClassOf(obo:MOLSIM_001574 obo:MOLSIM_001957)
 
 # Class: obo:MOLSIM_001575 (PropPDB)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001575 "A system setup program in AmberTools that builds a larger simulation cell by repeating a crystallographic unit cell along chosen directions. It is needed when the unit cell is too thin for the cut-off distance used for non-bonded interactions, because a periodic simulation cell must be able to hold a sphere of at least that radius plus a small buffer. Repeating the cell makes the box big enough, and can also reduce artefacts from the strict symmetry that periodic copies impose. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001575 "A system setup program in AmberTools that builds a larger simulation cell by repeating a crystallographic unit cell along chosen directions. It is needed when the unit cell is too thin: under periodic boundary conditions, the cell must be at least twice the non-bonded cut-off distance across in every direction, plus a small margin. Repeating the cell makes the box big enough, and can also reduce artefacts from the strict symmetry that periodic copies impose. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001575 "AMBER 26 Reference Manual, p. 396, section 21 Setting up crystal simulations, and p. 397, section 21.2 PropPDB."@en)
 AnnotationAssertion(dcterms:source obo:MOLSIM_001575 <https://ambermd.org/doc12/Amber25.pdf>)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001575 "PropPDB"@en)
 SubClassOf(obo:MOLSIM_001575 obo:MOLSIM_001955)
@@ -13682,7 +13685,8 @@ SubClassOf(obo:MOLSIM_001608 obo:MOLSIM_000172)
 
 # Class: obo:MOLSIM_001609 (paramfit)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001609 "A utility program in AmberTools that optimizes chosen force field parameters, often dihedral terms, so that the energies or forces the force field gives over many conformations of a molecule match quantum chemical reference values. It is used when parameters are missing and cannot be supplied by analogy, or when existing ones are not accurate enough. It can also fit 1 set of parameters across several molecules at once. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001609 "A utility program in AmberTools that optimizes chosen force field parameters, often dihedral terms, so that the energies or forces the force field gives over many conformations of a molecule match quantum chemical reference values. It is used to improve existing parameters that perform poorly, such as protein backbone dihedral terms, and to create parameters that neither the standard force fields nor Antechamber can supply. It can also fit 1 set of parameters across several molecules at once. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001609 "AMBER 26 Reference Manual, p. 339, section 17 paramfit, and p. 348, section 17.5.1 Setting up to fit."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001609 "paramfit"@en)
 SubClassOf(obo:MOLSIM_001609 obo:MOLSIM_001605)
 
