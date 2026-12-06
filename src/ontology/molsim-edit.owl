@@ -13553,7 +13553,8 @@ SubClassOf(obo:MOLSIM_001590 obo:MOLSIM_001569)
 
 # Class: obo:MOLSIM_001591 (rism1d)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001591 "An analysis program that solves the 1-dimensional reference interaction site model (RISM) equations for a pure solvent, giving its structural and thermodynamic properties. Its output describes the bulk liquid with no solute present. It must be run before any 3-dimensional RISM calculation, which takes those results as input. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001591 "An analysis program that solves the 1-dimensional reference interaction site model (RISM) equations for a bulk solvent, giving its structural and thermodynamic properties. Its output describes the bulk liquid with no solute present. Every 3-dimensional RISM calculation takes this output as input, and the same output can be reused for any solute. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001591 "AMBER 26 Reference Manual, p. 119, chapter 8 Reference Interaction Site Model, p. 128, section 8.3.1 Computing bulk solvent properties with rism1d, p. 131, section 8.4 rism1d, and p. 132, section 8.4.1 Parameters, entry outlist."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001591 "rism1d"@en)
 SubClassOf(obo:MOLSIM_001591 obo:MOLSIM_001963)
 
@@ -13997,7 +13998,8 @@ SubClassOf(obo:MOLSIM_001657 obo:MOLSIM_001962)
 
 # Class: obo:MOLSIM_001658 (addles)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001658 "A system preparation program that rewrites a topology file to contain several non-interacting copies of a chosen region of a molecule, as locally enhanced sampling requires. The copies feel the rest of the system but not each other. It is run before the simulation, because the method cannot be switched on afterwards. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001658 "A system preparation program that rewrites a topology file to contain several non-interacting copies of a chosen region of a molecule, as locally enhanced sampling requires. The copies feel the rest of the system but not each other. It runs after LEaP has built and solvated the system, because LEaP cannot read a topology that already holds the copies. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001658 "AMBER 26 Reference Manual, p. 700, section 33 Locally-enchanced sampling and section 33.1 Preparing to use LES with Amber, and p. 701, section 33.2 Using the ADDLES program."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001658 "addles"@en)
 SubClassOf(obo:MOLSIM_001658 obo:MOLSIM_000259)
 
@@ -16608,7 +16610,9 @@ SubClassOf(obo:MOLSIM_002043 obo:MOLSIM_000160)
 
 # Class: obo:MOLSIM_002044 (HIP)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002044 "A programming interface, developed by AMD, that lets the same source code run on graphics processors from more than one manufacturer. It closely mirrors the interface used for NVIDIA hardware, so existing code can be converted with little change. Simulation engines use it so that 1 version of their graphics processor code serves both AMD and NVIDIA hardware. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002044 "A programming interface, developed by AMD, that lets the same source code run on graphics processors from more than one manufacturer. It closely mirrors the interface used for NVIDIA hardware, so existing code can be converted with little change. Simulation engines such as AMBER, GROMACS and OpenMM use it for their AMD graphics processor code, and keep a separate CUDA version for NVIDIA hardware. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002044 "AMBER 26 Reference Manual, p. 22, section 2.2.3 Using HIP and AMD GPUs."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002044 "GROMACS Documentation, Release 2026.3, pp. 94 and 95, section 3.9.2 Hardware background information, entry HIP."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002044 "HIP"@en)
 AnnotationAssertion(obo:IAO_0000116 obo:MOLSIM_002044 "Not to be confused with HIP, the residue name that AMBER force fields use for histidine protonated on both ring nitrogens."@en)
 SubClassOf(obo:MOLSIM_002044 obo:MOLSIM_001562)
