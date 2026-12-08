@@ -3112,6 +3112,7 @@ SubClassOf(obo:MOLSIM_000005 obo:MOLSIM_000002)
 # Class: obo:MOLSIM_000006 (model)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000006 "A simplified representation used to study a real-world system, such as a molecule or collection of molecules. In biomolecular simulation, it defines the components (atoms, residues) and their properties needed for computational analysis. This framework allows scientists to simulate and predict the system's behavior. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000006 "ISO/IEC/IEEE 24765:2017, Systems and software engineering, Vocabulary, pp. 278-279, entry 3.2485 model. doi:10.1109/IEEESTD.2017.8016712; Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 3, section 1.1.2 What is Molecular Modeling?. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:comment obo:MOLSIM_000006 "Distinct from 'MoDEL' (MOLSIM:001001), a named simulation data repository whose name differs from this term only by capitalisation. This term is the general class of representations used in simulation."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000006 "model"@en)
 
@@ -3454,12 +3455,14 @@ SubClassOf(obo:MOLSIM_000050 obo:MOLSIM_000049)
 # Class: obo:MOLSIM_000051 (RATTLE algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000051 "A constraint algorithm similar to SHAKE but designed for velocity-Verlet type integrators, ensuring that both positions and velocities satisfy the constraint conditions at the end of each time step. It involves solving constraint equations for positions first, then using those positions to solve for constrained velocities. This maintains consistency between positions and velocities under constraint. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000051 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, pp. 114-116, section 3.4 Constraint dynamics. doi:10.1093/oso/9780198803195.001.0001; Lee S.-H., Palmo K. and Krimm S. WIGGLE: A new constrained molecular dynamics algorithm in Cartesian coordinates. J. Comput. Phys. 210:171-182, 2005, p. 172. doi:10.1016/j.jcp.2005.04.006"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000051 "RATTLE algorithm"@en)
 SubClassOf(obo:MOLSIM_000051 obo:MOLSIM_000049)
 
 # Class: obo:MOLSIM_000052 (LINCS algorithm)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000052 "A constraint algorithm that holds bond lengths fixed by correcting the positions after each integration step, solving the constraint equations directly rather than by repeated adjustment. Being non-iterative makes it fast and makes its cost predictable. It is the constraint algorithm GROMACS uses by default. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000052 "A constraint algorithm that holds bond lengths fixed by correcting atomic positions after each integration step with a 2-step matrix projection and rotational correction rather than iterative adjustment. Being non-iterative makes it fast and makes its cost predictable. It is the constraint algorithm GROMACS uses by default. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000052 "GROMACS Documentation, Release 2026.3, pp. 398-399, section 5.4.5 Constraint algorithms, subsection LINCS; Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 119, section 3.4 Constraint dynamics. doi:10.1093/oso/9780198803195.001.0001"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000052 "LINCS"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000052 "linear constraint solver algorithm"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000052 "LINCS algorithm"@en)
@@ -3747,13 +3750,15 @@ SubClassOf(obo:MOLSIM_000092 obo:IAO_0000064)
 
 # Class: obo:MOLSIM_000093 (genetic algorithm)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000093 "A class of heuristic optimization algorithms inspired by the process of natural selection and evolution. They maintain a population of candidate solutions (chromosomes) that evolve over generations through processes like selection, crossover (recombination), and mutation, guided by a fitness function that evaluates solution quality. Genetic algorithms are often used for complex optimization problems where exact methods are infeasible. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000093 "A stochastic optimization algorithm modelled on natural selection and biological evolution. It maintains a population of candidate solutions (chromosomes) that evolve over generations through processes like selection, crossover (recombination), and mutation, guided by a fitness function that evaluates solution quality. Genetic algorithms are often used for complex optimization problems where exact methods are infeasible. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000093 "Wang J. and Kollman P.A. Automatic Parameterization of Force Field by Systematic Search and Genetic Algorithms. J. Comput. Chem. 22:1219-1228, 2001, p. 1221. doi:10.1002/jcc.1079; Betz R.M. and Walker R.C. Paramfit: Automated Optimization of Force Field Parameters for Molecular Dynamics Simulations. J. Comput. Chem. 36:79-87, 2015, p. 81. doi:10.1002/jcc.23775"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000093 "genetic algorithm"@en)
 SubClassOf(obo:MOLSIM_000093 obo:MOLSIM_000407)
 
 # Class: obo:MOLSIM_000094 (simulated annealing algorithm)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000094 "A probabilistic heuristic algorithm used for finding the global optimum of a function in a large search space, inspired by the annealing process in metallurgy. It starts with an initial solution and iteratively explores neighboring solutions, accepting worse solutions with a probability that decreases over time (controlled by a \"temperature\" parameter), allowing it to escape local optima. It is a metaheuristic for global optimization. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000094 "An optimization algorithm that searches for the global minimum of a function by starting at a high temperature and gradually lowering it during sampling, analogous to slowly cooling a melt to form a single crystal. It starts with an initial solution and iteratively explores neighboring solutions, accepting worse solutions with a probability that decreases over time (controlled by a \"temperature\" parameter), allowing it to escape local optima. It is a metaheuristic for global optimization. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000094 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 436-437, section 13.6.3 Simulated Annealing."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000094 "simulated annealing algorithm"@en)
 SubClassOf(obo:MOLSIM_000094 obo:MOLSIM_000407)
 
@@ -3792,6 +3797,7 @@ SubClassOf(obo:MOLSIM_000098 obo:MOLSIM_002255)
 # Class: obo:MOLSIM_000099 (bound state)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000099 "The state in which a ligand molecule is physically associated with its receptor molecule, typically residing within a specific binding site or pocket, stabilized by non-covalent interactions. Simulations often aim to characterize the structure, dynamics, and interaction energy of the ligand within the bound state, or calculate the free energy difference between the bound and unbound states (binding free energy)."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000099 "Mey A.S.J.S., Allen B.K., Bruce Macdonald H.E., Chodera J.D., Hahn D.F., Kuhn M., Michel J., Mobley D.L., Naden L.N., Prasad S., Rizzi A., Scheen J., Shirts M.R., Tresadern G. and Xu H. Best Practices for Alchemical Free Energy Calculations [Article v1.0]. Living J. Comp. Mol. Sci. 2(1):18378, 2020, pp. 6, 19. doi:10.33011/livecoms.2.1.18378; Miller B.R. III, McGee T.D. Jr., Swails J.M., Homeyer N., Gohlke H. and Roitberg A.E. MMPBSA.py: An Efficient Program for End-State Free Energy Calculations. J. Chem. Theory Comput. 8:3314-3321, 2012, p. 3314. doi:10.1021/ct300418h"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000099 "bound state"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000099 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000099 obo:MOLSIM_000098)
@@ -3799,6 +3805,7 @@ SubClassOf(obo:MOLSIM_000099 obo:MOLSIM_000098)
 # Class: obo:MOLSIM_000100 (unbound state)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000100 "The state in which a ligand molecule is not associated with the receptor molecule, typically solvated freely in the surrounding solvent or located far from the receptor's binding site. Defining the unbound state is necessary for calculating binding free energies, as it serves as the reference state relative to the bound state. It represents the ligand and receptor separated and independently solvated."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000100 "Mey A.S.J.S., Allen B.K., Bruce Macdonald H.E., Chodera J.D., Hahn D.F., Kuhn M., Michel J., Mobley D.L., Naden L.N., Prasad S., Rizzi A., Scheen J., Shirts M.R., Tresadern G. and Xu H. Best Practices for Alchemical Free Energy Calculations [Article v1.0]. Living J. Comp. Mol. Sci. 2(1):18378, 2020, pp. 5-6. doi:10.33011/livecoms.2.1.18378"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000100 "unbound state"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000100 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000100 obo:MOLSIM_000098)
@@ -3806,6 +3813,7 @@ SubClassOf(obo:MOLSIM_000100 obo:MOLSIM_000098)
 # Class: obo:MOLSIM_000101 (transition state)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000101 "In chemical kinetics and simulation, the transition state refers to a specific, high-energy, transient molecular configuration along the reaction coordinate connecting two stable states (e.g., reactant and product, or bound and unbound states). It is connected to the energy barrier that must be overcome for the transition to occur. While challenging to simulate directly due to its short lifetime, characterizing the transition state is crucial for understanding reaction mechanisms and rates, often studied using specialized simulation techniques or QM methods."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000101 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 448, section 14.1 Transition State Theory; IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 1607, entry transition state; Frenkel D. and Smit B. Understanding Molecular Simulation, 2nd edition. Academic Press, San Diego, 2002, p. 431, chapter 16 Rare Events. doi:10.1016/B978-0-12-267351-1.X5000-7"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000101 "transition state"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000101 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000101 obo:MOLSIM_002255)
@@ -3827,6 +3835,7 @@ SubClassOf(obo:MOLSIM_000103 obo:MOLSIM_000098)
 # Class: obo:MOLSIM_000104 (solvated state)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000104 "A general state referring to a molecule (either ligand or receptor, or the complex) being surrounded by solvent molecules (typically a water buffer in biological contexts). This term emphasizes the presence and influence of the solvent on the molecule's structure, dynamics, and energetics. Both the bound and unbound states are typically solvated states, and solvation effects are crucial components of binding free energies and conformational preferences."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000104 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 444, section 13.3.6 High-Speed Implementations. doi:10.1007/978-1-4419-6351-2; Miller B.R. III, McGee T.D. Jr., Swails J.M., Homeyer N., Gohlke H. and Roitberg A.E. MMPBSA.py: An Efficient Program for End-State Free Energy Calculations. J. Chem. Theory Comput. 8:3314-3321, 2012, p. 3314. doi:10.1021/ct300418h; Mey A.S.J.S., Allen B.K., Bruce Macdonald H.E., Chodera J.D., Hahn D.F., Kuhn M., Michel J., Mobley D.L., Naden L.N., Prasad S., Rizzi A., Scheen J., Shirts M.R., Tresadern G. and Xu H. Best Practices for Alchemical Free Energy Calculations [Article v1.0]. Living J. Comp. Mol. Sci. 2(1):18378, 2020, p. 6. doi:10.33011/livecoms.2.1.18378"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000104 "solvated state"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000104 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000104 obo:MOLSIM_002255)
@@ -3834,6 +3843,7 @@ SubClassOf(obo:MOLSIM_000104 obo:MOLSIM_002255)
 # Class: obo:MOLSIM_000105 (conformational state)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000105 "A specific three-dimensional arrangement or shape adopted by a flexible molecule, such as a protein or ligand. Molecules can typically exist in multiple conformational states, corresponding to different local minima on their potential energy surface, separated by energy barriers. Simulations are often used to explore the accessible conformational states, their relative populations, and the transitions between them, which are essential for molecular function and binding."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000105 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 97, section 3.4.1 The Flexible φ and ψ and Rigid ω Dihedral Angles. doi:10.1007/978-1-4419-6351-2; IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 367, entry conformation."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000105 "conformational state"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000105 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000105 obo:MOLSIM_002255)
@@ -3847,7 +3857,8 @@ SubClassOf(obo:MOLSIM_000106 obo:MOLSIM_002255)
 
 # Class: obo:MOLSIM_000107 (tautomeric state)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000107 "One of several forms of a molecule that differ by the position of a hydrogen atom and an accompanying shift of a double bond, and which interconvert readily. The forms are genuinely different molecules for a simulation, because their bonds and charges differ. Choosing the wrong one for a ligand is a common and silent source of error. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000107 "A molecular state corresponding to 1 of the readily interconverting structural isomers (tautomers) of a molecule that differ by the position of a migrating group, most commonly a proton, and an accompanying bond rearrangement. The forms are genuinely different molecules for a simulation, because their bonds and charges differ. Choosing the wrong one for a ligand is a common and silent source of error. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000107 "IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF pages 1561-1562, entry tautomerism."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000107 "tautomeric state"@en)
 SubClassOf(obo:MOLSIM_000107 obo:MOLSIM_002255)
 
@@ -4088,12 +4099,14 @@ SubClassOf(obo:MOLSIM_000139 obo:MOLSIM_000135)
 # Class: obo:MOLSIM_000140 (computational method)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000140 "A method that studies a scientific problem by calculation on a computer, for example by simulating molecular behavior, building molecular models or analyzing the resulting data. It is distinct from an experimental method, which observes a physical sample, and from a theoretical approach, which supplies the physical principles a calculation is built on. It is defined by its algorithms and by the settings given to the program that runs it. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000140 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, pp. 1-2, section 1.1 Fundamental Issues."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000140 "computational method"@en)
 SubClassOf(obo:MOLSIM_000140 obo:MOLSIM_000109)
 
 # Class: obo:MOLSIM_000141 (theoretical approach)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000141 "A method consisting of the physical principles and mathematical framework a calculation is built on, such as quantum mechanics or classical mechanics with an empirical potential. It sits above the algorithm and the software, and fixes what the calculation is able to represent at all. Two methods sharing an approach can still differ in every other respect. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000141 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 1, chapter 1 Introduction, and p. 20, section 2.1 Introduction; Braun E., Gilmer J., Mayes H.B., Mobley D.L., Monroe J.I., Prasad S., and Zuckerman D.M. Best Practices for Foundations in Molecular Simulations [Article v1.0]. Living J. Comp. Mol. Sci. 1:5957, 2019, p. 2. doi:10.33011/livecoms.1.1.5957"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000141 "theoretical approach"@en)
 SubClassOf(obo:MOLSIM_000141 obo:MOLSIM_000109)
 
@@ -4108,18 +4121,21 @@ SubClassOf(obo:MOLSIM_000142 obo:MOLSIM_000127)
 # Class: obo:MOLSIM_000143 (ligand pairs selection criteria)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000143 "A criterion applied when choosing which pairs of compounds to compare in a relative binding free energy study. The choice strongly affects whether the calculation converges, because a pair that differs by 1 atom is far easier to transform than a pair that differs by a whole ring. Such criteria cover how similar the compounds are, the range of their measured affinities, the quality of the available data and how practical the calculation is. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000143 "Mey A.S.J.S., Allen B.K., Bruce Macdonald H.E., Chodera J.D., Hahn D.F., Kuhn M., Michel J., Mobley D.L., Naden L.N., Prasad S., Rizzi A., Scheen J., Shirts M.R., Tresadern G., and Xu H. Best Practices for Alchemical Free Energy Calculations [Article v1.0]. Living J. Comp. Mol. Sci. 2(1):18378, 2020, p. 16. doi:10.33011/livecoms.2.1.18378"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000143 "ligand pairs selection criteria"@en)
 SubClassOf(obo:MOLSIM_000143 obo:IAO_0000030)
 
 # Class: obo:MOLSIM_000144 (structural similarity)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000144 "A ligand selection criterion favouring pairs of molecules that share a common core and differ only by small changes. Such pairs can be transformed into one another alchemically with few atoms changing, which helps the calculation converge and lets errors cancel. Similarity of this kind is often judged by eye or with molecular fingerprint measures. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000144 "Mey A.S.J.S., Allen B.K., Bruce Macdonald H.E., Chodera J.D., Hahn D.F., Kuhn M., Michel J., Mobley D.L., Naden L.N., Prasad S., Rizzi A., Scheen J., Shirts M.R., Tresadern G. and Xu H. Best Practices for Alchemical Free Energy Calculations [Article v1.0]. Living J. Comp. Mol. Sci. 2(1):18378, 2020, pp. 12, 16. doi:10.33011/livecoms.2.1.18378"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000144 "structural similarity"@en)
 SubClassOf(obo:MOLSIM_000144 obo:MOLSIM_000143)
 
 # Class: obo:MOLSIM_000145 (chemical similarity)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000145 "A ligand selection criterion favouring molecules that resemble each other in chemical character, such as their functional groups, polarity, charge and hydrogen bonding, often measured with chemical fingerprints or descriptors. It is related to structural similarity but looks at the chemical nature of the difference rather than only at a shared core. Choosing chemically similar pairs helps keep an alchemical transformation smooth. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000145 "Hawkins P.C.D., Skillman A.G., and Nicholls A. Comparison of Shape-Matching and Docking as Virtual Screening Tools. J. Med. Chem. 50:74-82, 2007, pp. 75-76 and 79. doi:10.1021/jm0603365"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000145 "chemical similarity"@en)
 SubClassOf(obo:MOLSIM_000145 obo:MOLSIM_000143)
 
@@ -4138,6 +4154,7 @@ SubClassOf(obo:MOLSIM_000147 obo:MOLSIM_000143)
 # Class: obo:MOLSIM_000148 (experimental data availability)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000148 "This practical criterion emphasizes selecting ligands for which reliable experimental data, particularly binding affinity measurements (like Ki, Kd, or IC50), already exist. Having high-quality experimental data is essential for validating the computational predictions and assessing the accuracy of the methods used. Availability of structural data (e.g., co-crystal structures) is also highly valuable."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000148 "Pearlman D.A. and Charifson P.S. Are Free Energy Calculations Useful in Practice? A Comparison with Rapid Scoring Functions for the p38 MAP Kinase Protein System. J. Med. Chem. 44:3417-3423, 2001, pp. 3418 and 3421. doi:10.1021/jm0100279"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000148 "experimental data availability"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000148 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_000148 obo:MOLSIM_000143)
@@ -4151,6 +4168,7 @@ SubClassOf(obo:MOLSIM_000149 obo:MOLSIM_000143)
 # Class: obo:MOLSIM_000150 (structural change)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000150 "A ligand selection criterion based on how large and of what kind the difference between 2 candidate compounds is. Small, local changes, such as adding a methyl group or swapping a halogen for another, usually converge quickly, while opening a ring or changing the net charge does not. Smaller changes generally give more reliable relative free energy results. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000150 "Mey A.S.J.S., Allen B.K., Bruce Macdonald H.E., Chodera J.D., Hahn D.F., Kuhn M., Michel J., Mobley D.L., Naden L.N., Prasad S., Rizzi A., Scheen J., Shirts M.R., Tresadern G., and Xu H. Best Practices for Alchemical Free Energy Calculations [Article v1.0]. Living J. Comp. Mol. Sci. 2(1):18378, 2020, pp. 15-16 and 20. doi:10.33011/livecoms.2.1.18378"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000150 "structural changes"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000150 "structural change"@en)
 SubClassOf(obo:MOLSIM_000150 obo:MOLSIM_000143)
@@ -4158,6 +4176,7 @@ SubClassOf(obo:MOLSIM_000150 obo:MOLSIM_000143)
 # Class: obo:MOLSIM_000151 (computational feasibility)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000151 "A ligand selection criterion asking whether the calculations a candidate would require can be completed with the time and computing available. A charged or highly flexible ligand may need many times the sampling of a neutral rigid one. It is applied before the calculation, since discovering the answer afterwards wastes the whole effort. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000151 "Mey A.S.J.S., Allen B.K., Bruce Macdonald H.E., Chodera J.D., Hahn D.F., Kuhn M., Michel J., Mobley D.L., Naden L.N., Prasad S., Rizzi A., Scheen J., Shirts M.R., Tresadern G., and Xu H. Best Practices for Alchemical Free Energy Calculations [Article v1.0]. Living J. Comp. Mol. Sci. 2(1):18378, 2020, pp. 8-10. doi:10.33011/livecoms.2.1.18378"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000151 "computational feasibility"@en)
 SubClassOf(obo:MOLSIM_000151 obo:MOLSIM_000143)
 
@@ -4170,12 +4189,14 @@ SubClassOf(obo:MOLSIM_000152 obo:MOLSIM_000143)
 # Class: obo:MOLSIM_000153 (structural data quality)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000153 "A ligand selection criterion based on how good the experimental structure of the complex is, judged by resolution, how well the model fits the data, and whether the ligand is clearly resolved. A poorly resolved ligand may be placed wrongly, and a calculation started from it inherits that error. It is assessed before the structure is used, not after a result looks wrong. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000153 "Mey A.S.J.S., Allen B.K., Bruce Macdonald H.E., Chodera J.D., Hahn D.F., Kuhn M., Michel J., Mobley D.L., Naden L.N., Prasad S., Rizzi A., Scheen J., Shirts M.R., Tresadern G. and Xu H. Best Practices for Alchemical Free Energy Calculations [Article v1.0]. Living J. Comp. Mol. Sci. 2(1):18378, 2020, pp. 10, 12. doi:10.33011/livecoms.2.1.18378"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000153 "structural data quality"@en)
 SubClassOf(obo:MOLSIM_000153 obo:MOLSIM_000143)
 
 # Class: obo:MOLSIM_000154 (stability in simulations)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000154 "A ligand selection criterion based on whether the compound stays bound and in a consistent pose during a trial simulation. A ligand that drifts out of its site, or flips between poses, gives a free energy that depends on how long the run was. Testing it with a short simulation before committing to a full calculation is cheaper than discovering it afterwards. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000154 "Mey A.S.J.S., Allen B.K., Bruce Macdonald H.E., Chodera J.D., Hahn D.F., Kuhn M., Michel J., Mobley D.L., Naden L.N., Prasad S., Rizzi A., Scheen J., Shirts M.R., Tresadern G., and Xu H. Best Practices for Alchemical Free Energy Calculations [Article v1.0]. Living J. Comp. Mol. Sci. 2(1):18378, 2020, pp. 11, 27, and 35. doi:10.33011/livecoms.2.1.18378"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000154 "stability in simulations"@en)
 SubClassOf(obo:MOLSIM_000154 obo:MOLSIM_000143)
 
@@ -4518,6 +4539,7 @@ SubClassOf(obo:MOLSIM_000198 obo:MOLSIM_000195)
 # Class: obo:MOLSIM_000199 (grand canonical ensemble)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000199 "A statistical ensemble representing open systems where the chemical potential (μ), the system volume (V), and the temperature (T) are held constant; hence often called the μVT ensemble. The system can exchange both energy (with a heat bath at T) and particles (with a particle reservoir at chemical potential μ). Simulations in this ensemble are useful for studying systems where the number of particles can change, such as adsorption phenomena, phase equilibria (vapor-liquid), or systems involving chemical reactions where concentrations are fixed rather than particle numbers. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000199 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, pp. 52, 54, section 2.2 Common statistical ensembles. doi:10.1093/oso/9780198803195.001.0001; Frenkel D. and Smit B. Understanding Molecular Simulation, 2nd edition. Academic Press, San Diego, 2002, p. 127, section 5.6 Grand-Canonical Ensemble, and p. 365, section 13.6 Other Ensembles. doi:10.1016/B978-0-12-267351-1.X5000-7"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000199 "µVT ensemble"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000199 "grand canonical ensemble"@en)
 SubClassOf(obo:MOLSIM_000199 obo:MOLSIM_000195)
@@ -4525,6 +4547,7 @@ SubClassOf(obo:MOLSIM_000199 obo:MOLSIM_000195)
 # Class: obo:MOLSIM_000200 (protein structure determination method)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000200 "Protein structure determination methods refer to the experimental techniques used to obtain high-resolution three-dimensional atomic coordinates of protein molecules. These methods provide the foundational structural data used in biomolecular simulations, structure-based drug design, and understanding protein function. The primary techniques include X-ray crystallography, NMR spectroscopy, and cryo-electron microscopy."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000200 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 4 and p. 18-21, section 1.3 Biomodeling from Experimental Progress in Proteins and Nucleic Acids. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000200 "protein structure determination method"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000200 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_000200 obo:MOLSIM_000304)
@@ -4532,6 +4555,7 @@ SubClassOf(obo:MOLSIM_000200 obo:MOLSIM_000304)
 # Class: obo:MOLSIM_000201 (X-ray crystallography)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000201 "A protein structure determination method that works out the 3-dimensional structure of a molecule from the pattern produced when X-rays are diffracted by a crystal of that molecule. The diffraction pattern gives the arrangement of electrons as an electron density map, into which the atomic structure is built. It can give very high-resolution structures. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000201 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 19, section 1.3.3 The Technique of X-ray Crystallography. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000201 "X-ray"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000201 "X-ray crystallography"@en)
 SubClassOf(obo:MOLSIM_000201 obo:MOLSIM_000200)
@@ -4539,6 +4563,7 @@ SubClassOf(obo:MOLSIM_000201 obo:MOLSIM_000200)
 # Class: obo:MOLSIM_000202 (nuclear magnetic resonance)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000202 "Nuclear Magnetic Resonance (NMR) spectroscopy is an experimental technique used to determine protein structures, typically in solution, by exploiting the magnetic properties of atomic nuclei. It measures distances between specific pairs of atoms (primarily hydrogens using the Nuclear Overhauser Effect) and torsion angle restraints based on spin-spin coupling. These experimentally derived restraints are then used to calculate an ensemble of structures consistent with the data."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000202 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 20-22, section 1.3.4 The Technique of NMR Spectroscopy. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000202 "NMR"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000202 "nuclear magnetic resonance"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000202 orcid:0009-0007-1391-4986)
@@ -4561,6 +4586,7 @@ SubClassOf(obo:MOLSIM_000204 obo:MOLSIM_000006)
 # Class: obo:MOLSIM_000205 (AM1-BCC)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000205 "A widely used method for assigning atom-centered partial charges to organic molecules, particularly suitable for general force fields like GAFF (stands for Austin Model 1 - Bond Charge Correction). It involves a two-step process: first, charges are calculated using the computationally inexpensive semi-empirical AM1 quantum mechanical method; second, empirical Bond Charge Corrections (BCCs) are added to these initial charges based on atom and bond types to make them better reproduce the electrostatic potential obtained from higher-level QM calculations (typically HF/6-31G*). AM1-BCC aims to provide a balance between speed and accuracy for charging diverse organic ligands. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000205 "Jakalian A., Jack D.B., and Bayly C.I. Fast, Efficient Generation of High-Quality Atomic Charges. AM1-BCC Model: II. Parameterization and Validation. J. Comput. Chem. 23:1623-1641, 2002, p. 1623. doi:10.1002/jcc.10128"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000205 "AM1-BCC"@en)
 SubClassOf(obo:MOLSIM_000205 obo:MOLSIM_000204)
 DisjointClasses(obo:MOLSIM_000205 obo:MOLSIM_000206)
@@ -4568,6 +4594,7 @@ DisjointClasses(obo:MOLSIM_000205 obo:MOLSIM_000206)
 # Class: obo:MOLSIM_000206 (restrained electrostatic potential)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000206 "A popular method for deriving high-quality partial atomic charges for molecules, frequently used in conjunction with the AMBER force fields. It involves calculating the quantum mechanical electrostatic potential (ESP) on a grid of points around the molecule (typically using Hartree-Fock or DFT methods), and then fitting atom-centered point charges to reproduce this ESP using a least-squares algorithm. Crucially, 'restraints' (typically hyperbolic penalties) are applied during the fitting process to prevent unrealistically large charges on buried atoms and ensure transferability, often performed in multiple stages for chemical equivalence. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000206 "Bayly C.I., Cieplak P., Cornell W.D., and Kollman P.A. A Well-Behaved Electrostatic Potential Based Method Using Charge Restraints for Deriving Atomic Charges: The RESP Model. J. Phys. Chem. 97:10269-10280, 1993, p. 10269-10271. doi:10.1021/j100142a004"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000206 "RESP"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000206 "restrained electrostatic potential"@en)
 SubClassOf(obo:MOLSIM_000206 obo:MOLSIM_000204)
@@ -4648,6 +4675,7 @@ SubClassOf(obo:MOLSIM_000216 obo:MOLSIM_000004)
 # Class: obo:MOLSIM_000217 (AMBER)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000217 "A widely used package of biomolecular simulation software, encompassing both a suite of programs (AmberTools) for simulation preparation, analysis, and modeling, and a high-performance simulation engine (pmemd) for running MD and free energy calculations. AMBER is associated with a popular family of force fields (e.g., ff14SB, GAFF) and is extensively used for simulating proteins, nucleic acids, lipids, and organic molecules. It includes capabilities for classical MD, QM/MM, and various advanced simulation techniques."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000217 "AMBER 26 Reference Manual, p. 15, p. 17, and p. 551, sections 1 Introduction, 1.1.2 Simulation programs, and 27.1 Thermodynamic integration."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000217 "AmberMD"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000217 "AMBER"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000217 orcid:0000-0002-2294-5393)
@@ -4656,6 +4684,7 @@ SubClassOf(obo:MOLSIM_000217 obo:MOLSIM_001664)
 # Class: obo:MOLSIM_000218 (AmberTools)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000218 "The freely available component of the AMBER software package, containing numerous programs and utilities for biomolecular simulation tasks excluding the main high-performance simulation engine (pmemd). AmberTools includes programs for system setup (tleap), trajectory analysis (cpptraj), structure preparation (antechamber), energy minimization and basic MD simulation (sander), QM calculations (sqm), free energy analysis (mmpbsa), and many others. It provides the essential infrastructure for preparing, analyzing, and modeling simulations run with AMBER or other programs."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000218 "AMBER 26 Reference Manual, p. 15-18 and p. 155, sections 1 Introduction, 1.1 Information flow in Amber, and 9 sqm: Semi-empirical quantum chemistry."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000218 "AmberTools"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000218 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_000218 obo:MOLSIM_001664)
@@ -4879,6 +4908,7 @@ SubClassOf(obo:MOLSIM_000247 obo:MOLSIM_001664)
 # Class: obo:MOLSIM_000248 (CHARMM)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000248 "A versatile and long-established software package for molecular simulation, encompassing molecular mechanics (MM) and dynamics (MD), as well as capabilities for QM/MM and complex modeling tasks (stands for Chemistry at HARvard Macromolecular Mechanics). CHARMM is associated with its own widely used force field family (e.g., CHARMM36) and provides extensive functionalities for preparing, running, and analyzing simulations, particularly for proteins, lipids, nucleic acids, and carbohydrates. Both a free academic version and a licensed version exist."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000248 "Jo S., Kim T., Iyer V.G., and Im W. CHARMM-GUI: A Web-Based Graphical User Interface for CHARMM. J. Comput. Chem. 29:1859-1865, 2008, p. 1859. doi:10.1002/jcc.20945"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000248 "CHARMM"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000248 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_000248 obo:MOLSIM_001664)
@@ -4923,6 +4953,7 @@ SubClassOf(obo:MOLSIM_000253 obo:IAO_0000064)
 # Class: obo:MOLSIM_000254 (hierarchical agglomerative bottom-up algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000254 "A clustering algorithm that builds a hierarchy of clusters by starting with each data point as its own cluster and repeatedly merging the 2 closest clusters until a single cluster containing all points remains. This process creates a tree-like structure (dendrogram) that can be cut at different levels to obtain different numbers of clusters. It provides a nested partitioning of the data based on similarity. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000254 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 602, section 18.7 Clustering Methods; CPPTRAJ Manual, version of 7 December 2026, p. 250, section 13.5 cluster."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000254 "hierarchical agglomerative bottom-up algorithm"@en)
 SubClassOf(obo:MOLSIM_000254 obo:MOLSIM_000253)
 
@@ -5076,13 +5107,15 @@ SubClassOf(obo:MOLSIM_000273 obo:MOLSIM_000272)
 
 # Class: obo:MOLSIM_000274 (mbondi)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000274 "A set of van der Waals radii derived from the Bondi set with adjustments for particular atom types, chiefly hydrogen. It is the default radii set in the AMBER LEaP program and the one recommended for the Hawkins-Cramer-Truhlar generalized Born model (igb=1). The prefix stands for modified. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000274 "A radii set of modified Bondi atomic radii used in AMBER generalized Born and Poisson-Boltzmann calculations. It is the default radii set in the AMBER LEaP program and the one recommended for the Hawkins-Cramer-Truhlar generalized Born model (igb=1). The prefix stands for modified. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000274 "AMBER 26 Reference Manual, p. 271, section 14.6.40 set, entry PBRadii."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000274 "mbondi"@en)
 SubClassOf(obo:MOLSIM_000274 obo:MOLSIM_000272)
 
 # Class: obo:MOLSIM_000275 (mbondi2)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000275 "A set of van der Waals radii that is the second modification of the Bondi set in AMBER, introduced with the generalized Born model of Onufriev, Bashford and Case. It is the radii set recommended for that model (igb=2 and igb=5), and for nucleic acids it is also used with the GB-Neck2 model. Like the other modified Bondi sets, it changes the radii of some atoms, chiefly hydrogens, to improve generalized Born solvation energies. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000275 "AMBER 26 Reference Manual, p. 271, section 14.6.40 set, entry PBRadii."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000275 "mbondi2"@en)
 SubClassOf(obo:MOLSIM_000275 obo:MOLSIM_000272)
 
@@ -5144,6 +5177,7 @@ SubClassOf(obo:MOLSIM_000282 obo:MOLSIM_001684)
 # Class: obo:MOLSIM_000283 (AMBER-FEW)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000283 "A workflow program for AMBER and AmberTools that automates the calculation of binding free energies for a set of ligands that bind to the same receptor. It sets up and analyses the simulations for 3 approaches: MM-PBSA and MM-GBSA, linear interaction energy, and thermodynamic integration. It is written in Perl and calls AmberTools programs such as tleap, antechamber and cpptraj. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000283 "AMBER 26 Reference Manual, p. 969, section 41 FEW."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000283 "AMBER-FEW"@en)
 SubClassOf(obo:MOLSIM_000283 obo:MOLSIM_000296)
 
@@ -5233,6 +5267,7 @@ SubClassOf(obo:MOLSIM_000295 obo:MOLSIM_000286)
 # Class: obo:MOLSIM_000296 (free energy workflow)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000296 "A workflow that sets up, runs and analyses a free energy calculation as one automated sequence. It manages the many coupling states, their simulations and the collection of their output, which is otherwise done by hand and easily got wrong. It is what makes a campaign over many ligands practical. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000296 "Mey A.S.J.S., Allen B.K., Bruce Macdonald H.E., Chodera J.D., Hahn D.F., Kuhn M., Michel J., Mobley D.L., Naden L.N., Prasad S., Rizzi A., Scheen J., Shirts M.R., Tresadern G., and Xu H. Best Practices for Alchemical Free Energy Calculations [Article v1.0]. Living J. Comp. Mol. Sci. 2(1):18378, 2020, p. 38-39, sections 9 Conclusions and 10 Selection of available software packages. doi:10.33011/livecoms.2.1.18378"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000296 "FEW"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000296 "free energy workflow"@en)
 SubClassOf(obo:MOLSIM_000296 obo:MOLSIM_000167)
@@ -5625,6 +5660,7 @@ SubClassOf(obo:MOLSIM_000349 obo:MOLSIM_000400)
 # Class: obo:MOLSIM_000350 (small angle x-ray scattering)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000350 "An experimental technique that measures the X-rays scattered at small angles by a sample in solution, and from that pattern infers the overall size and shape of the molecules in it. Because it works in solution it reports on the ensemble actually present, not on 1 crystallised conformation. It gives low-resolution shape rather than atomic positions. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000350 "Schneidman-Duhovny D., Hammel M., and Sali A. FoXS: a web server for rapid computation and fitting of SAXS profiles. Nucleic Acids Res. 38:W540-W544, 2010, p. W540. doi:10.1093/nar/gkq461; Svergun D., Barberato C., and Koch M.H.J. CRYSOL - a Program to Evaluate X-ray Solution Scattering of Biological Macromolecules from Atomic Coordinates. J. Appl. Cryst. 28:768-773, 1995, p. 768."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000350 "SAXS"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000350 "small angle x-ray scattering"@en)
 SubClassOf(obo:MOLSIM_000350 obo:MOLSIM_000990)
@@ -6168,6 +6204,7 @@ SubClassOf(obo:MOLSIM_000423 obo:MOLSIM_000858)
 # Class: obo:MOLSIM_000424 (transition state search algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000424 "An optimization algorithm that locates a first-order saddle point on a potential energy surface, where the energy is at a maximum along 1 direction and a minimum along all others. It differs from a minimiser in having to climb in a chosen direction rather than descend in every one. The saddle point it finds is the transition state that sets a reaction barrier. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000424 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 418, section 13.4 Optimizing General Functions: Finding Saddle Points (Transition Structures), and p. 448, section 14.1 Transition State Theory."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000424 "transition state search algorithm"@en)
 SubClassOf(obo:MOLSIM_000424 obo:MOLSIM_000407)
 
@@ -6280,6 +6317,7 @@ SubClassOf(obo:MOLSIM_000439 obo:MOLSIM_001085)
 # Class: obo:MOLSIM_000440 (NMR data format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000440 "A category of data formats for files containing information derived from Nuclear Magnetic Resonance (NMR) experiments. These formats are used to store and exchange experimental data, such as structural restraints, that can be used in simulations."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000440 "AMBER 26 Reference Manual, p. 669-670 and p. 687, sections 31 NMR refinement, 31.1 Distance, angle and torsional restraints, and 31.7.5 Using NMR exchange format (NEF) files."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000440 "NMR data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000440 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_000440 obo:IAO_0000098)
@@ -6301,12 +6339,14 @@ SubClassOf(obo:MOLSIM_000442 obo:MOLSIM_010022)
 # Class: obo:MOLSIM_000443 (xyzv format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000443 "A text data format for volumetric data in which each line gives the x, y and z coordinates of 1 grid point followed by the value at that point, with no header or footer. Because every point carries its own coordinates, it is simple to read but larger and slower than formats that state the grid once. AMBER 3D-RISM calculations can write their solvent distributions in it. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000443 "AMBER 26 Reference Manual, p. 154, section 8.7.8 XYZV volumetric data."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000443 "xyzv format"@en)
 SubClassOf(obo:MOLSIM_000443 obo:MOLSIM_000909)
 
 # Class: obo:MOLSIM_000444 (tleap input format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000444 "A script file format for the tleap program in AmberTools, used to build a molecular system for simulation. It contains a sequence of commands to load molecular structures, apply force fields, add solvent, and save the final topology and coordinate files. This format is a fundamental part of the system preparation stage in an Amber workflow. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000444 "AMBER 26 Reference Manual, pp. 15-16, 247, 251, chapter 1 Introduction, section 1.1.1 Preparatory programs, section 14.1 Introduction and section 14.3 Running LEaP."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000444 "tleap input format"@en)
 SubClassOf(obo:MOLSIM_000444 obo:MOLSIM_000438)
 
@@ -6330,6 +6370,7 @@ SubClassOf(obo:MOLSIM_000446 obo:MOLSIM_001088)
 # Class: obo:MOLSIM_000447 (identifier)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000447 "A name, code or label assigned to an entity, a data record or a concept that distinguishes it unambiguously from others within a given context. Accession numbers in databases, chain letters in a protein structure and atom names in a topology are all examples. Identifiers are what let a piece of information be referred to, retrieved and linked reliably. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000447 "ISO/IEC/IEEE 24765:2017, Systems and software engineering, Vocabulary, p. 211, entry 3.1861 identifier. doi:10.1109/IEEESTD.2017.8016712"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000447 "identifier"@en)
 SubClassOf(obo:MOLSIM_000447 obo:IAO_0000030)
 
@@ -6408,6 +6449,7 @@ SubClassOf(obo:MOLSIM_000457 obo:MOLSIM_000456)
 # Class: obo:MOLSIM_000458 (fluorescence spectroscopy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000458 "Fluorescence spectroscopy is an experimental technique that measures the light emitted by a substance after it has absorbed light. A molecule absorbs light at one wavelength, promoting it to an excited electronic state, and then emits light at a longer, lower-energy wavelength as it relaxes back down. This technique is highly sensitive and is widely used to study molecular conformation, binding, and dynamics by monitoring changes in the fluorescence signal."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000458 "Atkins P. and Friedman R. Molecular Quantum Mechanics, 4th edition. Oxford University Press, Oxford, 2005, p. 398, section 11.11 Radiative decay; IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 626, entry fluorescence."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000458 "fluorescence spectroscopy"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000458 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000458 obo:MOLSIM_001008)
@@ -6475,6 +6517,7 @@ SubClassOf(obo:MOLSIM_000466 obo:MOLSIM_001119)
 # Class: obo:MOLSIM_000467 (Forster resonance energy transfer)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000467 "Förster Resonance Energy Transfer (FRET) is a specific phenomenon in fluorescence spectroscopy where an excited donor fluorophore non-radiatively transfers its energy to a nearby acceptor fluorophore. The efficiency of this energy transfer is extremely sensitive to the distance between the two molecules, making it a \"spectroscopic ruler.\""@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000467 "IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF pages 634-635, entry Förster-resonance-energy transfer FRET."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000467 "FRET"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000467 "Forster resonance energy transfer"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000467 orcid:0009-0007-1391-4986)
@@ -6482,7 +6525,8 @@ SubClassOf(obo:MOLSIM_000467 obo:MOLSIM_000458)
 
 # Class: obo:MOLSIM_000468 (MRC format)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000468 "A binary file format used to store three-dimensional images or maps, common in electron microscopy. It is the standard format for storing 3D density maps in cryo-electron microscopy (cryo-EM) and is also used in X-ray crystallography. This format is essential for the visualization and analysis of volumetric data in structural biology. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000468 "A binary volumetric data format used to store 3-dimensional density maps in electron microscopy. It is the standard format for storing 3D density maps in cryo-electron microscopy (cryo-EM) and is also used in X-ray crystallography. This format is essential for the visualization and analysis of volumetric data in structural biology. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000468 "AMBER 26 Reference Manual, p. 153, section 8.7.6 MRC and CCP4 volumetric data; Zhang S., Krieger J.M., Zhang Y., Kaya C., Kaynak B., Mikulska-Ruminska K., Doruker P., Li H. and Bahar I. ProDy 2.0: increased scale and scope after 10 years of protein dynamics modelling with Python. Bioinformatics 37:3657-3659, 2021, p. 3658. doi:10.1093/bioinformatics/btab187"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000468 "MRC format"@en)
 SubClassOf(obo:MOLSIM_000468 obo:MOLSIM_000909)
 
@@ -7411,6 +7455,7 @@ SubClassOf(obo:MOLSIM_000592 obo:MOLSIM_001091)
 # Class: obo:MOLSIM_000593 (CPPTRAJ standard output format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000593 "A text data format in which cpptraj writes time-series results by default, as columns of numbers with the frame or time in the first column and the calculated values in the rest. It is space-delimited and carries no header structure beyond a comment line, so plotting and analysis programs read it directly. Files are commonly given the extension .dat. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000593 "CPPTRAJ Manual, version of 7 December 2026, pp. 23, 25, 27-28, 31, section 5 Data Sets and Data Files, section 6 Data File Options, and section 6.1 Standard Data File Options."@en)
 AnnotationAssertion(rdfs:comment obo:MOLSIM_000593 "Typically with .dat extension, but could be using other file extension."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000593 "CPPTRAJ standard output format"@en)
 SubClassOf(obo:MOLSIM_000593 obo:MOLSIM_000590)
@@ -7418,13 +7463,15 @@ SubClassOf(obo:MOLSIM_000593 obo:MOLSIM_000590)
 # Class: obo:MOLSIM_000594 (Gnuplot data format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000594 "A data file format designed to be used with the Gnuplot plotting program. It typically consists of columns of numerical data in a simple text-based layout that Gnuplot can easily parse and visualize. This format is widely used for generating scientific graphs and plots from raw data. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000594 "CPPTRAJ Manual, version of 7 December 2026, pp. 25, 32, section 6 Data File Options and section 6.3 Gnuplot Data File Options."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000594 "gnu format"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000594 "Gnuplot data format"@en)
 SubClassOf(obo:MOLSIM_000594 obo:MOLSIM_000590)
 
 # Class: obo:MOLSIM_000595 (XPLOR format)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000595 "A file format associated with the XPLOR-NIH software, used for representing 3D grid data. It is a text-based format that defines a grid and the data values at each point, often used for electron density maps. This format is a common way to store volumetric data in crystallography and NMR. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000595 "A volumetric data format associated with the XPLOR software, used to store 3-dimensional grid data. It is a text-based format that defines a grid and the data values at each point, often used for electron density maps. This format is a common way to store volumetric data in crystallography and NMR. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000595 "Pettersen E.F., Goddard T.D., Huang C.C., Couch G.S., Greenblatt D.M., Meng E.C. and Ferrin T.E. UCSF Chimera: A visualization system for exploratory research and analysis. J. Comput. Chem. 25:1605-1612, 2004, p. 1609. doi:10.1002/jcc.20084; AMBER 26 Reference Manual, p. 841, section 38.12.39 grid."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000595 "XPLOR format"@en)
 SubClassOf(obo:MOLSIM_000595 obo:MOLSIM_000909)
 
@@ -7439,6 +7486,7 @@ SubClassOf(obo:MOLSIM_000596 obo:MOLSIM_000909)
 # Class: obo:MOLSIM_000597 (DX format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000597 "A file format for the OpenDX (Data Explorer) visualization program, used to represent 3D grid-based data. It stores scalar or vector data on a regular grid, making it suitable for visualizing properties like electrostatic potential or molecular density. This format is a common output for scientific programs that generate volumetric data. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000597 "AMBER 26 Reference Manual, p. 153, section 8.7.7 DX volumetric data; CPPTRAJ Manual, version of 7 December 2026, p. 23, section 5 Data Sets and Data Files; Griebel M., Knapek S. and Zumbusch G. Numerical Simulation in Molecular Dynamics: Numerics, Algorithms, Parallelization, Applications. Springer, Berlin, 2007, pp. 420-421, section A.2 Suggestions for Coding and Visualization."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000597 "OpenDX format"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000597 "DX format"@en)
 SubClassOf(obo:MOLSIM_000597 obo:MOLSIM_000909)
@@ -7522,7 +7570,8 @@ SubClassOf(obo:MOLSIM_000607 obo:MOLSIM_000917)
 
 # Class: obo:MOLSIM_000608 (CCP4 map format)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000608 "A binary data format that stores 3-dimensional volumetric data on a regular grid, most often electron density from X-ray crystallography or a map from cryogenic electron microscopy. It is closely related to, and largely compatible with, the MRC format. It lets the shape of a protein or nucleic acid be seen and interpreted. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000608 "A binary volumetric data format for 3-dimensional gridded values, including X-ray crystallographic and electron microscopy density maps. It is closely related to, and largely compatible with, the MRC format. It lets the shape of a protein or nucleic acid be seen and interpreted. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000608 "AMBER 26 Reference Manual, p. 153, section 8.7.6 MRC and CCP4 volumetric data; Pettersen E.F., Goddard T.D., Huang C.C., Couch G.S., Greenblatt D.M., Meng E.C. and Ferrin T.E. UCSF Chimera: A visualization system for exploratory research and analysis. J. Comput. Chem. 25:1605-1612, 2004, p. 1609. doi:10.1002/jcc.20084"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000608 ".ccp4")
 AnnotationAssertion(rdfs:label obo:MOLSIM_000608 "CCP4 map format"@en)
 SubClassOf(obo:MOLSIM_000608 obo:MOLSIM_000909)
@@ -7801,6 +7850,7 @@ SubClassOf(obo:MOLSIM_000643 obo:MOLSIM_001185)
 # Class: obo:MOLSIM_000644 (HF/6-31G* RESP)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000644 "A protocol for deriving atomic charges in which the electrostatic potential is computed at the Hartree-Fock level with the 6-31G* basis set, then point charges are fitted to it with a restraint pulling buried charges towards zero. That combination is not the most accurate available; it is used because it systematically overestimates polarity by about the amount a simulation in fixed-charge water requires. It is the convention behind many AMBER force fields, including the general AMBER force fields, so charges for a new molecule used with them are usually derived the same way. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000644 "AMBER 26 Reference Manual, p. 322, p. 380, and p. 382, sections 16 Antechamber and GAFF, 20 Electrostatic Parameterization with py_resp.py, and 20.2 py_resp.py Usage."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000644 "HF/6-31G* RESP"@en)
 SubClassOf(obo:MOLSIM_000644 obo:MOLSIM_000206)
 
@@ -8891,6 +8941,7 @@ SubClassOf(obo:MOLSIM_000796 obo:MOLSIM_000049)
 # Class: obo:MOLSIM_000797 (SETTLE algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000797 "An analytical (non-iterative) constraint algorithm specifically designed for rigid water models like TIP3P or SPC/E, where both bond lengths and the bond angle are fixed. Because the geometry is simple and fixed, the constraint equations for a water molecule can be solved analytically, making SETTLE significantly faster than iterative methods like SHAKE for constraining water. It is highly efficient for simulations with explicit water. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000797 "GROMACS Documentation, Release 2026.3, p. 398, section 5.4.5 Constraint algorithms, subsection SETTLE, and p. 470, section 5.6.4 Constraint algorithms; Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 118, section 3.4 Constraint dynamics. doi:10.1093/oso/9780198803195.001.0001"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000797 "SETTLE algorithm"@en)
 SubClassOf(obo:MOLSIM_000797 obo:MOLSIM_000049)
 
@@ -9212,6 +9263,7 @@ SubClassOf(obo:MOLSIM_000840 obo:MOLSIM_000838)
 # Class: obo:MOLSIM_000841 (empirical method)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000841 "A computational method that uses a simplified energy function whose parameters were fitted to experimental measurements or to more accurate calculations, rather than derived from first principles. The fitting is what makes it fast enough for large systems. It is also its limit: the method is reliable only for systems resembling those it was fitted to. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000841 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. xx and p. 20, section 2.1 Introduction."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000841 "empirical method"@en)
 SubClassOf(obo:MOLSIM_000841 obo:MOLSIM_000141)
 
@@ -9738,7 +9790,8 @@ SubClassOf(obo:MOLSIM_000908 obo:IAO_0000098)
 
 # Class: obo:MOLSIM_000909 (volumetric data format)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000909 "A data format that stores a property varying continuously through 3-dimensional space, such as electron density or electrostatic potential, as values on a regular grid of points. A file in one of these formats states the grid's origin, its dimensions and its spacing, then lists a value for each point. They are used to visualize and analyse spatial distributions from simulation or from experiment. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000909 "A data format that stores a property varying continuously through 3-dimensional space, such as electron density or electrostatic potential, as values on a regular grid of points. Most files in these formats state the grid's origin, dimensions and spacing in a header before listing a value for each point, although some plain-text formats record the coordinates on every line instead. They are used to visualize and analyse spatial distributions from simulation or from experiment. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000909 "Pettersen E.F., Goddard T.D., Huang C.C., Meng E.C., Couch G.S., Croll T.I., Morris J.H. and Ferrin T.E. UCSF ChimeraX: Structure visualization for researchers, educators, and developers. Protein Sci. 30:70-82, 2021, p. 71. doi:10.1002/pro.3943; AMBER 26 Reference Manual, pp. 153-154, sections 8.7.7 DX volumetric data and 8.7.8 XYZV volumetric data."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000909 "volumetric data format"@en)
 SubClassOf(obo:MOLSIM_000909 obo:IAO_0000098)
 
@@ -9752,6 +9805,7 @@ SubClassOf(obo:MOLSIM_000910 obo:IAO_0000098)
 # Class: obo:MOLSIM_000911 (analysis script)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000911 "A script holding the sequence of commands that an analysis program or library carries out on simulation data. It records exactly what was computed and in what order, so an analysis can be repeated. It is often the only surviving record of how a published number was obtained. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000911 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 210, section 5.7.1 Input/output and file handling. doi:10.1093/oso/9780198803195.001.0001; CPPTRAJ Manual, version of 7 December 2026, p. 12, section 2.4 Batch mode.; GROMACS Documentation, Release 2026.3, p. 634, section 7.1 Guide to Writing MD Programs."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000911 "analysis script"@en)
 SubClassOf(obo:MOLSIM_000911 obo:MOLSIM_001074)
 
@@ -9787,6 +9841,7 @@ SubClassOf(obo:MOLSIM_000915 obo:MOLSIM_000914)
 # Class: obo:MOLSIM_000916 (Ptraj script format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000916 "A text data format holding a sequence of commands for the ptraj or cpptraj trajectory analysis programs of AmberTools. A file in this format names the input trajectories with trajin, may name a reference structure, and then lists analysis commands such as rms, distance, hbond, radgyr or cluster. It is the record of how a trajectory was post-processed. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000916 "CPPTRAJ Manual, version of 7 December 2026, pp. 8, 12, section 1 Introduction and section 2.4 Batch mode; AMBER 26 Reference Manual, p. 230, chapter 12 Using energies and forces from an external library."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000916 "Ptraj script format"@en)
 SubClassOf(obo:MOLSIM_000916 obo:MOLSIM_000438)
 
@@ -10140,6 +10195,7 @@ SubClassOf(obo:MOLSIM_000990 obo:MOLSIM_000988)
 # Class: obo:MOLSIM_001008 (spectroscopy)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001008 "Spectroscopy is the study of how matter interacts with energy, particularly electromagnetic radiation like light. By analyzing how energy is absorbed, emitted, or scattered by a substance, we can learn about its atomic and molecular structure, composition, and dynamics. It serves as a fundamental set of tools for observing the properties of molecules."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001008 "IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 1469, entry spectroscopy."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001008 "spectroscopy"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001008 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001008 obo:MOLSIM_000304)
@@ -10535,6 +10591,7 @@ SubClassOf(obo:MOLSIM_001066 obo:MOLSIM_010020)
 # Class: obo:MOLSIM_001067 (xmgrace)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001067 "Xmgrace is a computer program used to make scientific graphs and plots from data. As a type of visualization tool, Xmgrace is a 2D plotting program for X Window Systems. Some simulation analysis tools, like GROMACS and cpptraj, can directly generate output files in a compatible format for easy plotting of time-series data like RMSD or energy. This tool is associated with file formats like .agr and .xvg."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001067 "GROMACS Documentation, Release 2026.3, p. 341 and p. 357-358, sections 3.14.1 General and 4.15 Plotting Data."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001067 "xmgrace"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001067 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001067 obo:MOLSIM_002042)
@@ -10603,6 +10660,7 @@ SubClassOf(obo:MOLSIM_001075 obo:IAO_0000030)
 # Class: obo:MOLSIM_001076 (molecular topology)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001076 "A molecular system specification that describes what a molecular system is made of: its atoms, their types and charges, the bonds between them, and the force field parameters that apply. In most simulations it does not change during the run, which is why it is kept separate from the coordinates. Without it, a set of coordinates cannot be read as molecules. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001076 "GROMACS Documentation, Release 2026.3, pp. 463, 484-485, section 5.6 Topologies."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001076 "molecular topology"@en)
 SubClassOf(obo:MOLSIM_001076 obo:MOLSIM_001073)
 
@@ -10632,13 +10690,15 @@ SubClassOf(obo:MOLSIM_001079 obo:MOLSIM_002066)
 
 # Class: obo:MOLSIM_001080 (simulation parameter set)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001080 "The complete collection of settings that tells a program how to run one simulation, including the temperature and pressure to hold, how long to run, how often to save, and which physical approximations to use. It is normally kept as a single input file. Together with the starting structure it is what would be needed to repeat the run exactly. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001080 "The complete collection of settings that tells a program how to run one simulation, including the temperature and pressure to hold, how long to run, how often to save, and which physical approximations to use. It is normally kept as a single input file. Repeating a simulation also requires the molecular topology, and reproducing a trajectory bit for bit further demands the same software binary, libraries, hardware, and deterministic run settings. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001080 "GROMACS Documentation, Release 2026.3, pp. 34, 39, sections 3.2.4 and 3.4.7 Reproducibility.; Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 210, section 5.7.1 Input/output and file handling. doi:10.1093/oso/9780198803195.001.0001"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001080 "simulation parameter set"@en)
 SubClassOf(obo:MOLSIM_001080 obo:MOLSIM_001074)
 
 # Class: obo:MOLSIM_001081 (simulation trajectory)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001081 "A simulation trajectory is the record of a molecule's motion over time, captured during a simulation. It consists of a time-ordered sequence of snapshots or \"frames\" where each frame contains the 3D coordinates of all atoms at a specific instant. This trajectory is the primary output of a molecular dynamics simulation and is the raw data used for all subsequent analysis of the system's dynamic behavior."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001081 "Braun E., Gilmer J., Mayes H.B., Mobley D.L., Monroe J.I., Prasad S., and Zuckerman D.M. Best Practices for Foundations in Molecular Simulations [Article v1.0]. Living J. Comp. Mol. Sci. 1:5957, 2019, p. 1. doi:10.33011/livecoms.1.1.5957"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001081 "trajectory"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001081 "simulation trajectory"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001081 orcid:0000-0002-2294-5393)
@@ -10654,6 +10714,7 @@ SubClassOf(obo:MOLSIM_001082 obo:MOLSIM_001075)
 # Class: obo:MOLSIM_001083 (simulation state)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001083 "A process output that holds the complete set of information needed to resume a simulation exactly where it stopped. It includes the atomic positions and velocities, the box dimensions, and the internal variables of any thermostat or barostat. Restarting from positions alone gives a different trajectory, because the missing quantities are re-initialised. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001083 "GROMACS Documentation, Release 2026.3, p. 36, section 3.4 Managing long simulations, and p. 495, section 5.7.2 File format details, entry cpt."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001083 "simulation state"@en)
 SubClassOf(obo:MOLSIM_001083 obo:MOLSIM_001075)
 
@@ -10667,6 +10728,7 @@ SubClassOf(obo:MOLSIM_001084 obo:MOLSIM_001075)
 # Class: obo:MOLSIM_001085 (molecular data format)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001085 "A category for file formats designed to store information about molecules, such as their structure, movement, or the forces governing them. These formats provide standardized ways to represent molecular systems for use in computational chemistry and biology software. This class includes formats for atomic coordinates, trajectories, and force field parameters."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001085 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 211, section 5.7.1 Organization of the simulation. doi:10.1093/oso/9780198803195.001.0001"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001085 "molecular data format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001085 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001085 obo:IAO_0000098)
@@ -13187,6 +13249,7 @@ SubClassOf(obo:MOLSIM_001434 obo:MOLSIM_000205)
 # Class: obo:MOLSIM_001435 (CM1 charge method)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001435 "A method that obtains atomic charges by taking the charges from a fast semi-empirical calculation and correcting them with terms fitted to reproduce measured dipole moments. The correction is what fixes the known bias of the underlying charges. It is fast enough to apply to large numbers of molecules. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001435 "Li J., Zhu T., Cramer C.J., and Truhlar D.G. New Class IV Charge Model for Extracting Accurate Partial Charges from Wave Functions. J. Phys. Chem. A 102:1820-1831, 1998, p. 1820-1822 and p. 1826."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001435 "CM1 charge method"@en)
 SubClassOf(obo:MOLSIM_001435 obo:MOLSIM_000204)
 
@@ -13355,6 +13418,7 @@ SubClassOf(obo:MOLSIM_001458 obo:MOLSIM_000006)
 # Class: obo:MOLSIM_001459 (external point charge model)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001459 "An external field model in which the field comes from one or more fixed charges placed in or around the system. The charges do not move and feel no force themselves. It is a way of representing a nearby charged object without simulating it. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001459 "AMBER 26 Reference Manual, pp. 155, 162, chapter 9 sqm: Semi-empirical quantum chemistry, entry qmmm_int.; Guest M.F., Kendrick J., van Lenthe J.H., Sherwood P., and de Vries A.H. GAMESS-UK User's Guide and Reference Manual, Version 8.0, Part 8: Wavefunction Analysis and Models for Solvation, June 2008, p. 30, section 10 The DRF Model for Solvation."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001459 "external point charge model"@en)
 SubClassOf(obo:MOLSIM_001459 obo:MOLSIM_001458)
 
@@ -13540,6 +13604,7 @@ SubClassOf(obo:MOLSIM_001484 obo:MOLSIM_000006)
 # Class: obo:MOLSIM_001485 (Maxwell-Boltzmann distribution)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001485 "A statistical mechanics model giving how the speeds of particles are spread at a given temperature, when the system is at thermal equilibrium. Most particles move near an average speed, with a long tail of fast ones and few very slow ones. Starting velocities in a simulation are drawn from it, and the observed distribution is checked against it to confirm the system has equilibrated. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001485 "Griebel M., Knapek S., and Zumbusch G. Numerical Simulation in Molecular Dynamics: Numerics, Algorithms, Parallelization, Applications. Springer, Berlin, 2007, pp. 425-426, appendix A.4 Maxwell-Boltzmann Distribution; Frenkel D. and Smit B. Understanding Molecular Simulation, 2nd edition. Academic Press, San Diego, 2002, p. 140, chapter 6 Molecular Dynamics in Various Ensembles. doi:10.1016/B978-0-12-267351-1.X5000-7; Braun E., Gilmer J., Mayes H.B., Mobley D.L., Monroe J.I., Prasad S., and Zuckerman D.M. Best Practices for Foundations in Molecular Simulations [Article v1.0]. Living J. Comp. Mol. Sci. 1:5957, 2019, p. 12. doi:10.33011/livecoms.1.1.5957"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001485 "Maxwell-Boltzmann distribution"@en)
 SubClassOf(obo:MOLSIM_001485 obo:MOLSIM_001484)
 
@@ -13607,12 +13672,14 @@ SubClassOf(obo:MOLSIM_001494 obo:MOLSIM_000006)
 # Class: obo:MOLSIM_001495 (asymmetric unit)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001495 "The smallest portion of a crystal from which the whole structure can be built by applying the symmetry operations of its space group. It may hold 1 molecule, several, or a fraction of 1, depending on where the molecules sit relative to the symmetry elements. It is what a deposited crystal structure file usually contains. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001495 "AMBER 26 Reference Manual, p. 396, section 21.1 UnitCell."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001495 "asymmetric unit"@en)
 SubClassOf(obo:MOLSIM_001495 obo:MOLSIM_001494)
 
 # Class: obo:MOLSIM_001496 (solvation shell)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001496 "A solvation shell refers to the layer of solvent molecules that are in direct contact with or in the immediate vicinity of a solute molecule. These solvent molecules are often more ordered and have different dynamic properties compared to the bulk solvent further away. Usually, analyzing the structure and dynamics of the first and second solvation shells is crucial for understanding the details of solute-solvent interactions."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001496 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 80, section 3.1.3 Chapter Overview, Box 3.1 Water Structure. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001496 "solvation shell"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001496 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001496 obo:MOLSIM_002090)
@@ -13626,7 +13693,8 @@ SubClassOf(obo:MOLSIM_001497 obo:MOLSIM_000006)
 
 # Class: obo:MOLSIM_001498 (Z-matrix coordinate representation)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001498 "A way of describing a molecule's geometry by giving each atom's position relative to atoms already placed, as a bond length, an angle and a rotation. It expresses shape directly, so a symmetry or a constraint can be imposed by fixing one number. It becomes unstable when 3 atoms it refers to lie nearly in a straight line. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001498 "A molecular structure representation that defines a molecule's geometry by locating atoms relative to atoms already placed using an interatomic distance, a 3-atom angle, and a dihedral angle, with fewer coordinates for the first 3 atoms. It expresses shape directly, so a symmetry or a constraint can be imposed by fixing one number. It becomes unstable when 3 atoms it refers to lie nearly in a straight line. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001498 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, pp. 619 and 621, Appendix D Z-Matrix Construction."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001498 "Z-matrix coordinate representation"@en)
 SubClassOf(obo:MOLSIM_001498 obo:MOLSIM_001497)
 
@@ -13698,6 +13766,7 @@ SubClassOf(obo:MOLSIM_001507 obo:MOLSIM_001463)
 # Class: obo:MOLSIM_001508 (space group)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001508 "A description of the full symmetry of a crystal, listing the rotations, reflections, translations and their combinations that leave the structure unchanged. There are 230 such groups in 3 dimensions, and every crystal belongs to exactly 1. Together with the asymmetric unit it determines the entire crystal. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001508 "Atkins P. and Friedman R. Molecular Quantum Mechanics, 4th edition. Oxford University Press, Oxford, 2005, pp. 123-124, sections 5.1 Symmetry operations and elements and 5.2 The classification of molecules."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001508 "space group"@en)
 SubClassOf(obo:MOLSIM_001508 obo:MOLSIM_001494)
 
@@ -13840,6 +13909,7 @@ SubClassOf(obo:MOLSIM_001527 obo:MOLSIM_001463)
 # Class: obo:MOLSIM_001528 (RESP induced dipole charge model)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001528 "A charge model that fits permanent point charges to the electrostatic potential and adds an induced dipole on each atom to represent the response to a field. The permanent part describes the isolated molecule and the induced part its response to the environment. It is 1 way of deriving the electrostatic parameters of a polarizable force field from quantum calculations. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001528 "AMBER 26 Reference Manual, p. 380, p. 382, p. 393, and p. 464, sections 20 Electrostatic Parameterization with py_resp.py, 20.2 py_resp.py Usage, 20.4.3 Input file format, and 23.8.1 Introduction."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001528 "RESP induced dipole charge model"@en)
 SubClassOf(obo:MOLSIM_001528 obo:MOLSIM_000204)
 
@@ -14015,6 +14085,7 @@ SubClassOf(obo:MOLSIM_001552 obo:MOLSIM_000331)
 # Class: obo:MOLSIM_001553 (inhomogeneous fluid solvation theory)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001553 "A statistical mechanical theory that describes solvent around a solute by treating the solvent as a fluid whose density and orientation vary with position. It assigns energy and entropy to each region rather than to the system as a whole. That local assignment is what lets individual water sites be scored for displacement by a ligand. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001553 "Nguyen C.N., Young T.K., and Gilson M.K. Grid inhomogeneous solvation theory: Hydration structure and thermodynamics of the miniature receptor cucurbit[7]uril. J. Chem. Phys. 137:044101, 2012, p. 044101-1 and p. 044101-3. doi:10.1063/1.4733951; CPPTRAJ Manual, version of 7 December 2026, p. 163, section 12.38 gist."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001553 "inhomogeneous fluid solvation theory"@en)
 SubClassOf(obo:MOLSIM_001553 obo:MOLSIM_000141)
 
@@ -14067,7 +14138,8 @@ SubClassOf(obo:MOLSIM_001559 obo:MOLSIM_001558)
 
 # Class: obo:MOLSIM_001560 (mbondi3)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001560 "A set of van der Waals radii that is the third modification of the Bondi set in AMBER, with further adjustments to the radii of some atoms based on protein simulations. It is the radii set recommended for the GB-Neck2 generalized Born model (igb=8). For nucleic acids its radii are currently the same as mbondi2. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001560 "A radii set that is AMBER's third revision of the Bondi atomic radii, refined on protein simulations for ArgH and AspGluO atoms. It is the radii set recommended for the GB-Neck2 generalized Born model (igb=8). For nucleic acids its radii are currently the same as mbondi2. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001560 "AMBER 26 Reference Manual, p. 271, section 14.6.40 set, entry PBRadii."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001560 "mbondi3"@en)
 SubClassOf(obo:MOLSIM_001560 obo:MOLSIM_000272)
 
@@ -14158,6 +14230,7 @@ SubClassOf(obo:MOLSIM_001572 obo:MOLSIM_001969)
 # Class: obo:MOLSIM_001573 (ParmEd)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001573 "ParmEd is a software package and Python library designed for manipulating and converting molecular topology and parameter files from various simulation packages, with a primary focus on the AMBER force field format. It allows users to programmatically modify force field parameters, change molecular connectivity, and convert between different file formats."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001573 "AMBER 26 Reference Manual, p. 293, section 15.2 ParmEd."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001573 "ParmEd"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001573 orcid:0000-0002-8291-8071)
 SubClassOf(obo:MOLSIM_001573 obo:MOLSIM_001566)
@@ -14786,6 +14859,7 @@ AnnotationAssertion(rdfs:label obo:MOLSIM_001659 "obsolete programming language"
 # Class: obo:MOLSIM_001660 (NAB)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001660 "NAB, or Nucleic Acid Builder, is a specialized programming language designed specifically for the purpose of constructing and manipulating three-dimensional models of nucleic acids and proteins. For experts, NAB provides a powerful and scriptable way to build complex or non-standard biomolecular structures that would be difficult to create with standard graphical tools. Originally distributed with the AmberTools software suite, it is now only available from an independent GitHub repository."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001660 "AMBER 26 Reference Manual, p. 717, Chapter 36 NAB, nabc and libsff; Miller B.R. III, McGee T.D. Jr., Swails J.M., Homeyer N., Gohlke H. and Roitberg A.E. MMPBSA.py: An Efficient Program for End-State Free Energy Calculations. J. Chem. Theory Comput. 8:3314-3321, 2012, pp. 3316-3317. doi:10.1021/ct300418h"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001660 "NAB"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001660 orcid:0000-0002-8291-8071)
 SubClassOf(obo:MOLSIM_001660 obo:IAO_0000025)
@@ -14869,6 +14943,7 @@ SubClassOf(obo:MOLSIM_001671 obo:IAO_0000010)
 # Class: obo:MOLSIM_001672 (GLYCAM-Web)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001672 "GLYCAM-Web is a collection of online tools and web servers that assist researchers in building three-dimensional models of carbohydrates and glycoproteins. It uses the GLYCAM force field to generate realistic structures and provides tools for tasks like predicting the conformation of glycosidic linkages."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001672 "AMBER 26 Reference Manual, p. 43, section 3.4 Carbohydrates."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001672 "GLYCAM-Web"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001672 orcid:0000-0002-8291-8071)
 SubClassOf(obo:MOLSIM_001672 obo:MOLSIM_000714)
@@ -14876,6 +14951,7 @@ SubClassOf(obo:MOLSIM_001672 obo:MOLSIM_000714)
 # Class: obo:MOLSIM_001673 (Glycoprotein Builder)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001673 "The Glycoprotein Builder is a web-based tool that automates the process of constructing three-dimensional models of glycoproteins. It allows users to start with a protein structure and graphically attach various glycan (sugar chain) structures to specific amino acid residues. For researchers, this tool greatly simplifies the otherwise complex and tedious task of building a complete, simulation-ready model of a glycosylated protein."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001673 "AMBER 26 Reference Manual, p. 282, section 14.7.3.1 Setting up protein pdb files for glycosylation in LEaP."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001673 "Glycoprotein Builder"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001673 orcid:0000-0002-8291-8071)
 SubClassOf(obo:MOLSIM_001673 obo:MOLSIM_000714)
@@ -14929,6 +15005,7 @@ SubClassOf(obo:MOLSIM_001679 obo:MOLSIM_001566)
 # Class: obo:MOLSIM_001680 (DL-Find)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001680 "DL-Find is a software library that provides a collection of robust algorithms for geometry optimization tasks. It contains routines for efficiently finding energy minima (stable structures) and first-order saddle points (transition states) on a potential energy surface. This library acts as an optimization engine that can be incorporated into other simulation or quantum chemistry programs to perform complex structural searches and reaction path calculations."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001680 "AMBER 26 Reference Manual, p. 547, section 26.9 DL-Find Optimization; GAMESS-UK User's Guide and Reference Manual, Version 8.0, Part 4, p. 101, section 15 Optimisation using DL-FIND."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001680 "DL-Find"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001680 orcid:0000-0002-8291-8071)
 SubClassOf(obo:MOLSIM_001680 obo:MOLSIM_001566)
@@ -14966,6 +15043,7 @@ SubClassOf(obo:MOLSIM_001684 obo:MOLSIM_000164)
 # Class: obo:MOLSIM_001685 (WAMM)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001685 "A software framework, part of the AmberTools free energy workflow FEW, that automates the calculation of ligand binding free energies by the MM-PBSA and MM-GBSA methods from snapshots of molecular dynamics simulations. It offers 4 variants of the Poisson-Boltzmann calculation and 3 of the generalized Born calculation, applied either to 1 trajectory of the complex or to separate trajectories of complex, receptor and ligand. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001685 "AMBER 26 Reference Manual, p. 969 and p. 979, sections 41 FEW and 41.4 Workflow for automated MM-PBSA & MM-GBSA calculations (WAMM)."@en)
 AnnotationAssertion(dcterms:source obo:MOLSIM_001685 <https://doi.org/10.1016/j.jcp.2013.06.039>)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001685 "Weighted Averaging Momentum Method"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001685 "WAMM"@en)
@@ -14974,6 +15052,7 @@ SubClassOf(obo:MOLSIM_001685 obo:MOLSIM_000296)
 # Class: obo:MOLSIM_001686 (LIEW)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001686 "A software framework, part of the AmberTools free energy workflow FEW, that prepares and analyses the simulations needed for a linear interaction energy estimate of ligand binding. It sets up runs of each ligand bound to its receptor and free in solution, and computes from them the ligand's electrostatic and van der Waals interaction energies, treating many ligands with 1 consistent protocol. The energy differences are turned into binding free energies with empirical coefficients, which can be fitted by linear regression against measured data. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001686 "AMBER 26 Reference Manual, p. 969 and p. 987, sections 41 FEW and 41.5 Linear interaction energy workflow (LIEW)."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001686 "Linear Interaction Energy Workflow"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001686 "LIEW"@en)
 SubClassOf(obo:MOLSIM_001686 obo:MOLSIM_000296)
@@ -14981,6 +15060,7 @@ SubClassOf(obo:MOLSIM_001686 obo:MOLSIM_000296)
 # Class: obo:MOLSIM_001687 (TIW)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001687 "A software framework, part of the AmberTools free energy workflow FEW, that automates relative binding free energy calculations between 2 ligands by thermodynamic integration. It sets up the transformation simulations at each coupling state and, once they have run, integrates the results to give the free energy difference. It is the thermodynamic integration counterpart to the linear interaction energy workflow. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001687 "AMBER 26 Reference Manual, p. 969 and p. 991-993, sections 41 FEW and 41.6 Thermodynamic integration workflow (TIW)."@en)
 AnnotationAssertion(dcterms:source obo:MOLSIM_001687 <https://doi.org/10.1002/jcc.23218>)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001687 "Thermodynamic Integration Workflow"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001687 "TIW"@en)
@@ -14995,6 +15075,7 @@ SubClassOf(obo:MOLSIM_001688 obo:IAO_0000064)
 # Class: obo:MOLSIM_001689 (biconjugate gradient solver algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001689 "An iterative algorithm for solving a large system of linear equations whose matrix is not symmetric. The ordinary conjugate gradient method requires a symmetric matrix and can fail without one. In Poisson-Boltzmann continuum electrostatics it is used with discretization schemes, such as the immersed interface method, that produce a matrix that is not symmetric. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001689 "AMBER 26 Reference Manual, p. 110, section 6.7 GPU accelerated pbsa, and p. 116, section 7.2.3 Tensor-based Poisson-Boltzmann Reaction Field Energy Calculation."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001689 "biconjugate gradient solver algorithm"@en)
 SubClassOf(obo:MOLSIM_001689 obo:MOLSIM_001688)
 
@@ -15060,6 +15141,7 @@ SubClassOf(obo:MOLSIM_001698 obo:MOLSIM_001697)
 # Class: obo:MOLSIM_001699 (trapezoid integration algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001699 "A numerical integration algorithm that approximates the area under a curve by joining neighbouring points with straight lines and summing the resulting trapezoids. It needs only the sampled values and treats the function as a straight line between each pair of neighbouring points. It is a common way to integrate the thermodynamic integration curve over the coupling parameter. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001699 "Klimovich P.V., Shirts M.R., and Mobley D.L. Guidelines for the analysis of free energy calculations. J. Comput. Aided Mol. Des. 29:397-411, 2015, p. 401. doi:10.1007/s10822-015-9840-9; LAMMPS Documentation, Release 22 Jul 2025 Update 5, p. 1266, section 1.115 variable command."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001699 "trapezoid integration algorithm"@en)
 SubClassOf(obo:MOLSIM_001699 obo:MOLSIM_001694)
 
@@ -15080,6 +15162,7 @@ SubClassOf(obo:MOLSIM_001701 obo:MOLSIM_001700)
 # Class: obo:MOLSIM_001702 (Mersenne Twister random number generator algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001702 "A pseudo-random number generator, based on a twisted generalized feedback shift register, whose sequence repeats only after a period of 2^19937 - 1 in its standard MT19937 form. It is the default generator in many scientific libraries. It is not suitable where an adversary must not predict the sequence, which does not arise in simulation. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001702 "Matsumoto M. and Nishimura T. Mersenne Twister: A 623-Dimensionally Equidistributed Uniform Pseudo-Random Number Generator. ACM Trans. Model. Comput. Simul. 8:3-30, 1998, pp. 3-4, 7. doi:10.1145/272991.272995"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001702 "Mersenne Twister random number generator algorithm"@en)
 SubClassOf(obo:MOLSIM_001702 obo:MOLSIM_001700)
 
@@ -15118,12 +15201,14 @@ SubClassOf(obo:MOLSIM_001707 obo:MOLSIM_000253)
 # Class: obo:MOLSIM_001708 (k-means clustering algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001708 "A clustering algorithm that divides structures into a fixed number of groups by repeatedly assigning each to the nearest group centre and then recomputing the centres. The number of groups must be chosen in advance, which is its main limitation. It also assumes groups are roughly round and of similar size, which conformations often are not. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001708 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, pp. 600-601, section 18.7 Clustering Methods."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001708 "k-means clustering algorithm"@en)
 SubClassOf(obo:MOLSIM_001708 obo:MOLSIM_000253)
 
 # Class: obo:MOLSIM_001709 (density peaks clustering algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001709 "A clustering algorithm that picks group centres as points which have many close neighbours and are also far from any point with still more neighbours. Those 2 conditions identify a peak in the crowding rather than an arbitrary starting point. Every other point then joins the nearest denser point, which assigns the whole set in one pass. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001709 "CPPTRAJ Manual, version of 7 December 2026, pp. 250, 260, section 13.5 cluster."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001709 "density peaks clustering algorithm"@en)
 SubClassOf(obo:MOLSIM_001709 obo:MOLSIM_000253)
 
@@ -15188,6 +15273,7 @@ SubClassOf(obo:MOLSIM_001718 obo:MOLSIM_001717)
 # Class: obo:MOLSIM_001719 (Broyden-Fletcher-Goldfarb-Shanno algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001719 "An optimization algorithm that builds an approximation to the curvature of a function from the slopes seen at successive steps, and uses it to choose each new step. Approximating the curvature rather than computing it converges in far fewer steps than using slope alone, without the cost of second derivatives. It stores a full matrix, which limits it to problems with a moderate number of variables. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001719 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 412, section 13.2.5 Hessian Update Methods."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001719 "BFGS")
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001719 "BFGS algorithm"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001719 "Broyden-Fletcher-Goldfarb-Shanno algorithm"@en)
@@ -15313,18 +15399,21 @@ SubClassOf(obo:MOLSIM_001735 obo:MOLSIM_000038)
 # Class: obo:MOLSIM_001736 (Tan&Luo radii set)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001736 "A set of atomic radii for Poisson-Boltzmann calculations, assigned by AMBER atom type and charge and optimized by Tan and Luo for the standard residues of the AMBER force fields. They define the dielectric boundary between solute and solvent and are the default radii in the AMBER Poisson-Boltzmann program. Molecules built with general AMBER force field atom types do not use them and take their radii from the topology instead. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001736 "AMBER 26 Reference Manual, p. 91, section 6.2 Usage and keywords, entry radiopt."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001736 "Tan&Luo radii set"@en)
 SubClassOf(obo:MOLSIM_001736 obo:MOLSIM_000272)
 
 # Class: obo:MOLSIM_001737 (Polak-Ribiere conjugate gradient algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001737 "A conjugate gradient algorithm that weights the previous search direction by the dot product of the new gradient with the change in gradient since the last step, divided by the squared length of the old gradient. The Fletcher-Reeves variant instead uses only the ratio of the squared lengths of the new and old gradients. When progress stalls and the gradient barely changes, the weight falls towards 0, so the search restarts by itself along the steepest descent direction. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001737 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 409, section 13.2.2 Conjugate Gradient Methods."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001737 "Polak-Ribiere conjugate gradient algorithm"@en)
 SubClassOf(obo:MOLSIM_001737 obo:MOLSIM_001720)
 
 # Class: obo:MOLSIM_001738 (limited-memory BFGS algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001738 "A quasi-Newton optimization algorithm, a variant of the BFGS algorithm, that approximates the curvature of a function from the last few steps taken instead of storing the full curvature matrix. Storing that matrix is not practical when there are hundreds of thousands of variables, as in a large molecular system. Keeping only recent history gives most of the benefit at a fraction of the memory. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001738 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, pp. 370, 372, section 11.5.1 Quasi-Newton (QN). doi:10.1007/978-1-4419-6351-2; Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 412, section 13.2.5 Hessian Update Methods."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001738 "L-BFGS algorithm"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001738 "L-BGFS minimizer"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001738 "limited-memory BFGS algorithm"@en)
@@ -15333,6 +15422,7 @@ SubClassOf(obo:MOLSIM_001738 obo:MOLSIM_001719)
 # Class: obo:MOLSIM_001739 (truncated Newton conjugate gradient algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001739 "A minimization algorithm that chooses each step by approximately solving the Newton equations, which use the curvature of the energy surface, with an inner linear conjugate gradient calculation that is stopped early. Using curvature as well as slope needs far fewer steps than slope alone, and the inner calculation needs only products of the curvature matrix with vectors, so the full matrix of second derivatives never has to be stored. Stopping the inner calculation early saves time while the step is still far from the minimum. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001739 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 369 and p. 374-375, section 11.5.3 Truncated-Newton (TN). doi:10.1007/978-1-4419-6351-2; AMBER 26 Reference Manual, p. 543-544, section 26.8.4 XMIN."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001739 "truncated Newton conjugate gradient algorithm"@en)
 SubClassOf(obo:MOLSIM_001739 obo:MOLSIM_000408)
 
@@ -15347,6 +15437,7 @@ SubClassOf(obo:MOLSIM_001740 obo:IAO_0000064)
 # Class: obo:MOLSIM_001741 (multiple-walkers algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001741 "An enhanced sampling algorithm where multiple independent simulation replicas (walkers) simultaneously explore the conformational space and contribute to a single, shared biasing potential. This parallelization significantly accelerates the convergence of methods like metadynamics or adaptive biasing force."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001741 "GROMACS Documentation, Release 2026.3, p. 522, section 5.8.5 Adaptive biasing with AWH; AMBER 26 Reference Manual, p. 601, section 27.5 Adaptively Biased MD, Steered MD, Umbrella Sampling with REMD and String Method."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001741 "multiple-walkers algorithm"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001741 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001741 obo:MOLSIM_001740)
@@ -15452,19 +15543,22 @@ SubClassOf(obo:MOLSIM_001755 obo:MOLSIM_000447)
 
 # Class: obo:MOLSIM_001756 (residue connection atom)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001756 "The atom of a residue designated to form the bond joining it to the neighbouring residue in a chain. Building a polymer from residue templates requires knowing which atom on each side makes that bond. Without it, templates could be listed in order and never joined. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001756 "An atom of a residue designated to form a covalent bond linking that residue to another residue. Building a polymer from residue templates requires knowing which atom on each side makes that bond. Without it, templates could be listed in order and never joined. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001756 "AMBER 26 Reference Manual, p. 249, section 14.2.3 Objects."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001756 "residue connection atom"@en)
 SubClassOf(obo:MOLSIM_001756 obo:MOLSIM_002090)
 
 # Class: obo:MOLSIM_001757 (unit head atom)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001757 "The atom of a residue template that bonds to the preceding residue in a chain. In a protein it is the backbone nitrogen. Together with the tail atom it defines the direction in which templates are joined. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001757 "AMBER 26 Reference Manual, pp. 272-273, section 14.6 Commands, entry set."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001757 "unit head atom"@en)
 SubClassOf(obo:MOLSIM_001757 obo:MOLSIM_001756)
 
 # Class: obo:MOLSIM_001758 (unit tail atom)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001758 "The atom of a residue template that bonds to the following residue in a chain. In a protein it is the backbone carbonyl carbon. A template with no tail atom defined cannot be followed by another, which is how a chain terminus is expressed. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001758 "AMBER 26 Reference Manual, pp. 272-273, section 14.6 Commands, entry set."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001758 "unit tail atom"@en)
 SubClassOf(obo:MOLSIM_001758 obo:MOLSIM_001756)
 
@@ -15593,13 +15687,15 @@ SubClassOf(obo:MOLSIM_001775 obo:MOLSIM_000006)
 
 # Class: obo:MOLSIM_001776 (N-linked glycosylation)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001776 "A post-translational modification in which a branched sugar chain is attached to the nitrogen of an asparagine side chain. It is among the most common modifications of proteins on the cell surface and of secreted proteins. The sugar chains are large, flexible and highly variable, which makes them among the hardest parts of a protein to simulate. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001776 "A post-translational modification in which carbohydrates are covalently attached to the amido nitrogen of an asparagine side chain. It is among the most common modifications of proteins on the cell surface and of secreted proteins. The sugar chains are large, flexible and highly variable, which makes them among the hardest parts of a protein to simulate. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001776 "Case D.A., Cheatham T.E. III, Darden T., Gohlke H., Luo R., Merz K.M. Jr., Onufriev A., Simmerling C., Wang B., and Woods R.J. The Amber Biomolecular Simulation Programs. J. Comput. Chem. 26:1668-1688, 2005, p. 1672. doi:10.1002/jcc.20290"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001776 "N-linked glycosylation"@en)
 SubClassOf(obo:MOLSIM_001776 obo:MOLSIM_001775)
 
 # Class: obo:MOLSIM_001777 (O-linked glycosylation)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001777 "A post-translational modification in which sugars are attached to the oxygen of a side chain, most often of serine or threonine, and are added 1 at a time rather than as a preassembled block. The resulting chains range from a single sugar to long chains, as in the mucins. Their size and variability make such glycosylated proteins hard to model and simulate. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001777 "A post-translational modification in which carbohydrates are covalently attached to a side-chain hydroxyl oxygen, most often of serine or threonine. The sugars are added 1 at a time rather than as a preassembled block, and the resulting chains range from a single sugar to long chains, as in the mucins. Their size and variability make such glycosylated proteins hard to model and simulate. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001777 "Case D.A., Cheatham T.E. III, Darden T., Gohlke H., Luo R., Merz K.M. Jr., Onufriev A., Simmerling C., Wang B., and Woods R.J. The Amber Biomolecular Simulation Programs. J. Comput. Chem. 26:1668-1688, 2005, p. 1672. doi:10.1002/jcc.20290"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001777 "O-linked glycosylation"@en)
 SubClassOf(obo:MOLSIM_001777 obo:MOLSIM_001775)
 
@@ -15627,19 +15723,22 @@ SubClassOf(obo:MOLSIM_001780 obo:MOLSIM_001778)
 
 # Class: obo:MOLSIM_001781 (secondary structure)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001781 "A region of a polypeptide chain classified by the local shape of its backbone, which in the regular forms is held in place by hydrogen bonds between nearby backbone groups. The regular forms are helices and beta strands, and the irregular stretches between them are classed as turns, bends or coil. One chain contains many such regions. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001781 "A segment along a polypeptide chain classified by the local conformation of its backbone, where regular forms are stabilized by hydrogen bonds between backbone groups. The regular forms are helices and beta strands, and the irregular stretches between them are classed as turns, bends or coil. One chain contains many such regions. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001781 "IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 1395, entry secondary structure; Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, pp. 103, 106, and 110, sections 3.4.4, 4.1, 4.2.1, and 4.3. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001781 "secondary structure"@en)
 SubClassOf(obo:MOLSIM_001781 obo:SO_0001078)
 
 # Class: obo:MOLSIM_001782 (beta sheet)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001782 "A beta sheet is a common shape in proteins where parts of the amino acid chain line up side-by-side like ribbons in a flat, pleated sheet. It is a secondary structure motif formed by two or more extended polypeptide chains, called beta-strands, which are linked laterally by a regular pattern of hydrogen bonds between their backbone atoms. These sheet structures form the rigid core of many proteins and are critical for creating binding surfaces for other molecules. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001782 "A secondary structure formed when 2 or more amino-acid strands, called beta-strands, associate side-by-side through backbone hydrogen bonds into a pleated sheet. These sheet structures form the rigid core of many proteins and are critical for creating binding surfaces for other molecules. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001782 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 110, section 4.3 β-Sheets: A Common Secondary Structural Element. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001782 "beta sheet"@en)
 SubClassOf(obo:MOLSIM_001782 obo:MOLSIM_001781)
 
 # Class: obo:MOLSIM_001783 (parallel beta sheet)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001783 "A parallel beta sheet is a type of beta sheet where the adjacent protein chains all run in the same direction, like lanes on a one-way highway. In this arrangement, the neighboring beta-strands are all aligned in the same N-terminus to C-terminus direction, which results in a pattern of angled, evenly spaced hydrogen bonds between the strands. This arrangement is typically found buried in the core of a protein and often requires long loop connections between the strands."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001783 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 107 and p. 110, section 4.3 β-Sheets: A Common Secondary Structural Element. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001783 "parallel beta sheet"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001783 orcid:0000-0002-8291-8071)
 SubClassOf(obo:MOLSIM_001783 obo:MOLSIM_001782)
@@ -15647,6 +15746,7 @@ SubClassOf(obo:MOLSIM_001783 obo:MOLSIM_001782)
 # Class: obo:MOLSIM_001784 (anti-parallel beta sheet)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001784 "An anti-parallel beta sheet is a type of beta sheet where the adjacent protein strands run in opposite directions, like traffic on a two-way street. In this arrangement, the neighboring beta-strands are aligned in opposite N-terminus to C-terminus directions, resulting in a pattern of straight, perpendicular hydrogen bonds between the strands. This arrangement is generally more stable than the parallel form and is a very common structural motif found in many proteins."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001784 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 107, p. 110, and p. 116, sections 4.3 β-Sheets: A Common Secondary Structural Element and 4.7.1 Anti-Parallel β Domains. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001784 "anti-parallel beta sheet"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001784 orcid:0000-0002-8291-8071)
 SubClassOf(obo:MOLSIM_001784 obo:MOLSIM_001782)
@@ -16037,6 +16137,7 @@ SubClassOf(obo:MOLSIM_001833 obo:MOLSIM_001827)
 # Class: obo:MOLSIM_001834 (torsion collective variable)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001834 "A torsion collective variable is a coordinate that tracks the value of a specific dihedral angle, which describes the rotation around a chemical bond. These variables are fundamental for describing the detailed three-dimensional shape of a flexible molecule. They are often used in enhanced sampling simulations to accelerate the rotation of protein side chains or to explore different backbone conformations."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001834 "AMBER 26 Reference Manual, p. 605, section 27.5.2 Reaction Coordinates, entry TORSION."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001834 "torsion collective variable"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001834 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001834 obo:MOLSIM_001827)
@@ -16052,6 +16153,7 @@ SubClassOf(obo:MOLSIM_001835 obo:MOLSIM_001834)
 # Class: obo:MOLSIM_001836 (sum of cosines of dihedrals collective variable)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001836 "This is a collective variable created by summing the cosine values of several different dihedral angles within a molecule. This mathematical combination creates a smooth, continuous variable that describes the collective rotational state of multiple bonds at once. It is often used in enhanced sampling methods to create a simplified coordinate that captures a complex, multi-dimensional conformational change."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001836 "AMBER 26 Reference Manual, p. 605, section 27.5.2 Reaction Coordinates, entry COS_OF_DIHEDRAL."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001836 "sum of cosines of dihedrals collective variable"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001836 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001836 obo:MOLSIM_001827)
@@ -16059,6 +16161,7 @@ SubClassOf(obo:MOLSIM_001836 obo:MOLSIM_001827)
 # Class: obo:MOLSIM_001837 (sum of sines of dihedrals collective variable)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001837 "This is a collective variable created by summing the sine values of several different dihedral angles within a molecule. This mathematical combination creates a smooth, continuous variable that describes the collective rotational state of multiple bonds at once. It is often used in enhanced sampling methods to create a simplified coordinate that captures a complex, multi-dimensional conformational change."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001837 "AMBER 26 Reference Manual, p. 605, section 27.5.2 Reaction Coordinates, entry SIN_OF_DIHEDRAL."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001837 "sum of sines of dihedrals collective variable"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001837 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001837 obo:MOLSIM_001827)
@@ -16116,6 +16219,7 @@ SubClassOf(obo:MOLSIM_001844 obo:MOLSIM_001800)
 # Class: obo:MOLSIM_001845 (hardware)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001845 "A physical computing device or component, such as a processor, a whole computer or cluster, or the network between machines, on which simulation software runs. It is recorded with a simulation because it determines how long the run takes and can decide whether the run can be repeated bit for bit. Averaged scientific results should not depend on the hardware used. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001845 "ISO/IEC/IEEE 24765:2017, Systems and software engineering, Vocabulary, p. 203, entry 3.1781 hardware. doi:10.1109/IEEESTD.2017.8016712; Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 481, section A.1 Computer hardware. doi:10.1093/oso/9780198803195.001.0001"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001845 "hardware"@en)
 
 # Class: obo:MOLSIM_001846 (van der Waals radius)
@@ -16452,6 +16556,7 @@ SubClassOf(obo:MOLSIM_001889 obo:MOLSIM_001887)
 # Class: obo:MOLSIM_001890 (ligand complex system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001890 "A ligand complex system is a type of complex system where the focus is on the interaction between a large macromolecule, such as a protein or DNA, and a smaller molecule, known as a ligand. These simulations are central to the field of drug discovery, where the goal is to understand how a potential drug molecule binds to its biological target."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001890 "Genheden S. and Ryde U. The MM/PBSA and MM/GBSA methods to estimate ligand-binding affinities. Expert Opin. Drug Discov. 10(5):449-461, 2015, p. 449. doi:10.1517/17460441.2015.1032936"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001890 "ligand complex system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001890 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001890 obo:MOLSIM_001889)
@@ -16459,6 +16564,7 @@ SubClassOf(obo:MOLSIM_001890 obo:MOLSIM_001889)
 # Class: obo:MOLSIM_001891 (DNA-ligand system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001891 "A DNA-ligand system is a type of molecular simulation system where the primary molecules being studied are DNA molecules interacting with small molecule ligands. These simulations are used to study how drugs or other small molecules bind to DNA, which can be a mechanism for anti-cancer or anti-viral therapies. These systems are important for understanding intercalation, groove binding, and the structural changes induced in DNA upon ligand binding."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001891 "Kollman P.A., Massova I., Reyes C., Kuhn B., Huo S., Chong L., Lee M., Lee T., Duan Y., Wang W., Donini O., Cieplak P., Srinivasan J., Case D.A., and Cheatham T.E. III. Calculating Structures and Free Energies of Complex Molecules: Combining Molecular Mechanics and Continuum Models. Acc. Chem. Res. 33:889-897, 2000, p. 893. doi:10.1021/ar000033j"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001891 "DNA-ligand system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001891 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001891 obo:MOLSIM_001890)
@@ -16466,13 +16572,15 @@ SubClassOf(obo:MOLSIM_001891 obo:MOLSIM_001890)
 # Class: obo:MOLSIM_001892 (RNA-ligand system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001892 "An RNA-ligand system is a type of molecular simulation system where the primary molecules being studied are RNA molecules interacting with small molecule ligands. With the growing recognition of RNA as a major drug target, these simulations are becoming increasingly important for discovering and designing new therapeutics. These systems are challenging due to the high flexibility of RNA and the often subtle nature of the binding interactions."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001892 "Ruiz-Carmona S., Alvarez-Garcia D., Foloppe N., Garmendia-Doval A.B., Juhos S., Schmidtke P., Barril X., Hubbard R.E., and Morley S.D. rDock: A Fast, Versatile and Open Source Program for Docking Ligands to Proteins and Nucleic Acids. PLoS Comput. Biol. 10(4):e1003571, 2014, pp. 1 and 4. doi:10.1371/journal.pcbi.1003571"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001892 "RNA-ligand system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001892 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001892 obo:MOLSIM_001890)
 
 # Class: obo:MOLSIM_001893 (protein-ligand system)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001893 "A molecular system consisting of a protein bound to a small molecule. Such systems are central to computer-aided drug design, because most drugs act by binding to a protein. What is usually studied is how tightly the 2 bind and which contacts hold them together. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001893 "A ligand complex system consisting of a protein bound to a small molecule. Such systems are central to computer-aided drug design, because most drugs act by binding to a protein. What is usually studied is how tightly the 2 bind and which contacts hold them together. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001893 "Case D.A., Cheatham T.E. III, Darden T., Gohlke H., Luo R., Merz K.M. Jr., Onufriev A., Simmerling C., Wang B., and Woods R.J. The Amber Biomolecular Simulation Programs. J. Comput. Chem. 26:1668-1688, 2005, pp. 1672 and 1675. doi:10.1002/jcc.20290"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001893 "protein-ligand system"@en)
 SubClassOf(obo:MOLSIM_001893 obo:MOLSIM_001890)
 
@@ -16493,13 +16601,14 @@ SubClassOf(obo:MOLSIM_001895 obo:MOLSIM_001889)
 # Class: obo:MOLSIM_001896 (DNA-DNA system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001896 "A DNA-DNA system is a type of molecular simulation system where the primary molecules being studied are two or more interacting strands of DNA. The most common example is the simulation of a DNA double helix to study its sequence-dependent structure and dynamics. These systems are also used to study more complex assemblies like DNA quadruplexes or Holliday junctions."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001896 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, pp. 136, 169, and 211, sections 5.2 The Basic Building Blocks of Nucleic Acids, 6.2.3 Orientation Preferences in Dinucleotide Steps With Flanking Sequence Context: Tetranucleotide Studies, and 7.2.2 Hybrid Helical/Nonhelical Forms. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001896 "DNA-DNA system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001896 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001896 obo:MOLSIM_001895)
 
 # Class: obo:MOLSIM_001897 (DNA-RNA system)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001897 "A DNA-RNA system is a type of molecular simulation system where the primary molecules being studied are one ore more DNA strands interacting with one or more RNA strands. Such hybrid helices are important biological intermediates that occur during processes like transcription and reverse transcription. Simulating these systems is important for understanding the structural basis of these fundamental genetic processes."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001897 "A DNA-RNA system is a type of molecular simulation system where the primary molecules being studied are one or more DNA strands interacting with one or more RNA strands. Such hybrid helices are important biological intermediates that occur during processes like transcription and reverse transcription. Simulating these systems is important for understanding the structural basis of these fundamental genetic processes."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001897 "DNA-RNA system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001897 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001897 obo:MOLSIM_001895)
@@ -16507,19 +16616,22 @@ SubClassOf(obo:MOLSIM_001897 obo:MOLSIM_001895)
 # Class: obo:MOLSIM_001898 (RNA-RNA system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001898 "An RNA-RNA system is a type of molecular simulation system where the primary molecules being studied are two or more interacting RNA strands. This includes RNA duplexes, which are common in viral genomes and regulatory RNAs, as well as the vast and complex RNA assemblies that form the ribosome. Simulating these systems is critical for understanding the structural basis of RNA function and catalysis."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001898 "Kollman P.A., Massova I., Reyes C., Kuhn B., Huo S., Chong L., Lee M., Lee T., Duan Y., Wang W., Donini O., Cieplak P., Srinivasan J., Case D.A., and Cheatham T.E. III. Calculating Structures and Free Energies of Complex Molecules: Combining Molecular Mechanics and Continuum Models. Acc. Chem. Res. 33:889-897, 2000, p. 890. doi:10.1021/ar000033j"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001898 "RNA-RNA system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001898 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001898 obo:MOLSIM_001895)
 
 # Class: obo:MOLSIM_001899 (protein complex system)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001899 "A molecular system in which a protein is bound to another macromolecule, either a second protein or a nucleic acid. Such a system is simulated to study how the 2 recognise each other and what holds them together. The interface between them is usually what the study is about. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001899 "A complex system in which a protein interacts with at least 1 other macromolecule, such as another protein or a nucleic acid. Such a system is simulated to study how the 2 recognise each other and what holds them together. The interface between them is usually what the study is about. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001899 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 119, section 4.10 Quaternary Structure. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001899 "protein complex system"@en)
 SubClassOf(obo:MOLSIM_001899 obo:MOLSIM_001889)
 
 # Class: obo:MOLSIM_001900 (protein-DNA system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001900 "A protein-DNA system is a type of molecular simulation system where the primary molecules being studied are proteins interacting with DNA molecules. These systems are fundamental to nearly all aspects of genetics, including DNA replication, repair, and the regulation of gene expression by transcription factors. Simulating these complexes is crucial for understanding the molecular basis of how proteins read and manipulate the genetic code."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001900 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, pp. 180-182 and 342, sections 6.4 DNA/Protein Interactions and 10.6.4 Continuum Electrostatics. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001900 "protein-DNA system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001900 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001900 obo:MOLSIM_001899)
@@ -16527,6 +16639,7 @@ SubClassOf(obo:MOLSIM_001900 obo:MOLSIM_001899)
 # Class: obo:MOLSIM_001901 (protein-RNA system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001901 "A protein-RNA system is a type of molecular simulation system where the primary molecules being studied are proteins interacting with RNA molecules. These complexes, known as ribonucleoproteins, are central to a vast range of cellular processes, including protein synthesis by the ribosome and RNA splicing. Simulating these systems is essential for understanding the intricate interplay between proteins and RNA that governs much of cell biology."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001901 "Kollman P.A., Massova I., Reyes C., Kuhn B., Huo S., Chong L., Lee M., Lee T., Duan Y., Wang W., Donini O., Cieplak P., Srinivasan J., Case D.A., and Cheatham T.E. III. Calculating Structures and Free Energies of Complex Molecules: Combining Molecular Mechanics and Continuum Models. Acc. Chem. Res. 33:889-897, 2000, p. 894. doi:10.1021/ar000033j"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001901 "protein-RNA system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001901 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001901 obo:MOLSIM_001899)
@@ -16534,6 +16647,7 @@ SubClassOf(obo:MOLSIM_001901 obo:MOLSIM_001899)
 # Class: obo:MOLSIM_001902 (protein-protein system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001902 "A protein complex system made up of 2 or more proteins bound to each other. Such pairings carry most cellular signalling and hold most large cellular structures together. What is usually studied is the interface: which residues touch, and how tightly. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001902 "Kollman P.A., Massova I., Reyes C., Kuhn B., Huo S., Chong L., Lee M., Lee T., Duan Y., Wang W., Donini O., Cieplak P., Srinivasan J., Case D.A., and Cheatham T.E. III. Calculating Structures and Free Energies of Complex Molecules: Combining Molecular Mechanics and Continuum Models. Acc. Chem. Res. 33:889-897, 2000, p. 893. doi:10.1021/ar000033j"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001902 "protein-protein system"@en)
 SubClassOf(obo:MOLSIM_001902 obo:MOLSIM_001899)
 
@@ -16560,6 +16674,7 @@ SubClassOf(obo:MOLSIM_001905 obo:MOLSIM_001887)
 # Class: obo:MOLSIM_001906 (DNA system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001906 "A DNA system is a type of molecular simulation system where the primary molecules being studied are DNA. This most often involves the simulation of a DNA double helix to investigate its sequence-dependent structure, flexibility, and dynamics. These simulations are used to understand properties like DNA bending and the transitions between different helical forms like A- and B-DNA."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001906 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, pp. 12, 133, sections 1.2 The Roots of Molecular Modeling in Molecular Mechanics and 5.1.3 Challenges in Nucleic Acid Structure. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001906 "DNA system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001906 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001906 obo:MOLSIM_001905)
@@ -16567,6 +16682,7 @@ SubClassOf(obo:MOLSIM_001906 obo:MOLSIM_001905)
 # Class: obo:MOLSIM_001907 (RNA system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001907 "An RNA system is a type of molecular simulation system where the primary molecules being studied are RNA. Unlike DNA, RNA molecules often fold into complex and specific three-dimensional structures to perform their biological functions. Simulating these systems is crucial for understanding the principles of RNA folding and the structural basis of RNA catalysis."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001907 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, pp. 134, 216, sections 5.1.3 Challenges in Nucleic Acid Structure and 7.3.2 RNA Chains Fold Upon Themselves. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001907 "RNA system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001907 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001907 obo:MOLSIM_001905)
@@ -16581,6 +16697,7 @@ SubClassOf(obo:MOLSIM_001908 obo:MOLSIM_001887)
 # Class: obo:MOLSIM_001909 (intrinsically disordered protein system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001909 "An Intrinsically Disordered Protein (IDP) system refers to proteins or regions of proteins that lack a fixed, stable three-dimensional structure under physiological conditions. Instead of adopting a single rigid shape, they exist as dynamic ensembles of interconverting structures that drive vital cellular functions."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001909 "Vitalis A. and Pappu R.V. ABSINTH: A New Continuum Solvation Model for Simulations of Polypeptides in Aqueous Solutions. J. Comput. Chem. 30:673-699, 2009, p. 673. doi:10.1002/jcc.21005; AMBER 26 Reference Manual, p. 39, section 3.1.6 Options for intrinsically disordered proteins."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001909 "IDP system"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001909 "intrinsically disordered protein system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001909 orcid:0009-0007-1391-4986)
@@ -16589,6 +16706,7 @@ SubClassOf(obo:MOLSIM_001909 obo:MOLSIM_001908)
 # Class: obo:MOLSIM_001910 (membrane protein system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001910 "A membrane protein system is a specific type of protein system where the protein is embedded within a lipid bilayer, mimicking its native environment in a cell membrane. These are among the most complex and computationally demanding types of simulations to set up and run. For experts, these simulations are essential for understanding the function of proteins that act as channels, transporters, and receptors in the cell."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001910 "Schott-Verdugo S. and Gohlke H. PACKMOL-Memgen: A Simple-To-Use, Generalized Workflow for Membrane-Protein-Lipid-Bilayer System Building. J. Chem. Inf. Model. 59:2522-2528, 2019, p. 2522. doi:10.1021/acs.jcim.9b00269; Jo S., Kim T., Iyer V.G., and Im W. CHARMM-GUI: A Web-Based Graphical User Interface for CHARMM. J. Comput. Chem. 29:1859-1865, 2008, p. 1862. doi:10.1002/jcc.20945"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001910 "membrane protein system"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001910 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001910 obo:MOLSIM_001908)
@@ -16615,6 +16733,7 @@ SubClassOf(obo:MOLSIM_001913 obo:MOLSIM_000006)
 # Class: obo:MOLSIM_001914 (all atom)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001914 "All-atom is a simulation model resolution where every atom in the system, including all hydrogen atoms, is represented as an individual particle with its own parameters. This provides the highest level of structural detail and is the standard for most high-resolution biomolecular simulations."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001914 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 32, section 1.5 Force fields. doi:10.1093/oso/9780198803195.001.0001; Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 67, section 2.6 Coarse Grained Force Fields."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001914 "all atom"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001914 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001914 obo:MOLSIM_001913)
@@ -16622,18 +16741,21 @@ SubClassOf(obo:MOLSIM_001914 obo:MOLSIM_001913)
 # Class: obo:MOLSIM_001915 (coarse grained)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001915 "A simulation model resolution in which several atoms are represented by 1 interaction site. Cutting the particle count and smoothing the energy landscape allows both larger systems and a longer timestep, so far longer times become reachable. Nothing smaller than a site can be observed in such a model. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001915 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 67, section 2.6 Coarse Grained Force Fields."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001915 "coarse grained"@en)
 SubClassOf(obo:MOLSIM_001915 obo:MOLSIM_001913)
 
 # Class: obo:MOLSIM_001916 (mesoscopic)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001916 "A simulation model resolution in which whole proteins, or long segments of a polymer, are each represented by a single site. It is the coarsest level at which particles are still tracked individually, above which a continuum description is used instead. It is used for assembly and phase behaviour, where molecular detail does not affect the result. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001916 "A simulation model resolution between the atomistic and continuum scales in which each tracked particle stands for a mesoscopic clump of matter containing many molecules or atoms. It is the coarsest level at which particles are still tracked individually, above which a continuum description is used instead. It is used for assembly and phase behaviour, where molecular detail does not affect the result. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001916 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 382, section 12.1 Introduction. doi:10.1093/oso/9780198803195.001.0001; LAMMPS Documentation, Release 22 Jul 2025 Update 5, p. 7, section 1.1 Overview of LAMMPS; Frenkel D. and Smit B. Understanding Molecular Simulation, 2nd edition. Academic Press, San Diego, 2002, p. 465, chapter 17 Dissipative Particle Dynamics. doi:10.1016/B978-0-12-267351-1.X5000-7"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001916 "mesoscopic"@en)
 SubClassOf(obo:MOLSIM_001916 obo:MOLSIM_001913)
 
 # Class: obo:MOLSIM_001917 (united-atom)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001917 "A simulation model resolution in which non-polar hydrogens are merged into the heavy atom they are bonded to, while all other atoms are kept. It reduces the number of particles, and so the cost, compared with an all-atom model, while keeping the hydrogens that take part in hydrogen bonds. It sits between all-atom and coarse-grained resolution. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001917 "GROMACS Documentation, Release 2026.3, p. 43, section 3.6.3 GROMOS; Oostenbrink C., Villa A., Mark A.E., and van Gunsteren W.F. A Biomolecular Force Field Based on the Free Enthalpy of Hydration and Solvation: The GROMOS Force-Field Parameter Sets 53A5 and 53A6. J. Comput. Chem. 25:1656-1676, 2004, p. 1658. doi:10.1002/jcc.20090; Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 67, section 2.6 Coarse Grained Force Fields."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001917 "united-atom"@en)
 SubClassOf(obo:MOLSIM_001917 obo:MOLSIM_001913)
 
@@ -16708,6 +16830,7 @@ SubClassOf(obo:MOLSIM_001926 obo:MOLSIM_000158)
 # Class: obo:MOLSIM_001927 (CHARMM-GUI)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001927 "CHARMM-GUI is a powerful and widely used web server that provides a graphical interface for generating input files for a wide variety of complex biomolecular simulations. It automates many difficult and error-prone setup tasks, such as building lipid membranes, solvating proteins, and preparing systems for free energy calculations."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001927 "Jo S., Kim T., Iyer V.G., and Im W. CHARMM-GUI: A Web-Based Graphical User Interface for CHARMM. J. Comput. Chem. 29:1859-1865, 2008, p. 1859. doi:10.1002/jcc.20945"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001927 "CHARMM-GUI"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001927 orcid:0000-0002-8291-8071)
 SubClassOf(obo:MOLSIM_001927 obo:MOLSIM_001850)
@@ -16775,6 +16898,7 @@ SubClassOf(obo:MOLSIM_001935 obo:MOLSIM_000158)
 # Class: obo:MOLSIM_001936 (high-performance computing cluster system)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001936 "A computing system consisting of a group of individual computers (nodes) linked together by a high-speed network to function as a single, coordinated system for parallel processing. This encompasses a wide range of scales, from small laboratory clusters to massive institutional systems. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001936 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 258, section 7.1 Introduction. doi:10.1093/oso/9780198803195.001.0001; Griebel M., Knapek S., and Zumbusch G. Numerical Simulation in Molecular Dynamics: Numerics, Algorithms, Parallelization, Applications. Springer, Berlin, 2007, p. 144, section 4.4 Performance Measurements and Benchmarks."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001936 "HPC system"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001936 "high-performance computing cluster system"@en)
 SubClassOf(obo:MOLSIM_001936 obo:MOLSIM_001862)
@@ -16799,13 +16923,15 @@ SubClassOf(obo:MOLSIM_001939 obo:MOLSIM_001845)
 
 # Class: obo:MOLSIM_001940 (central processing unit)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001940 "The general-purpose processor of a computer, which handles varied instructions a few at a time with a large amount of fast local memory. It runs the parts of a simulation that are not easily done many at once, such as file handling and control logic. It is much slower than a graphics processor at the force calculation and much faster at everything irregular. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001940 "A general-purpose processing unit built from 1 or more processor cores with internal storage, suited to varied sequential and coarse-grained parallel workloads. It runs the parts of a simulation that are not easily done many at once, such as file handling and control logic. It is much slower than a graphics processor at the force calculation and much faster at everything irregular. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001940 "ISO/IEC/IEEE 24765:2017, Systems and software engineering, Vocabulary, p. 63, entry 3.521 central processing unit (CPU). doi:10.1109/IEEESTD.2017.8016712; Stone J.E., Gohara D., and Shi G. OpenCL: A Parallel Programming Standard for Heterogeneous Computing Systems. Comput. Sci. Eng. 12(3):66-73, 2010, p. 68."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001940 "central processing unit"@en)
 SubClassOf(obo:MOLSIM_001940 obo:MOLSIM_001939)
 
 # Class: obo:MOLSIM_001941 (graphics processing unit)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001941 "A processor holding thousands of small cores that carry out the same operation on many pieces of data at once. Computing the force on every atom is exactly that kind of work, which is why simulations run several times faster on one. It performs badly on work that branches differently for each item. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001941 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 482, section A.1 Computer hardware. doi:10.1093/oso/9780198803195.001.0001; Stone J.E., Gohara D., and Shi G. OpenCL: A Parallel Programming Standard for Heterogeneous Computing Systems. Comput. Sci. Eng. 12(3):66-73, 2010, p. 69."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001941 "graphics processing unit"@en)
 SubClassOf(obo:MOLSIM_001941 obo:MOLSIM_001939)
 
@@ -16819,6 +16945,7 @@ SubClassOf(obo:MOLSIM_001942 obo:MOLSIM_001939)
 # Class: obo:MOLSIM_001943 (network interconnect)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001943 "Hardware that links the computers (nodes) of a cluster to one another so that they can exchange data at high speed. A simulation spread across many nodes exchanges data at every step, so the delay in that link can matter more than the speed of the processors. It is a main limit on how many nodes a single simulation can use efficiently. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001943 "Griebel M., Knapek S., and Zumbusch G. Numerical Simulation in Molecular Dynamics: Numerics, Algorithms, Parallelization, Applications. Springer, Berlin, 2007, pp. 116-117, section 4.1 Parallel Computers and Parallelization Strategies.; Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 482, section A.1 Computer hardware. doi:10.1093/oso/9780198803195.001.0001"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001943 "network interconnect"@en)
 SubClassOf(obo:MOLSIM_001943 obo:MOLSIM_001845)
 
@@ -16842,7 +16969,8 @@ SubClassOf(obo:MOLSIM_001946 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001947 (ethernet)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001947 "A networking technology used to connect computers in most local networks, and in faster versions also in many computing clusters. It is cheap and universal, but ordinary Ethernet delivers messages with more delay than a specialised cluster network. A simulation spread across many machines connected by ordinary Ethernet can spend much of its time waiting for data. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001947 "A network interconnect technology widely deployed to link workstation networks and low-cost computing clusters, with higher-speed variants such as Gigabit Ethernet used in faster clusters. It is cheap and universal, but ordinary Ethernet delivers messages with more delay than a specialised cluster network. A simulation spread across many machines connected by ordinary Ethernet can spend much of its time waiting for data. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001947 "Griebel M., Knapek S., and Zumbusch G. Numerical Simulation in Molecular Dynamics: Numerics, Algorithms, Parallelization, Applications. Springer, Berlin, 2007, p. 117, section 4.1 Parallel Computers and Parallelization Strategies.; Gropp W., Lusk E., Doss N., and Skjellum A. A high-performance, portable implementation of the MPI message passing interface standard. Parallel Comput. 22:789-828, 1996, p. 800. doi:10.1016/0167-8191(96)00024-5"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001947 "ethernet"@en)
 SubClassOf(obo:MOLSIM_001947 obo:MOLSIM_001943)
 
@@ -16981,6 +17109,7 @@ SubClassOf(obo:MOLSIM_001966 obo:MOLSIM_001684)
 # Class: obo:MOLSIM_001967 (replica exchange algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001967 "An enhanced sampling algorithm that manages multiple parallel simulation replicas running at different thermodynamic states (e.g., temperatures or Hamiltonians). It evaluates and periodically attempts to swap the states of these replicas based on a Metropolis-style acceptance criterion to facilitate barrier crossing and improve conformational sampling."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001967 "AMBER 26 Reference Manual, p. 574, section 27.4.1 Introduction; Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 177, section 4.9 Parallel tempering. doi:10.1093/oso/9780198803195.001.0001"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001967 "replica exchange algorithm"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001967 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001967 obo:MOLSIM_001740)
@@ -17180,6 +17309,7 @@ SubClassOf(obo:MOLSIM_001993 obo:MOLSIM_000845)
 # Class: obo:MOLSIM_001994 (reaction coordinate)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001994 "A simplified variable used to track the progress of a chemical reaction or a complex structural change. It reduces the motion of thousands of atoms into a single parameter that describes the transition from a starting state to a final state."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001994 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, pp. 342-343 and 346, sections 10.1 Introduction, 10.2 Transition state approximation, and 10.4 Identifying reaction coordinates and paths. doi:10.1093/oso/9780198803195.001.0001"@en)
 AnnotationAssertion(rdfs:comment obo:MOLSIM_001994 "Distinct from the object property MOLSIM_001036. Modeled here as a Class (the variable itself)."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001994 "reaction coordinate"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001994 orcid:0009-0007-1391-4986)
@@ -17303,7 +17433,8 @@ SubClassOf(obo:MOLSIM_002010 obo:MOLSIM_000002)
 
 # Class: obo:MOLSIM_002011 (termini)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002011 "The 2 ends of a biological polymer chain, which differ chemically from each other and from everything between them. In a protein one end carries a free amino group and the other a free carboxyl group, each charged at ordinary acidity. They must be assigned a chemical state before a simulation, because a standard residue template does not cover them. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002011 "Molecular structural components at the ends of a biological polymer chain, such as the N- and C-termini of a protein or the 5' and 3' ends of a nucleic acid, whose terminal chemical groups differ from internal residues. In a protein one end carries a free amino group and the other a free carboxyl group, each charged at ordinary acidity. They must be assigned a chemical state before a simulation, because a standard residue template does not cover them. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002011 "AMBER 26 Reference Manual, p. 257, section 14.4.2 Amino Acid Residues."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002011 "termini"@en)
 SubClassOf(obo:MOLSIM_002011 obo:MOLSIM_002090)
 
@@ -17522,6 +17653,7 @@ SubClassOf(obo:MOLSIM_002040 obo:MOLSIM_002041)
 # Class: obo:MOLSIM_002041 (molecular structure visualization tool)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002041 "A visualization tool designed specifically to render and interactively display three-dimensional models of molecular structures, complexes, and dynamic simulation trajectories. These tools are used to visually inspect atomic coordinates, molecular surfaces, and spatial relationships."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002041 "GROMACS Documentation, Release 2026.3, p. 356, section 4.12 Visualization Software."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002041 "molecular structure visualization tool"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002041 orcid:0000-0002-8291-8071)
 SubClassOf(obo:MOLSIM_002041 obo:MOLSIM_000163)
@@ -17529,6 +17661,7 @@ SubClassOf(obo:MOLSIM_002041 obo:MOLSIM_000163)
 # Class: obo:MOLSIM_002042 (data plotting tool)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002042 "A visualization tool designed to generate 2D or 3D graphs, charts, and plots from numerical data files."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002042 "GROMACS Documentation, Release 2026.3, p. 357-358, section 4.15 Plotting Data."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002042 "data visualization tool"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002042 "data plotting tool"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002042 orcid:0000-0002-8291-8071)
@@ -17614,6 +17747,7 @@ SubClassOf(obo:MOLSIM_002052 obo:MOLSIM_000162)
 # Class: obo:MOLSIM_002053 (adaptive biasing force algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002053 "An enhanced sampling algorithm used in molecular dynamics to calculate free energy profiles and accelerate the sampling of complex molecular systems. By continuously applying an on-the-fly biasing force, ABF allows systems to escape kinetic traps and evenly explore reaction pathways."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002053 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 490, section 15.2.9 Constrained and Biased Sampling Methods; LAMMPS Documentation, Release 22 Jul 2025 Update 5, p. 161, section 6.1.15 COLVARS package."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002053 "ABF algorithm"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002053 "adaptive biasing force algorithm"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002053 orcid:0009-0007-1391-4986)
@@ -17622,6 +17756,7 @@ SubClassOf(obo:MOLSIM_002053 obo:MOLSIM_001740)
 # Class: obo:MOLSIM_002054 (Wang-Landau algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002054 "Wang-Landau algorithm simulations are a class of flat-histogram Monte Carlo methods designed to directly estimate the density of states (DOS) of a physical or mathematical system. Unlike traditional methods dependent on temperature, it generates a random walk in energy space that allows you to calculate thermodynamic properties across all temperatures."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002054 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, pp. 310-311, section 9.2.5 Wang-Landau methods. doi:10.1093/oso/9780198803195.001.0001; Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 421, section 12.6.4 Parallel Tempering and Other MC Variants. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002054 "Wang-Landau algorithm"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002054 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_002054 obo:MOLSIM_001740)
@@ -17636,6 +17771,7 @@ SubClassOf(obo:MOLSIM_002055 obo:MOLSIM_001740)
 # Class: obo:MOLSIM_002056 (steered molecular dynamics algorithm)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002056 "An algorithm that applies a time-dependent, usually harmonic, guiding potential to specific atoms or collective variables. It calculates the necessary biasing forces to force the system to evolve along a predefined reaction coordinate, simulating non-equilibrium processes like ligand unbinding or protein unfolding."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002056 "AMBER 26 Reference Manual, p. 617, section 27.6.1 Background; Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 489, section 15.2.9 Constrained and Biased Sampling Methods."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002056 "SMD algorithm"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002056 "steered molecular dynamics algorithm"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002056 orcid:0009-0007-1391-4986)
@@ -17735,6 +17871,7 @@ SubClassOf(obo:MOLSIM_002068 obo:MOLSIM_002067)
 # Class: obo:MOLSIM_002069 (solvated environment)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002069 "A solvated environment is a simulation context in which the primary solute molecule is completely surrounded by a liquid medium composed of solvent molecules. This environment is characterized by bulk liquid properties such as density, viscosity, and a specific dielectric constant. Simulating molecules in a solvated environment is essential for capturing the thermodynamic and structural effects of solvent interactions, which heavily dictate biomolecular folding and binding."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002069 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 333, section 10.6.1 Need for Simplification!. doi:10.1007/978-1-4419-6351-2; Roux B. and Simonson T. Implicit solvent models. Biophys. Chem. 78:1-20, 1999, p. 1. doi:10.1016/S0301-4622(98)00226-9"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002069 "solvated environment"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002069 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_002069 obo:MOLSIM_002067)
@@ -17742,18 +17879,21 @@ SubClassOf(obo:MOLSIM_002069 obo:MOLSIM_002067)
 # Class: obo:MOLSIM_002070 (aqueous environment)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002070 "A solvated environment in which the liquid is water, alone or nearly so. It is the setting almost all biological molecules exist in, so it is the default choice for a biomolecular simulation. The behaviour of water near a surface differs enough from bulk water that the amount included matters. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002070 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 333, section 10.6.1 Need for Simplification!. doi:10.1007/978-1-4419-6351-2; Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 66, section 2.5 Water Models."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002070 "aqueous environment"@en)
 SubClassOf(obo:MOLSIM_002070 obo:MOLSIM_002069)
 
 # Class: obo:MOLSIM_002071 (non-aqueous environment)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002071 "A solvated environment in which the liquid is something other than water, such as methanol, chloroform or octanol. These solvents differ from water in polarity and in their ability to form hydrogen bonds, so a molecule adopts different shapes in them. Simulations in octanol are used to predict how a drug will partition between water and fat. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002071 "AMBER 26 Reference Manual, p. 56, section 3.7 Solvents; Tomasi J., Mennucci B. and Cammi R. Quantum mechanical continuum solvation models. Chem. Rev. 105:2999-3093, 2005, p. 3037. doi:10.1021/cr9904009"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002071 "non-aqueous environment"@en)
 SubClassOf(obo:MOLSIM_002071 obo:MOLSIM_002069)
 
 # Class: obo:MOLSIM_002072 (membrane environment)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002072 "A membrane environment is a highly anisotropic, heterogeneous simulation context representing a cellular membrane, typically composed of a self-assembled lipid bilayer separating two aqueous compartments. It features a hydrophobic core and polar interfacial regions. Modeling a membrane environment is essential for simulating the structure, dynamics, and transport mechanisms of transmembrane proteins, ion channels, and membrane-active peptides or drugs."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002072 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, pp. 90-91, section 2.13 Fluid membranes, and p. 475, section 14.6 Fluid membranes. doi:10.1093/oso/9780198803195.001.0001; AMBER 26 Reference Manual, p. 53, section 3.6 Lipids."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002072 "membrane environment"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002072 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_002072 obo:MOLSIM_002067)
@@ -17761,12 +17901,14 @@ SubClassOf(obo:MOLSIM_002072 obo:MOLSIM_002067)
 # Class: obo:MOLSIM_002073 (crystal lattice environment)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002073 "An environment in which molecules are packed in a regular repeating arrangement fixed by a crystallographic space group, as in a solid. Neighbouring molecules constrain each other, so shapes seen here may not be those the molecule takes in solution. Simulations in this environment are used to study crystal packing and to compare a model with the crystal it was measured in. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002073 "AMBER 26 Reference Manual, p. 396, section 21.1 UnitCell; Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 95, section 3.3.4 Sequence Similarity. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002073 "crystal lattice environment"@en)
 SubClassOf(obo:MOLSIM_002073 obo:MOLSIM_002067)
 
 # Class: obo:MOLSIM_002074 (interfacial environment)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002074 "An interfacial environment is a simulation context characterized by the boundary or interface between two distinct physical phases, such as a liquid-vapor (water-air) interface or a liquid-solid interface. The physical properties of the system change drastically across this boundary."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002074 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 446, chapter 14 Inhomogeneous fluids. doi:10.1093/oso/9780198803195.001.0001; IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 790, entry interface."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002074 "interfacial environment"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002074 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_002074 obo:MOLSIM_002067)
@@ -17774,6 +17916,7 @@ SubClassOf(obo:MOLSIM_002074 obo:MOLSIM_002067)
 # Class: obo:MOLSIM_002075 (conformational ensemble)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002075 "A dataset consisting of a collection of distinct molecular structures or conformations. Unlike a simulation trajectory, it does not inherently possess a chronological order, but rather represents a sampling of the structurally accessible states of a molecule (e.g., an NMR structural ensemble, or representative frames extracted via clustering). (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002075 "Bakan A., Meireles L.M., and Bahar I. ProDy: Protein Dynamics Inferred from Theory and Experiments. Bioinformatics 27(11):1575-1577, 2011, p. 1575. doi:10.1093/bioinformatics/btr168"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002075 "structural ensemble"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002075 "conformational ensemble"@en)
 SubClassOf(obo:MOLSIM_002075 obo:IAO_0000030)
@@ -17781,6 +17924,7 @@ SubClassOf(obo:MOLSIM_002075 obo:IAO_0000030)
 # Class: obo:MOLSIM_002076 (molecular mechanics)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002076 "A static computational method that calculates the potential energy of a molecule based on its 3D geometry, treating atoms as classical particles and chemical bonds as flexible springs. It uses an empirical force field to find the lowest-energy conformation (equilibrium geometry)."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002076 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 20, section 2.1 Introduction; Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 8, section 1.2 The Roots of Molecular Modeling in Molecular Mechanics. doi:10.1007/978-1-4419-6351-2; IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 1000, entry molecular mechanics calculation."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002076 "MM"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002076 "molecular mechanics method"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002076 "molecular mechanics"@en)
@@ -17790,6 +17934,7 @@ SubClassOf(obo:MOLSIM_002076 obo:MOLSIM_000841)
 # Class: obo:MOLSIM_002077 (empirical scoring method)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002077 "A method that estimates the binding affinity of 2 molecules, such as a drug and a protein, as a weighted sum of countable features of the complex, such as hydrogen bonds, buried surface and rotatable bonds, with the weights fitted to measured affinities. Because these terms are quick to compute, it is fast enough to score millions of candidate molecules, which is why docking programs use it. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002077 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 440, section 13.7 Molecular Docking."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002077 "empirical scoring function"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002077 "empirical scoring method"@en)
 SubClassOf(obo:MOLSIM_002077 obo:MOLSIM_000841)
@@ -17797,6 +17942,7 @@ SubClassOf(obo:MOLSIM_002077 obo:MOLSIM_000841)
 # Class: obo:MOLSIM_002078 (implicit solvent method)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002078 "A modelling method that represents the effect of a surrounding liquid as a continuous medium instead of as individual molecules. It computes solvation free energy from the shape and charges of the solute using parameters such as atomic radii and a surface tension coefficient. It removes most of the atoms from a simulation, which makes it far faster but blind to any effect that depends on a specific solvent molecule. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002078 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 503-504, section 15.6.1 Continuum Solvation Models; Roux B. and Simonson T. Implicit solvent models. Biophys. Chem. 78:1-20, 1999, p. 1 and p. 10. doi:10.1016/S0301-4622(98)00226-9"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002078 "continuum solvation model"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002078 "implicit solvent method"@en)
 SubClassOf(obo:MOLSIM_002078 obo:MOLSIM_000841)
@@ -17811,6 +17957,7 @@ SubClassOf(obo:MOLSIM_002079 obo:MOLSIM_000841)
 # Class: obo:MOLSIM_002080 (quantitative structure-activity relationship modeling)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002080 "A modelling method that predicts a molecule's biological effect from numbers computed about its chemical structure. It fits a statistical relationship on compounds whose activity is known, then applies it to compounds whose activity is not. It predicts well only for molecules resembling the training set, which is why the range it was fitted over must be reported with it. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002080 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 595-596, section 18.5 Quantitative Structure-Activity Relationships (QSAR); IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 1260, entry quantitative structure-activity relationships (QSAR)."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002080 "QSAR"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002080 "quantitative structure-activity relationship modeling"@en)
 SubClassOf(obo:MOLSIM_002080 obo:MOLSIM_000841)
@@ -17818,6 +17965,7 @@ SubClassOf(obo:MOLSIM_002080 obo:MOLSIM_000841)
 # Class: obo:MOLSIM_002081 (machine-learned potential method)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002081 "A computational method that predicts the energy and forces of a system using a model trained on quantum mechanical calculations, instead of a fitted analytical force field. It aims for quantum accuracy at a cost close to a force field's. It is reliable only for systems resembling those it was trained on, which is its central limitation. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002081 "Eastman P., Galvelis R., Peláez R.P., Abreu C.R.A., Farr S.E., Gallicchio E., Gorenko A., Henry M.M., Hu F., Huang J., Krämer A., Michel J., Mitchell J.A., Pande V.S., Rodrigues J.P., Rodriguez-Guerra J., Simmonett A.C., Singh S., Swails J., Turner P., Wang Y., Zhang I., Chodera J.D., De Fabritiis G., and Markland T.E. OpenMM 8: Molecular Dynamics Simulation with Machine Learning Potentials. J. Phys. Chem. B 128:109-116, 2024, p. 109. doi:10.1021/acs.jpcb.3c06662"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002081 "machine-learned potential method"@en)
 SubClassOf(obo:MOLSIM_002081 obo:MOLSIM_000841)
 
@@ -17889,18 +18037,21 @@ AnnotationAssertion(rdfs:label obo:MOLSIM_002090 "molecular structural component
 # Class: obo:MOLSIM_002091 (residue)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002091 "A group of atoms that a structure file handles as 1 named and numbered unit, normally a single building block of a polymer chain, such as an amino acid in a protein or a nucleotide in a nucleic acid. Each water molecule, ion or small ligand is usually stored as a residue of its own as well. Naming the unit lets a file or an analysis refer to \"residue 45\" rather than to each of its atoms. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002091 "AMBER 26 Reference Manual, p. 249, section 14.2.3 Objects."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002091 "residue"@en)
 SubClassOf(obo:MOLSIM_002091 obo:MOLSIM_002090)
 
 # Class: obo:MOLSIM_002092 (atom)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002092 "The smallest unit of a chemical element, and the smallest particle a classical molecular simulation tracks. In such a simulation it is represented as a point carrying a mass, a partial electric charge and a radius, all taken from the force field rather than computed. Everything else in a simulated system is built from these points and the bonds between them. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002092 "A molecular structural component that is the smallest particle of a chemical element and acts as a basic unit in a classical molecular simulation, forming bonds with other atoms to build molecules. In such a simulation it is represented as a point carrying a mass, a partial electric charge and a radius, all taken from the force field rather than computed. Everything else in a simulated system is built from these points and the bonds between them. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002092 "IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 169, entry atom."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002092 "atom"@en)
 SubClassOf(obo:MOLSIM_002092 obo:MOLSIM_002090)
 
 # Class: obo:MOLSIM_002093 (chain)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002093 "A continuous run of residues joined by covalent bonds and labelled with a single identifier in a structure file, such as a single strand of DNA or a single polypeptide. The chain identifier is what separates the subunits of a complex from one another. A wrong identifier can make software treat 2 separate molecules as 1, or 1 molecule as 2. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002093 "AMBER 26 Reference Manual, p. 236, section 13.3 Chains, Residue Numbering, Missing Residues."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002093 "chain"@en)
 SubClassOf(obo:MOLSIM_002093 obo:MOLSIM_002090)
 
@@ -18722,6 +18873,7 @@ DisjointClasses(obo:MOLSIM_001605 obo:MOLSIM_001970 obo:MOLSIM_001971 obo:MOLSIM
 
 Declaration(Class(obo:MOLSIM_002155))
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002155 "A plan specification that describes a sequential, multi-stage computational workflow, such as minimization, heating, equilibration, and production, applied to a molecular system. It organizes the individual stages and their ordering into a single reproducible procedure. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002155 "AMBER 26 Reference Manual, pp. 419-420, section 22.8.2 Molecular Dynamics Manager; Braun E., Gilmer J., Mayes H.B., Mobley D.L., Monroe J.I., Prasad S. and Zuckerman D.M. Best Practices for Foundations in Molecular Simulations [Article v1.0]. Living J. Comp. Mol. Sci. 1(1):5957, 2019, pp. 4 and 11, section 4.3 Main steps of a molecular dynamics simulation. doi:10.33011/livecoms.1.1.5957"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002155 "simulation protocol"@en)
 SubClassOf(obo:MOLSIM_002155 obo:IAO_0000104)
 
@@ -19251,13 +19403,15 @@ ObjectPropertyRange(obo:MOLSIM_002311 obo:MOLSIM_000140)
 
 Declaration(Class(obo:MOLSIM_002312))
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002312 "A radii set of modified Bondi radii as used in Amber 6, chosen in LEaP with the command set default PBRadii amber6. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002312 "AMBER 26 Reference Manual, p. 271, section 14.6.40 set, entry PBRadii."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002312 "amber6"@en)
 SubClassOf(obo:MOLSIM_002312 obo:MOLSIM_000272)
 
 # Class: obo:MOLSIM_002313 (pbamber)
 
 Declaration(Class(obo:MOLSIM_002313))
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002313 "A radii set of atomic radii optimized by Huo and Kollman, chosen in LEaP with the command set default PBRadii pbamber. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002313 "A radii set optimized by Huo and Kollman for generalized Born calculations, selected in cpptraj with the gb pbamber option. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002313 "AMBER 26 Reference Manual, p. 745, section 38.7.1 build."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002313 "pbamber"@en)
 SubClassOf(obo:MOLSIM_002313 obo:MOLSIM_000272)
 
@@ -19700,6 +19854,7 @@ DisjointClasses(obo:MOLSIM_000205 obo:MOLSIM_000206 obo:MOLSIM_001435 obo:MOLSIM
 Declaration(Class(obo:MOLSIM_002203))
 AnnotationAssertion(rdfs:label obo:MOLSIM_002203 "protein domain"@en)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002203 "A polypeptide domain that occurs in a protein. It is a distinct, self-contained part of a protein that folds up on its own and usually carries out a particular job. Large proteins are often built from several domains."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002203 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, pp. 113 and 127, sections 4.5.1 Complex 3D Networks and 4.11 Protein Structure Classification. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002203 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_002203 obo:SO_0000417)
 
@@ -19716,6 +19871,7 @@ SubClassOf(obo:MOLSIM_002204 obo:MOLSIM_002203)
 Declaration(Class(obo:MOLSIM_002205))
 AnnotationAssertion(rdfs:label obo:MOLSIM_002205 "catalytic domain"@en)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002205 "A protein domain that contains the active site, the pocket where an enzyme carries out its chemical reaction. It is the working part of an enzyme."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002205 "IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 272, entry catalytic domain of a polypeptide.; Griebel M., Knapek S., and Zumbusch G. Numerical Simulation in Molecular Dynamics: Numerics, Algorithms, Parallelization, Applications. Springer, Berlin, 2007, p. 408, section 9.4 Protein-Ligand Complex and Bonding."@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002205 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_002205 obo:MOLSIM_002203)
 
@@ -19940,6 +20096,7 @@ SubClassOf(obo:MOLSIM_002232 obo:MOLSIM_000171)
 Declaration(Class(obo:MOLSIM_002233))
 AnnotationAssertion(rdfs:label obo:MOLSIM_002233 "atom index group"@en)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002233 "An atom selection specification that defines a named group of atoms as an explicit list of atom indices, so the group can be referred to by name during setup or analysis. Groups of this kind are what a GROMACS index (.ndx) file holds, for example Protein or Water. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002233 "GROMACS Documentation, Release 2026.3, pp. 499 and 564-565, sections 5.7.2 File format details (entry ndx) and 5.10.1 Using Groups."@en)
 SubClassOf(obo:MOLSIM_002233 obo:MOLSIM_002251)
 
 # Class: obo:MOLSIM_002234 (classical molecular dynamics)
@@ -19954,7 +20111,8 @@ SubClassOf(obo:MOLSIM_002234 obo:MOLSIM_000843)
 
 Declaration(Class(obo:MOLSIM_002235))
 AnnotationAssertion(rdfs:label obo:MOLSIM_002235 "source structure residue mapping"@en)
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002235 "An information content entity recording how the atoms and residues of a simulated system correspond to those of the experimental structure it was built from. The 2 rarely match: residues are renumbered, missing loops are built in, and hydrogens are added. Without this record, a simulation result cannot be related back to the numbering used in the literature. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002235 "An information content entity that records how the residues of a simulated system correspond to those of the experimental structure from which it was built. The 2 rarely match: residues are renumbered, missing loops are built in, and hydrogens are added. Without this record, a simulation result cannot be related back to the numbering used in the literature. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002235 "AMBER 26 Reference Manual, p. 237, section 13.4 pdb4amber, and p. 295, section 15.2.2.5 addPDB."@en)
 SubClassOf(obo:MOLSIM_002235 obo:IAO_0000030)
 
 # Class: obo:MOLSIM_002236 (oligomeric state)
@@ -20070,6 +20228,7 @@ SubClassOf(obo:MOLSIM_002249 obo:MOLSIM_001960)
 Declaration(Class(obo:MOLSIM_002251))
 AnnotationAssertion(rdfs:label obo:MOLSIM_002251 "atom selection specification"@en)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002251 "An information content entity that records which atoms of a molecular system a tool should act on. It may be a stored list of atom indices or an expression that is evaluated to produce that list. It says what to operate on, not what to do with it. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002251 "GROMACS Documentation, Release 2026.3, p. 319, section 3.11.106 Special topics, entry Selection syntax and usage, and p. 564, section 5.10.1 Using Groups."@en)
 SubClassOf(obo:MOLSIM_002251 obo:IAO_0000030)
 
 Declaration(Class(obo:MOLSIM_002252))
