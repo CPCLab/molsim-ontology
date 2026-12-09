@@ -3224,7 +3224,7 @@ SubClassOf(obo:MOLSIM_000020 obo:MOLSIM_000008)
 
 # Class: obo:MOLSIM_000021 (amber ff14SB)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000021 "A specific protein force field parameter set from the AMBER family (ff), released around 2014, with optimizations primarily for side-chain (S) and backbone (B) torsion angles compared to earlier versions like ff99SB. It was widely adopted for its improved accuracy in representing protein secondary structure and dynamics. It is an all-atom force field."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000021 "A specific protein force field parameter set from the AMBER family (ff) and its Stony Brook (SB) lineage, released around 2014, with optimizations primarily for side-chain and backbone torsion angles compared to earlier versions like ff99SB. It was widely adopted for its improved accuracy in representing protein secondary structure and dynamics. It is an all-atom force field."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000021 "AMBER ff14SB"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000021 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000021 obo:MOLSIM_000009)
@@ -3825,7 +3825,7 @@ SubClassOf(obo:MOLSIM_000101 obo:MOLSIM_002255)
 
 # Class: obo:MOLSIM_000102 (metastable state)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000102 "A state of a system that is locally stable (residing in a minimum on the potential energy surface) but has a higher free energy than the globally stable state. The system can persist in a metastable state for a significant time if the energy barrier to reach a more stable state is high. Examples in biomolecular systems include misfolded protein conformations, transiently bound ligand poses, or specific intermediate states along a functional cycle."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000102 "A state of a system that is locally stable (residing in a local minimum on the free energy surface) but has a higher free energy than the globally stable state. The system can persist in a metastable state for a significant time if the energy barrier to reach a more stable state is high. Examples in biomolecular systems include misfolded protein conformations, transiently bound ligand poses, or specific intermediate states along a functional cycle."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000102 "metastable state"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000102 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000102 obo:MOLSIM_002255)
@@ -5417,7 +5417,7 @@ SubClassOf(obo:MOLSIM_000315 obo:MOLSIM_001333)
 
 # Class: obo:MOLSIM_000316 (potential of mean force)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000316 "A potential of mean force is an energy profile that shows how much energy it takes to move a molecule from one place to another. As a type of free energy, the Potential of Mean Force (PMF) is an output_data_descriptor that represents the free energy of a system as a function of one or more specific geometric coordinates, known as reaction coordinates. The PMF describes the energetic landscape along a pathway, with its minima representing stable states and its maxima corresponding to transition state energy barriers. This is commonly referred to in analysis outputs and publications as \"PMF,\" \"free energy profile,\" \"Potential of Mean Force,\" or \"pmf.dat.\""@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000316 "A potential of mean force is a free energy profile that varies with one or more reaction coordinates, constructed from the average force across an ensemble of system configurations. As a type of free energy, the Potential of Mean Force (PMF) is an output data descriptor that represents the free energy of a system as a function of one or more specific geometric coordinates, known as reaction coordinates. The PMF describes the energetic landscape along a pathway, with its minima representing stable states and its maxima corresponding to transition state energy barriers. This is commonly referred to in analysis outputs and publications as 'PMF', 'free energy profile', 'Potential of Mean Force', or 'pmf.dat'."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000316 "PMF"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000316 "potential of mean force"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000316 orcid:0009-0007-1391-4986)
@@ -5501,7 +5501,7 @@ SubClassOf(obo:MOLSIM_000326 obo:MOLSIM_000261)
 
 # Class: obo:MOLSIM_000327 (active site focusing analysis)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000327 "Active site focusing is a strategy used in some endpoint free energy methods to improve the calculation by concentrating on the most important region of the system. This might involve performing the energy analysis only for residues within a certain distance of the binding site, or using a more detailed model for that region. For experts, this approach aims to reduce computational noise and focus the calculation on the energetic contributions that are most relevant to the binding event."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000327 "Active site focusing is a multi-level finite-difference Poisson-Boltzmann technique that restricts the fine electrostatic grid to a chosen subregion, such as a binding pocket or catalytic site. A coarse-grid calculation first supplies boundary values for a rectangular fine-grid box around that subregion, where the ligand and nearby side chains can move while most protein atoms stay fixed. When the moving atoms remain well inside the box, the resulting energies correlate with those from full-solute electrostatic focusing."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000327 "active site focusing analysis"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000327 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000327 obo:MOLSIM_001278)
@@ -5743,14 +5743,14 @@ SubClassOf(obo:MOLSIM_000359 obo:MOLSIM_000357)
 
 # Class: obo:MOLSIM_000360 (Laplacian mapping ion placement analysis)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000360 "A computational method for placing ions, like sodium or chloride, into a simulation box containing a charged molecule like a protein. It works by calculating the electrostatic potential around the molecule and then using a mathematical operator, the Laplacian, to identify the most electrostatically favorable positions for the ions to be placed. This approach is more physically realistic than simply placing ions randomly, as it positions them in regions where they are most likely to be found, such as near oppositely charged amino acid residues."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000360 "A computational method for placing ions, like sodium or chloride, into a simulation box containing a charged molecule like a protein. It works by taking a three-dimensional ion density distribution around the molecule, such as one computed with 3D-RISM, and applying a mathematical operator, the Laplacian, to locate zones of locally concentrated ion density that exhibit negative Laplacian values. This approach is more physically realistic than simply placing ions randomly, as it positions them in regions where they are most likely to be found, such as near oppositely charged amino acid residues."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000360 "Laplacian mapping ion placement analysis"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000360 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000360 obo:MOLSIM_000329)
 
 # Class: obo:MOLSIM_000361 (adaptively biased molecular dynamics)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000361 "An enhanced sampling simulation technique that enhances traditional biased molecular dynamics to calculate binding affinities, mechanical unfolding pathways, and free energy profiles (e.g., Potential of Mean Force) in biomolecules. It applies an evolving, position-dependent energy bias to help the system escape local minima along a specific reaction coordinate."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000361 "An enhanced sampling simulation technique related to metadynamics that uses a time-dependent umbrella sampling framework to calculate free energy profiles (e.g., Potential of Mean Force) in biomolecules. It applies an evolving, position-dependent energy bias to help the system escape local minima along a specific reaction coordinate."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000361 "adaptively biased molecular dynamics"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000361 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000361 obo:MOLSIM_000845)
@@ -5840,7 +5840,7 @@ SubClassOf(obo:MOLSIM_000372 obo:MOLSIM_000371)
 
 # Class: obo:MOLSIM_000373 (replica-exchange self-guided Langevin dynamics)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000373 "This is an enhanced sampling method that combines the replica-exchange method with self-guided Langevin dynamics (SGLD). It runs multiple SGLD simulations in parallel, typically at different temperatures, and attempts to swap their coordinates. This combination aims to leverage the accelerated local exploration of SGLD with the global barrier-crossing capability of replica-exchange for very efficient conformational sampling."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000373 "This is an enhanced sampling method that combines the replica-exchange method with self-guided Langevin dynamics (SGLD). It runs multiple SGLD simulations in parallel with different guiding-force strengths, typically at the same temperature, and attempts to swap their coordinates. This combination aims to leverage the accelerated local exploration of SGLD with the global barrier-crossing capability of replica-exchange for very efficient conformational sampling."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000373 "replica-exchange self-guided Langevin dynamics"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000373 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000373 obo:MOLSIM_000858)
@@ -6018,21 +6018,21 @@ SubClassOf(obo:MOLSIM_000396 obo:MOLSIM_000395)
 
 # Class: obo:MOLSIM_000397 (ligand Gaussian accelerated molecular dynamics)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000397 "Ligand Gaussian accelerated molecular dynamics is a specific application of the GaMD method focused on enhancing the sampling of a ligand's movement and conformational changes. The boost potential is applied in a way that specifically accelerates the dynamics of the ligand, its binding site, or both."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000397 "Ligand Gaussian accelerated molecular dynamics is a specific application of the GaMD method focused on enhancing the sampling of a ligand's movement and conformational changes. The boost potential is applied selectively to the bound ligand's non-bonded interaction energy, and in dual-boost mode an additional boost acts on all other potential energy terms of the system."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000397 "ligand Gaussian accelerated molecular dynamics"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000397 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000397 obo:MOLSIM_000396)
 
 # Class: obo:MOLSIM_000398 (dual-boost ligand Gaussian accelerated molecular dynamics)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000398 "Dual-boost ligand Gaussian accelerated molecular dynamics (Dual-boost LiGaMD) is a variant of the GaMD method where two separate boost potentials are applied simultaneously to enhance the sampling of ligand binding and unbinding pathways. For example, one boost is applied to the dihedral angles of the ligand to enhance its conformational sampling, while a second boost is applied to the total potential energy of the system to accelerate its overall dynamics."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000398 "Dual-boost ligand Gaussian accelerated molecular dynamics (Dual-boost LiGaMD) is a variant of the GaMD method where two separate boost potentials are applied simultaneously to enhance the sampling of ligand binding and unbinding pathways. Specifically, one boost targets the bound ligand's non-bonded interaction energy to accelerate dissociation, while the second targets all other potential energy terms in the system to aid ligand binding."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000398 "dual-boost ligand Gaussian accelerated molecular dynamics"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000398 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000398 obo:MOLSIM_000397)
 
 # Class: obo:MOLSIM_000399 (peptide Gaussian accelerated molecular dynamics)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000399 "Peptide Gaussian accelerated molecular dynamics is a specific application of the GaMD method tailored to enhance the conformational sampling of peptides. The boost potential is applied to accelerate the slow folding and conformational transition events that are characteristic of flexible peptide molecules."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000399 "Peptide Gaussian accelerated molecular dynamics is a specific application of the GaMD method tailored to enhance the sampling of peptide-protein binding and interactions. The boost potential selectively targets the peptide's potential energy, optionally paired with a second boost on the surrounding protein and solvent, to accelerate binding, unbinding, and the conformational transition events that are characteristic of flexible peptide molecules."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000399 "peptide Gaussian accelerated molecular dynamics"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000399 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000399 obo:MOLSIM_000396)
@@ -6045,28 +6045,28 @@ SubClassOf(obo:MOLSIM_000400 obo:MOLSIM_000026)
 
 # Class: obo:MOLSIM_000401 (dual-boost peptide Gaussian accelerated molecular dynamics)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000401 "Dual-boost peptide Gaussian accelerated molecular dynamics (Dual-boost PepGaMD) is a variant of GaMD where two separate boost potentials are applied simultaneously to enhance the sampling of peptides. One boost is typically applied to the peptide's dihedral angles to accelerate local conformational changes, while the second is applied to the total system potential to overcome larger energy barriers."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000401 "Dual-boost peptide Gaussian accelerated molecular dynamics (Dual-boost PepGaMD) is a variant of GaMD where two separate boost potentials are applied simultaneously to enhance the sampling of peptides. One boost is typically applied to the peptide's full potential energy (or solely to its dihedral term in an alternative variant) to accelerate conformational changes, while the second is applied to the rest of the system's potential energy excluding the peptide to overcome larger energy barriers."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000401 "dual-boost peptide Gaussian accelerated molecular dynamics"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000401 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000401 obo:MOLSIM_000399)
 
 # Class: obo:MOLSIM_000402 (ligand Gaussian accelerated molecular dynamics 3)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000402 "Ligand Gaussian accelerated molecular dynamics 3 (GaMD3) is a recent and refined version of an enhanced sampling method used to accelerate the simulation of ligand binding and unbinding events. It applies a smoothly varying boost potential to the system's energy landscape, allowing the ligand to escape from deep binding pockets and explore different conformations more rapidly. This third-generation implementation includes improved algorithms for updating the boost potential, aiming for more robust and efficient sampling of complex ligand dynamics."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000402 "Ligand Gaussian accelerated molecular dynamics 3 (LiGaMD3) is a recent and refined version of an enhanced sampling method used to accelerate the simulation of ligand binding and unbinding events. It applies 3 separate boost potentials to the system's bonded potential energy, the substrate's non-bonded interaction energy, and the rest of the system's non-bonded potential energy, allowing the ligand to escape from deep binding pockets and explore different conformations more rapidly. This triple-boost scheme speeds up dissociation, aids rebinding, and enhances conformational sampling, aiming for more robust and efficient simulation of both small-molecule ligands and flexible peptides."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000402 "ligand Gaussian accelerated molecular dynamics 3"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000402 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000402 obo:MOLSIM_000397)
 
 # Class: obo:MOLSIM_000403 (protein-protein interaction Gaussian accelerated molecular dynamics)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000403 "This is an application of the GaMD method specifically designed to enhance the sampling of protein-protein binding and unbinding events. The boost potential is applied to the potential energy of the entire complex to accelerate the slow association and dissociation processes."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000403 "This is an application of the GaMD method specifically designed to enhance the sampling of protein-protein binding and unbinding events. The boost potential is selectively applied to the non-bonded interaction energy between the 2 proteins, with an optional second boost on the rest of the system's potential energy, to accelerate the slow association and dissociation processes."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000403 "protein-protein interaction Gaussian accelerated molecular dynamics"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000403 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000403 obo:MOLSIM_000396)
 
 # Class: obo:MOLSIM_000404 (dual-boost protein-protein interaction Gaussian accelerated molecular dynamics)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000404 "Dual-boost protein-protein interaction Gaussian accelerated molecular dynamics (Dual-boost PPI-GaMD) is a variant of GaMD where two separate boost potentials are applied simultaneously to enhance the sampling of protein-protein interfaces. One boost is typically applied to the protein protein interface to accelerate local conformational changes, while the second is applied to the total system potential to overcome larger energy barriers."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000404 "Dual-boost protein-protein interaction Gaussian accelerated molecular dynamics (Dual-boost PPI-GaMD) is a variant of GaMD where two separate boost potentials are applied simultaneously to enhance the sampling of protein-protein interfaces. One boost targets the inter-protein non-bonded interaction energy to promote dissociation, while the second acts on the rest of the system's potential energy outside that interaction to aid protein rebinding."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000404 "dual-boost protein-protein interaction Gaussian accelerated molecular dynamics"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000404 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000404 obo:MOLSIM_000403)
@@ -6117,14 +6117,14 @@ SubClassOf(obo:MOLSIM_000410 obo:MOLSIM_000615)
 
 # Class: obo:MOLSIM_000411 (hybrid solvent replica-exchange molecular dynamics)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000411 "Hybrid solvent replica-exchange molecular dynamics is a specialized version of the REMD method where the different parallel simulations use different solvent models. For example, some replicas might use an implicit solvent model, which allows for very fast sampling, while others use a more accurate explicit solvent model. Swapping between these replicas allows the simulation to combine the sampling efficiency of implicit solvent with the accuracy of explicit solvent."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000411 "Hybrid solvent replica-exchange molecular dynamics is a specialized version of the REMD method in which every replica is propagated in explicit solvent, while exchange probabilities are computed using a hybrid solvent representation. At each exchange attempt, only the water molecules nearest to the solute are kept explicitly and the remaining bulk water is briefly substituted with an implicit continuum model to evaluate exchange energies, before the full explicit solvent coordinates are restored. Lowering the effective degrees of freedom during the exchange step reduces the replica count needed to span a target temperature range while maintaining explicit solvation throughout the dynamics."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000411 "hybrid solvent replica-exchange molecular dynamics"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000411 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000411 obo:MOLSIM_000858)
 
 # Class: obo:MOLSIM_000412 (reservoir replica-exchange molecular dynamics)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000412 "Reservoir replica-exchange molecular dynamics is an efficient variant of the REMD method for simulations with a very large number of replicas. Instead of attempting swaps between all adjacent pairs, it attempts swaps between a master simulation and a large \"reservoir\" of simulations running at different temperatures. This can significantly improve the efficiency of the exchange process when a very wide temperature range needs to be sampled."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000412 "Reservoir replica-exchange molecular dynamics is an efficient variant of the REMD method for simulations with a very large number of replicas. Alongside standard exchanges between adjacent lower-temperature replicas, it periodically attempts swaps between the highest-temperature replica and structures drawn at random from a pre-generated high-temperature ensemble called a reservoir. This can significantly improve the efficiency of the exchange process when a very wide temperature range needs to be sampled."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000412 "reservoir replica-exchange molecular dynamics"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000412 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000412 obo:MOLSIM_000858)
@@ -6139,7 +6139,7 @@ SubClassOf(obo:MOLSIM_000413 obo:MOLSIM_000858)
 
 # Class: obo:MOLSIM_000414 (replica-exchange with arbitrary degree of freedom)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000414 "Replica-exchange with an arbitrary degree of freedom is a powerful generalization of the standard replica-exchange simulation method. Instead of running parallel simulations at different temperatures, this technique allows them to be run along any user-defined variable, such as a reaction coordinate, a force field parameter, or a pH value. By attempting to swap these variables between replicas, the method can dramatically enhance sampling and map out a system's response to a wide range of conditions in a single set of simulations."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000414 "Replica-exchange with an arbitrary degree of freedom is a powerful generalization of the standard replica-exchange simulation method. Instead of running parallel simulations at different temperatures, this REST2-like technique selects a target region and scales the interactions involving that region using weight functions controlled by a parameter τ. By attempting to swap states across different values of τ between replicas, the method can dramatically enhance sampling of the selected region in a single set of simulations."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000414 "replica-exchange with arbitrary degree of freedom"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000414 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000414 obo:MOLSIM_000858)
@@ -6835,7 +6835,7 @@ SubClassOf(obo:MOLSIM_000509 obo:MOLSIM_000336)
 
 # Class: obo:MOLSIM_000510 (time-averaged restraint simulation)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000510 "A time-averaged restraint simulation is an advanced simulation method where the restraining potential is applied not to the instantaneous structure, but to the average of a an experimental one over a period of time. This is particularly useful for incorporating experimental data, like from NMR, which is also an average over time and a molecular ensemble. For experts, this method provides a more physically meaningful way to enforce experimental restraints that reflect the dynamic nature of the molecule."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000510 "A time-averaged restraint simulation is an advanced simulation method where the restraining potential is applied not to the instantaneous structure, but to the average of a simulated internal coordinate over a period of time. This is particularly useful for incorporating experimental data, like from NMR, which is also an average over time and a molecular ensemble. For experts, this method provides a more physically meaningful way to enforce experimental restraints that reflect the dynamic nature of the molecule."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000510 "time-averaged restraint simulation"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000510 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000510 obo:MOLSIM_000364)
@@ -7889,14 +7889,14 @@ SubClassOf(obo:MOLSIM_000648 obo:MOLSIM_000615)
 
 # Class: obo:MOLSIM_000649 (kinetic map analysis)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000649 "Kinetic map analysis is a method used to visualize the network of transitions between different conformational states that a molecule visits during a simulation. It represents the molecular states as nodes and the transitions between them as connections, often colored or weighted by their probability or rate. This provides a clear and intuitive map of the dominant pathways for conformational change, helping to understand the mechanism and timescales of processes like ligand binding or protein folding."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000649 "Kinetic map analysis is a method used to project molecular dynamics trajectories into a reduced coordinate space that distinguishes slowly interconverting conformational states. It rescales approximate Markov-operator eigenvectors, such as TICA components, so that the Euclidean distance between transformed conformations equals their kinetic distance. This provides a coordinate embedding for constructing kinetic models such as Markov state models and understanding slow processes like ligand binding or protein folding."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000649 "kinetic map analysis"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000649 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000649 obo:MOLSIM_000939)
 
 # Class: obo:MOLSIM_000650 (commute map analysis)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000650 "Commute map analysis is a method used to identify how different parts of a molecule are dynamically connected, even if they are far apart. It transforms complex molecular coordinates into a mathematical space where the Euclidean distance between points directly corresponds to the commute time (the mean time it takes for a molecule to transition between two conformations and back). This analysis helps to uncover long-range communication networks within a protein that are essential for its function, such as in allosteric regulation."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000650 "Commute map analysis is a method used to separate slowly interconverting conformational states from molecular dynamics trajectories for kinetic modeling. It transforms molecular coordinates by scaling VAC or TICA components into a space where the Euclidean distance between points equals the commute distance, so that twice its square approximates the commute time (the mean time it takes for a molecule to transition between two conformations and back). This analysis allows standard Euclidean clustering to partition conformations into metastable states for building Markov state models."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000650 "commute map analysis"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000650 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000650 obo:MOLSIM_000939)
@@ -10929,7 +10929,7 @@ SubClassOf(obo:MOLSIM_001109 obo:MOLSIM_010021)
 
 # Class: obo:MOLSIM_001110 (solvent potential file format)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001110 "This file format stores a 3D map of the potential energy experienced by the solvent molecules in the space surrounding a central solute. The value at each grid point represents the average potential energy of the solvent at that location, reflecting the combined interactions with the solute and other solvent molecules. This format provides a view of the energetic landscape of the solvent, which can be used to identify energetically favorable or unfavorable regions for solvation."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001110 "This file format stores a 3D map of the solute-solvent potential energy experienced by solvent atom types in the space surrounding a central solute, written in a volumetric format such as MRC, CCP4, DX, or XYZV. The value at each grid point represents the solute-solvent interaction potential energy for a given solvent atom type at that location in units of kT, excluding solvent-solvent interactions. This format provides a view of the energetic landscape of the solvent, which can be used to identify energetically favorable or unfavorable regions for solvation."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001110 "solvent potential file format"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001110 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001110 obo:MOLSIM_010021)
@@ -11509,7 +11509,7 @@ SubClassOf(obo:MOLSIM_001220 obo:MOLSIM_001219)
 
 # Class: obo:MOLSIM_001221 (atom pulling velocity)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001221 "A steered molecular dynamics parameter that specifies the constant speed at which the steered coordinate is changed during a constant-velocity sMD simulation. The atom pulling velocity determines the rate at which the system is pulled in agreement with the selected reaction coordinate. This is often set with the keyword v."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001221 "A steered molecular dynamics parameter that specifies the constant speed at which the steered coordinate is changed during a constant-velocity sMD simulation. The atom pulling velocity determines the rate at which the system is pulled in agreement with the selected reaction coordinate. This is commonly denoted by the symbol v and set with program-specific keywords such as SMDVel, pull-coord1-rate, or vel."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001221 "NAMD User's Guide, version 3.0.3, p. 112, section 8.8 Steered Molecular Dynamics (SMD)."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001221 "atom pulling velocity"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001221 orcid:0009-0007-1391-4986)
@@ -11564,7 +11564,7 @@ SubClassOf(obo:MOLSIM_001227 obo:MOLSIM_001224)
 
 # Class: obo:MOLSIM_001228 (accelerated MD parameter)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001228 "A type of enhanced sampling parameter that controls an accelerated molecular dynamics (aMD) simulation. These parameters define the energy threshold and strength of the boost potential that is applied to flatten the energy landscape. The accelerated MD parameter settings are crucial for controlling the degree of enhanced sampling. These are often set in a specific amd section of the input file."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001228 "A type of enhanced sampling parameter that controls an accelerated molecular dynamics (aMD) simulation. These parameters define the energy threshold and strength of the boost potential that is applied to flatten the energy landscape. The accelerated MD parameter settings are crucial for controlling the degree of enhanced sampling."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001228 "accelerated MD parameter"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001228 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001228 obo:MOLSIM_001219)
@@ -11603,7 +11603,7 @@ SubClassOf(obo:MOLSIM_001232 obo:MOLSIM_001228)
 
 # Class: obo:MOLSIM_001233 (Gaussian accelerated MD parameter)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001233 "A type of enhanced sampling parameter that controls a Gaussian accelerated molecular dynamics (GaMD) simulation. These parameters define the upper limit of the standard deviation for the potential energy boost. The Gaussian accelerated MD parameter settings are crucial for controlling the balance between accuracy and enhanced sampling. These are often set in a specific gamd section of the input file."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001233 "A type of enhanced sampling parameter that controls a Gaussian accelerated molecular dynamics (GaMD) simulation. These parameters set properties such as which energy terms are boosted, how the threshold energy is bounded, and the maximum standard deviation permitted for the harmonic boost potential. The Gaussian accelerated MD parameter settings are crucial for controlling the balance between accuracy and enhanced sampling."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001233 "Gaussian accelerated MD parameter"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001233 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001233 obo:MOLSIM_001219)
@@ -11619,7 +11619,7 @@ SubClassOf(obo:MOLSIM_001234 obo:MOLSIM_001233)
 
 # Class: obo:MOLSIM_001235 (random acceleration MD parameter)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001235 "A type of enhanced sampling parameter that controls a random acceleration molecular dynamics (RAMD) simulation. These parameters define the strength of the randomly applied acceleration force. The random acceleration MD parameter settings are crucial for enhancing the exploration of conformational space. These are often set in a specific ramd section of the input file."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001235 "A type of enhanced sampling parameter that controls a random acceleration molecular dynamics (RAMD) simulation. These parameters define the strength of the randomly applied acceleration force. The random acceleration MD parameter settings are crucial for enhancing the exploration of conformational space."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001235 "random acceleration MD parameter"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001235 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001235 obo:MOLSIM_001219)
@@ -11634,7 +11634,7 @@ SubClassOf(obo:MOLSIM_001236 obo:MOLSIM_001235)
 
 # Class: obo:MOLSIM_001237 (targeted MD parameter)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001237 "A type of enhanced sampling parameter that controls a targeted molecular dynamics (TMD) simulation. These parameters define the target structure and the strength of the biasing potential used to guide the simulation towards it. The targeted MD parameter settings are essential for simulating large-scale conformational transitions between known start and end states. These are often set in a specific tmd section of the input file."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001237 "A type of enhanced sampling parameter that controls a targeted molecular dynamics (TMD) simulation. These parameters define the target structure and the strength of the biasing potential used to guide the simulation towards it. The targeted MD parameter settings are essential for simulating large-scale conformational transitions between known start and end states."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001237 "targeted MD parameter"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001237 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001237 obo:MOLSIM_001219)
@@ -11657,7 +11657,7 @@ SubClassOf(obo:MOLSIM_001239 obo:MOLSIM_001237)
 
 # Class: obo:MOLSIM_001240 (nudged elastic band parameter)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001240 "A type of enhanced sampling parameter that controls a nudged elastic band (NEB) simulation, which is used to find the minimum energy path between two conformations. These parameters define the number of intermediate structures (images) and the spring constants connecting them. The nudged elastic band parameter settings are essential for accurately mapping reaction pathways. These are often set in a specific neb section of the input file."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001240 "A type of enhanced sampling parameter that controls a nudged elastic band (NEB) simulation, which is used to find the minimum energy path between two conformations. These parameters define the number of intermediate structures (images) and the spring constants connecting them. The nudged elastic band parameter settings are essential for accurately mapping reaction pathways."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001240 "nudged elastic band parameter"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001240 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001240 obo:MOLSIM_001219)
@@ -12195,7 +12195,7 @@ SubClassOf(obo:MOLSIM_001310 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001311 (accelerated MD boost energy)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001311 "Accelerated Molecular Dynamics (aMD or GaMD) is a powerful enhanced sampling technique designed to speed up conformational transitions in biomolecular simulations. It works by applying a harmonic boost potential to the system's true potential energy surface whenever it drops below a predefined threshold. The accelerated MD boost energy is the key quantity used to reweight the biased trajectory to recover correct thermodynamic properties. It is often reported in log files as amd_boost."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001311 "A boost energy added to the system's potential energy surface during an accelerated molecular dynamics (aMD or GaMD) simulation whenever the potential energy drops below a predefined threshold. Standard aMD uses a non-harmonic boost potential controlled by threshold and acceleration parameters, whereas Gaussian accelerated molecular dynamics (GaMD) uses a harmonic boost potential. The accelerated MD boost energy is the key quantity used to reweight the biased trajectory to recover correct thermodynamic properties. In AMBER, it is reported in amd.log under columns such as Boost-Energy-Potential and Boost-Energy-Dihedral (and exposed as amd_boost in the sander API)."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001311 "accelerated MD boost energy"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001311 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001311 obo:MOLSIM_001310)
@@ -12321,7 +12321,7 @@ SubClassOf(obo:MOLSIM_001324 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001325 (excess chemical potential)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001325 "A type of thermodynamic property representing the free energy change of adding one particle to a system at constant volume and temperature. It is a direct measure of solvation free energy and is the primary output of methods like 3D-RISM. The calculated Excess Chemical Potential, often denoted µex or --exchem, is a key indicator of a molecule's solubility. This term is often found in the output of 3D-RISM calculations."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001325 "A type of thermodynamic property representing the free energy change of adding one particle to a system at constant volume and temperature, minus the corresponding ideal-gas contribution. It is a direct measure of solvation free energy and is the primary output of methods like 3D-RISM. The calculated Excess Chemical Potential, often denoted µex, is a key indicator of a molecule's solubility. This term is often found in the output of 3D-RISM calculations."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001325 "excess chemical potential"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001325 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001325 obo:MOLSIM_001314)
@@ -12571,7 +12571,7 @@ SubClassOf(obo:MOLSIM_001352 obo:MOLSIM_001333)
 
 # Class: obo:MOLSIM_001353 (orientation angle)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001353 "A specific type of orientation descriptor that represents the angle of rotation between the current orientation and a reference orientation. This provides a simple, scalar measure of how much a molecule has rotated. This value is often reported as ORIENTATION_ANGLE."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001353 "A specific type of orientation descriptor that gives the magnitude of the rotation needed to align a reference orientation with the current one. This provides a simple, scalar measure of how much a molecule has rotated. This value is often reported as ORIENTATION_ANGLE."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001353 "orientation angle"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001353 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001353 obo:MOLSIM_001352)
@@ -12580,7 +12580,7 @@ SubClassOf(obo:MOLSIM_001353 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001354 (orientation projection)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001354 "A specific type of orientation descriptor that represents the cosine of the angle of rotation between the current and reference positions. This value is often used in analyses of rotational correlation. This value is often reported as ORIENTATION_PROJ."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001354 "A specific type of orientation descriptor that expresses the rotation aligning reference atomic positions with current ones as the cosine of that rotation angle. This value is often used in analyses of rotational correlation. This value is often reported as ORIENTATION_PROJ."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001354 "orientation projection"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001354 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001354 obo:MOLSIM_001352)
@@ -13300,7 +13300,7 @@ SubClassOf(obo:MOLSIM_001439 obo:MOLSIM_000011)
 
 # Class: obo:MOLSIM_001440 (amber ff15ipq)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001440 "This is a specialized force field for simulating proteins that pays extra attention to how proteins interact with water and charged ions. The AMBER ff15ipq force field was developed to improve the description of protein interactions with ions by using a novel charge model (Implicitly Polarized Charge, IPq) that better reproduces experimental hydration free energies. This force field is particularly recommended for simulations where the accurate modeling of protein-ion interactions or salt bridge dynamics is critical to the system's behavior."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001440 "This is a specialized force field for simulating proteins that pays extra attention to how proteins interact with water and with each other. The AMBER ff15ipq force field was developed to balance protein-water and protein-protein interactions by using an Implicitly Polarized Charge (IPolQ) model that fits partial charges to averaged vacuum and solution electrostatic potentials to capture polarization in condensed phases. It is intended primarily for use with the SPC/E-b water model and borrows SPC/E ion parameters, which can perform poorly in concentrated or strongly charged ionic solutions."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001440 "AMBER ff15ipq"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001440 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001440 obo:MOLSIM_000009)
@@ -13513,7 +13513,7 @@ SubClassOf(obo:MOLSIM_001469 obo:MOLSIM_000331)
 
 # Class: obo:MOLSIM_001470 (1-4 non-bonded interaction)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001470 "It is an electrostatic or van der Waals force between two atoms that are separated by at least three covalent bonds. It is typically composed of two parts: the van der Waals component, which models short-range repulsion and dispersion, and the electrostatic component, which models the Coulomb interaction between atomic partial charges."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001470 "It is a non-bonded potential between two atoms that are separated by exactly three covalent bonds. It is typically composed of two parts: the van der Waals component, which models short-range repulsion and dispersion, and the electrostatic component, which models the Coulomb interaction between atomic partial charges."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001470 "1-4 non-bonded interaction"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001470 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001470 obo:MOLSIM_000430)
@@ -13810,7 +13810,7 @@ SubClassOf(obo:MOLSIM_001511 obo:MOLSIM_001763)
 
 # Class: obo:MOLSIM_001512 (generalized distance coordinate restraint)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001512 "A generalized distance coordinate restraint is a type of restraint that is applied to a complex coordinate defined as a combination of multiple distances, angles, or dihedrals. This allows for the restraining of complex conformational changes, such as the movement of a whole domain, that cannot be described by a single distance."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001512 "A generalized distance coordinate restraint is a type of restraint that is applied to a complex coordinate defined as a weighted linear combination of multiple distances. This allows for the restraining of complex conformational changes, such as the movement of a whole domain, that cannot be described by a single distance."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001512 "generalized distance coordinate restraint"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001512 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001512 obo:MOLSIM_001552)
@@ -14609,7 +14609,7 @@ SubClassOf(obo:MOLSIM_001622 obo:MOLSIM_001569)
 
 # Class: obo:MOLSIM_001623 (nfe-umbrella-slice)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001623 "The nfe-umbrella-slice script is a utility used in the analysis of umbrella sampling simulations, likely as part of a larger free energy calculation workflow. Its purpose is to extract a specific portion or \"slice\" of the simulation data from the collective output of all umbrella windows. Experts use this for tasks such as assessing the convergence of the free energy profile by analyzing how it changes as more data is included."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001623 "The nfe-umbrella-slice script is a utility in AmberTools used to post-process biasing potential files from adaptively biased molecular dynamics (ABMD) free energy calculations. It reads a NetCDF biasing potential file and writes an ASCII free energy map with values equal to the negated biasing potential. Users can slice multidimensional potentials along collective-variable dimensions by fixing a variable at a single value or specifying slice boundaries and point counts."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001623 "nfe-umbrella-slice"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001623 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001623 obo:MOLSIM_001569)
@@ -14645,7 +14645,7 @@ SubClassOf(obo:MOLSIM_001627 obo:MOLSIM_001569)
 
 # Class: obo:MOLSIM_001628 (makeDIP_RST)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001628 "This script is a utility for creating a restraint file (RST) for a simulation that uses direct dipolar coupling (DIP) data from NMR experiments. It likely reads experimental dipolar coupling values and generates the corresponding energy restraint terms in a format that can be read by a simulation program like AMBER. This automates the process of incorporating this specific type of experimental data into a simulation."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001628 "This script is a utility for creating a restraint file (RST) for a simulation that uses direct dipolar coupling (DIP) data from NMR experiments. It reads human-readable experimental dipolar coupling data and generates the corresponding restraint entries in a format that can be read by a simulation program like AMBER. This simplifies the process of incorporating this specific type of experimental data into a simulation, although the parameter header must be added manually to the output."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001628 "AMBER 26 Reference Manual, p. 687, section 31.7.4 Direct dipolar coupling restraints: makeDIP_RST."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001628 "makeDIP_RST"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001628 orcid:0009-0007-1391-4986)
@@ -15856,7 +15856,7 @@ SubClassOf(obo:MOLSIM_001795 obo:MOLSIM_001091)
 
 # Class: obo:MOLSIM_001796 (mean solvation force)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001796 "In computational chemistry and molecular dynamics, the mean solvation force is the average net force exerted by solvent molecules on a solute molecule, with all solvent degrees of freedom thermally averaged out. It represents the derivative of the potential of mean force (PMF) and drives conformational changes and structural binding in liquids."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001796 "In computational chemistry and molecular dynamics, the mean solvation force is the average net force exerted by solvent molecules on a solute molecule, with all solvent degrees of freedom thermally averaged out. It represents the negative derivative of the potential of mean force (PMF) with respect to solute coordinates and drives conformational changes and structural binding in liquids."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001796 "mean solvation force"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001796 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001796 obo:MOLSIM_001391)
@@ -15950,7 +15950,7 @@ SubClassOf(obo:MOLSIM_001806 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001807 (lifetime curve data)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001807 "Lifetime curve data is a graph that shows how long a specific molecular interaction, such as a hydrogen bond, typically lasts in a simulation. The curve usually plots the probability that an interaction, once formed, will still exist after a certain amount of time has passed. This data is generated by calculating the autocorrelation function of an interaction's existence over a trajectory, and fitting the curve provides a characteristic lifetime for that interaction."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001807 "Lifetime curve data is a graph that shows how long a specific molecular interaction, such as a hydrogen bond, typically lasts in a simulation. The curve usually plots the probability that an interaction, once formed, will still exist after a certain amount of time has passed. In CPPTRAJ, this curve is formed by summing all individual continuous lifetimes over a trajectory and normalizing the result to 1.0 by default."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001807 "lifetime curve data"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001807 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001807 obo:MOLSIM_001391)
@@ -16129,7 +16129,7 @@ SubClassOf(obo:MOLSIM_001829 obo:MOLSIM_001828)
 
 # Class: obo:MOLSIM_001830 (difference of center of mass distances collective variable)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001830 "This is a complex coordinate that tracks the difference between two separate center-of-mass distance measurements. It defines a reaction coordinate by calculating the absolute difference between two distinct COM distance measurements."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001830 "This is a complex coordinate that tracks the difference between two separate center-of-mass distance measurements. It defines a reaction coordinate by calculating the signed difference between two distinct COM distance measurements."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001830 "difference of center of mass distances collective variable"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001830 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001830 obo:MOLSIM_001827)
@@ -16192,14 +16192,14 @@ SubClassOf(obo:MOLSIM_001837 obo:MOLSIM_001827)
 
 # Class: obo:MOLSIM_001838 (paired dihedral collective variable)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001838 "A paired dihedral collective variable is a coordinate that combines two different dihedral angles, often the phi and psi backbone angles of a protein, into a single analysis. This is most commonly used to generate a two-dimensional free energy map, known as a Ramachandran plot, which reveals the energetically allowed conformations of the protein backbone. This analysis is fundamental for understanding protein structure and flexibility."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001838 "A paired dihedral collective variable is a one-dimensional coordinate defined for an ordered sequence of dihedral angles by adding together the cosines of the sums of each adjacent pair of angles. For N dihedral angles, it produces a single scalar value ranging from -(N - 1) to N - 1."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001838 "paired dihedral collective variable"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001838 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001838 obo:MOLSIM_001827)
 
 # Class: obo:MOLSIM_001839 (pattern dihedral collective variable)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001839 "A pattern dihedral is a specialized Collective Variable (CV) used in MD to track the conformational transitions of a molecular system, such as protein folding or crystal polymorphs. It measures a weighted linear combination of multiple specific dihedral angles to act as a low-dimensional structural parameter, often replacing a complex set of atomic coordinates."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001839 "A pattern dihedral is a specialized Collective Variable (CV) used in MD to track the conformational transitions of a molecular system, such as protein folding or crystal polymorphs. It computes a nonlinear binary-pattern function over multiple dihedral angles, weighting each cos²(αᵢ/2) term by 2^(i−1) for angles that lie near 0 or 180 degrees, to act as a low-dimensional structural parameter, often replacing a complex set of atomic coordinates."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001839 "pattern dihedral collective variable"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001839 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001839 obo:MOLSIM_001827)
@@ -16214,14 +16214,14 @@ SubClassOf(obo:MOLSIM_001840 obo:MOLSIM_001827)
 
 # Class: obo:MOLSIM_001841 (multi-RMSD collective variable)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001841 "A multi-RMSD collective variable is a coordinate that simultaneously measures a molecule's structural similarity to several different reference structures. This is useful for tracking a molecule's transitions between multiple known functional states, such as an active, inactive, and an intermediate conformation. By monitoring which reference structure the molecule is closest to, this variable can map out the complex conformational landscape connecting different states."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001841 "A multi-RMSD collective variable is a coordinate that combines the mass-weighted root-mean-square deviations (RMSDs) of several atom groups from their respective reference coordinates into a single mass-weighted root-mean-square value. Each group's RMSD is calculated separately against its supplied reference positions, with individual atoms allowed to belong to more than one group, and the group RMSDs are combined using the total masses of the groups as weights."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001841 "multi-RMSD collective variable"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001841 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001841 obo:MOLSIM_001827)
 
 # Class: obo:MOLSIM_001842 (number of bonds collective variable)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001842 "A number of bonds collective variable is a coordinate that counts the number of specific chemical bonds that exist at any given moment in a simulation. This variable is only meaningful when using a reactive force field that allows chemical bonds to form and break. It serves as a simple and direct way to track the progress of a chemical reaction by monitoring the creation or destruction of key covalent bonds."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001842 "A number of bonds collective variable is a coordinate that estimates the number of bonds or contacts among a specified list of atom pairs using a smooth distance-based switching function with a reference distance r0. Because it evaluates interatomic distances over listed atom pairs rather than fixed force-field bonds, it works in standard molecular dynamics as well as simulations where covalent bonds form and break. It serves as a simple and direct way to track the progress of a chemical reaction or association process by monitoring the formation or breaking of key covalent or non-covalent interactions."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001842 "number of bonds collective variable"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001842 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_001842 obo:MOLSIM_001827)
@@ -16335,7 +16335,7 @@ SubClassOf(obo:MOLSIM_001857 obo:MOLSIM_001855)
 
 # Class: obo:MOLSIM_001858 (hydrophobic patch)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001858 "Hydrophobic patches are clusters of non-polar, \"water-fearing\" atoms or amino acid side-chains that are exposed on the surface of a larger molecule, such as a protein. Because water molecules are highly polar, they are repelled by these non-polar regions and instead cluster together to interact with themselves."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001858 "Hydrophobic patches are clusters of non-polar atoms or amino acid side-chains that are exposed on the surface of a larger molecule, such as a protein. Because water molecules are highly polar and strongly favor water-water interactions, they tend to exclude these non-polar regions and instead cluster together to interact with themselves."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001858 "hydrophobic patches"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001858 "hydrophobic patch"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001858 orcid:0009-0007-1391-4986)
@@ -16444,7 +16444,7 @@ SubClassOf(obo:MOLSIM_001871 obo:MOLSIM_000917)
 
 # Class: obo:MOLSIM_001872 (lipid order parameter)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001872 "Lipid order parameters are a set of values that measure how well-aligned and ordered the flexible tails of lipid molecules are within a simulated cell membrane. A value of 1 means the lipid tail is perfectly straight and aligned perpendicular to the membrane surface, while a value of 0 means it is completely disordered. These parameters, specifically the deuterium order parameter (SCD), can be directly compared with experimental results from NMR spectroscopy, making them one of the most important metrics for validating the physical accuracy of a membrane simulation."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001872 "Lipid order parameters are a set of values that measure how well-aligned and ordered the flexible tails of lipid molecules are within a simulated cell membrane. For the chain-axis order parameter (Sz), a value of 1 means the lipid tail is perfectly straight and aligned perpendicular to the membrane surface, -0.5 means alignment parallel to the membrane surface, and 0 means isotropic disorder. Among these parameters, the deuterium order parameter (SCD, which has |SCD| = 0.5Sz and reaches a magnitude of 0.5 for a straight tail aligned perpendicular to the membrane) can be directly compared with experimental results from NMR spectroscopy, making these parameters one of the most important metrics for validating the physical accuracy of a membrane simulation."@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001872 "lipid order parameters"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001872 "lipid order parameter"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001872 orcid:0009-0007-1391-4986)
@@ -17427,7 +17427,7 @@ SubClassOf(obo:MOLSIM_002005 obo:MOLSIM_000843)
 
 # Class: obo:MOLSIM_002006 (flooding potential)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002006 "A computational technique used to force a protein out of its stable resting shape so it can explore new structures. It works by adding a localized repulsive energy hill, based on the system's principal components, to the energy minimum the molecule currently occupies."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002006 "A biasing potential added along collective degrees of freedom to drive a molecular system out of a stable conformational basin so it can explore new structures. It takes the form of a localized repulsive energy hill, built from the system's principal components, placed over the energy minimum the molecule currently occupies."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002006 "flooding potential"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002006 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_002006 obo:MOLSIM_001552)
@@ -17793,7 +17793,7 @@ SubClassOf(obo:MOLSIM_002054 obo:MOLSIM_001740)
 
 # Class: obo:MOLSIM_002055 (well-tempered metadynamics algorithm)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002055 "A specific algorithmic extension of metadynamics where the height of the added Gaussian biasing potentials is gradually decreased over time based on the amount of bias already accumulated at that location. This ensures that the biasing potential converges smoothly to the true free energy surface, avoiding the over-filling of energy basins."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002055 "A specific algorithmic extension of metadynamics where the height of the added Gaussian biasing potentials is gradually decreased over time based on the amount of bias already accumulated at that location. This ensures that the biasing potential converges smoothly to a scaled negative of the true free energy surface up to a constant, from which the free energy surface is recovered, avoiding the over-filling of energy basins."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002055 "well-tempered metadynamics algorithm"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002055 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_002055 obo:MOLSIM_001740)
@@ -18009,7 +18009,7 @@ SubClassOf(obo:MOLSIM_002082 obo:MOLSIM_001793)
 
 # Class: obo:MOLSIM_002083 (folding)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002083 "The physical process by which a linear chain of amino acids transforms into a functional, three-dimensional structure. This 3D shape is essential for the protein to carry out its specific biological tasks."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002083 "The physical process by which a linear macromolecular chain, such as a polypeptide or nucleic acid, transforms into a functional, three-dimensional structure. This 3D shape is essential for the biomolecule to carry out its specific biological tasks."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002083 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 103, section 3.4.4 Conformational Hierarchy, and p. 251, section 8.3.1 The Thermodynamic Hypothesis. doi:10.1007/978-1-4419-6351-2"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_002083 "folding"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_002083 orcid:0009-0007-1391-4986)
