@@ -1,6 +1,6 @@
 # Writing data with MOLSIM terms
 
-This page shows how to describe simulation data with MOLSIM terms, written as RDF in Turtle. It covers three patterns: 1) a quantity with a unit, 2) a statistic over a run, and 3) a fact recorded with a data property. A check that tests data against these patterns, written in SHACL, is being prepared and is not published yet.
+This page shows how to describe simulation data with MOLSIM terms, written as RDF in Turtle. It covers four patterns: 1) a quantity with a unit, 2) a statistic over a run, 3) a fact recorded with a data property, and 4) a choice recorded by pointing at a MOLSIM class. A check that tests data against these patterns, written in SHACL, is being prepared and is not published yet.
 
 ## 1. A quantity with a unit
 
@@ -215,6 +215,47 @@ If MOLSIM later follows the usual OBO practice, these 68 data properties are the
 | `MOLSIM:002179 has coordinates array` | `MOLSIM:002288 has file content flag` |
 | `MOLSIM:002180 has forces array` | `MOLSIM:002288 has file content flag` |
 | `MOLSIM:002181 has time array` | `MOLSIM:002288 has file content flag` |
+
+## 4. A choice recorded by pointing at a MOLSIM class
+
+**In short:** when a record names one option out of a known set, such as a water model or a wavefunction model, the thing described points at a node through a MOLSIM object property. The node's type is the MOLSIM class of the option chosen. This also replaces a yes/no field, because each answer has a class of its own.
+
+### Example
+
+Run A was spin-polarized, and its quantum region is a doublet. In the source data this is a yes/no field, `spin-polarized = yes`, and a number, `multiplicity = 2`:
+
+```turtle
+@prefix rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix ex:  <http://example.org/my_simulation/> .
+
+ex:SimRun_A rdf:type obo:MOLSIM_000003 ;          # simulation execution
+    obo:MOLSIM_010051 ex:Wavefunction_A .          # has wavefunction model
+
+ex:Wavefunction_A rdf:type obo:MOLSIM_001780 .     # unrestricted open-shell wavefunction
+
+ex:Multiplicity_A rdf:type obo:MOLSIM_010042 ;    # spin multiplicity
+    obo:IAO_0000136 ex:SimRun_A ;                  # is about
+    obo:IAO_0000004 "2"^^xsd:integer .             # has measurement value: a doublet
+```
+
+### The rules
+
+1. **The option is a node of its own**, with the MOLSIM class of the option as its type, as for a quantity in section 1. Do not write the option as text, such as `"unrestricted"` or `"spin-polarized"`.
+2. **The object property names the kind of choice**, for example:
+   - `MOLSIM:010051 has wavefunction model` (object property) for the wavefunction model;
+   - `MOLSIM:002258 has water model` (object property) for the water model;
+   - `MOLSIM:002303 has force field` (object property) for a force field.
+3. **A yes/no field becomes the class of its answer.** For the spin-polarization field:
+
+   | Field in the source data | Type of the node |
+   |---|---|
+   | spin-polarized = yes | `MOLSIM:001780 unrestricted open-shell wavefunction` (class) |
+   | spin-polarized = no | `MOLSIM:001779 restricted closed-shell wavefunction` (class) |
+
+   A restricted open-shell calculation, such as ROHF or ROKS, uses `MOLSIM:010048 restricted open-shell wavefunction` (class). A yes/no field cannot express this third answer, which is one reason to record the class.
+4. **Record what the class leaves open as a value of its own.** The wavefunction model does not say whether the state is a doublet or a triplet, so the spin multiplicity is written as in section 1, without a unit.
 
 ## Open points
 
