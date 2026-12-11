@@ -32,11 +32,11 @@
 %%{init: {"xyChart": {"width": 700, "height": 170, "chartOrientation": "horizontal"}, "themeVariables": {"xyChart": {"plotColorPalette": "#3b6ea5"}}}}%%
 xychart-beta
     accTitle: Review state of the live terms
-    accDescr: Of the 2,266 live terms on 2026-12-02, 603 had been checked by a reviewer and 1,663 had not been checked yet.
-    title "Live terms by review state, 2026-12-02"
-    x-axis ["Checked by a reviewer: 603", "Not checked yet: 1,663"]
+    accDescr: Of the 2,288 live terms on 2026-12-11, 603 had been checked by a reviewer and 1,685 had not been checked yet.
+    title "Live terms by review state, 2026-12-11"
+    x-axis ["Checked by a reviewer: 603", "Not checked yet: 1,685"]
     y-axis "Live terms" 0 --> 1700
-    bar [603, 1663]
+    bar [603, 1685]
 ```
 
 **Expert review is the main work now.** Definitions that end with `(UNVERIFIED)` were drafted with AI assistance and have not been checked yet, so please read them as drafts. A checked term names its reviewer by ORCID.
@@ -84,7 +84,7 @@ flowchart TB
     m --- stato["STATO<br/>10 statistics"]
     m --- so["SO<br/>29 structure classes"]
     m --- go["GO<br/>1 class"]
-    m --- uo["UO<br/>55 units"]
+    m --- uo["UO<br/>102 unit classes"]
     m --- rel["RO and OBI<br/>relations"]
     m -.-|mappings only| maps["15 other vocabularies<br/>such as EDAM"]
 ```
