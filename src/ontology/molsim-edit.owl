@@ -12077,10 +12077,11 @@ AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001245 "AMBER 26 Reference Manual
 AnnotationAssertion(rdfs:label obo:MOLSIM_001245 "QM/MM parameter"@en)
 SubClassOf(obo:MOLSIM_001245 obo:MOLSIM_001164)
 
-# Class: obo:MOLSIM_001246 (QM charge)
+# Class: obo:MOLSIM_001246 (QM region charge)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001246 "A QM/MM parameter giving the total charge of the quantum region as a whole number. The quantum calculation needs a definite number of electrons, so this cannot be left to be worked out. Setting it wrong gives a calculation that runs to completion and describes a different chemical species. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_001246 "QM charge"@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001246 "QM charge"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_001246 "QM region charge"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001246 "AMBER 26 Reference Manual, p. 159, entry qmcharge."@en)
 SubClassOf(obo:MOLSIM_001246 obo:MOLSIM_001245)
 
@@ -13323,17 +13324,17 @@ SubClassOf(obo:MOLSIM_001388 obo:MOLSIM_001375)
 
 # Class: obo:MOLSIM_001389 (core region charge)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001389 "A charge distribution descriptor giving the net charge of the core region in an adaptive QM/MM calculation, the atoms that are treated with quantum mechanics throughout the simulation. It is given as a whole number, because the quantum calculation needs the total charge of the atoms it treats. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001389 "A QM/MM parameter giving the net charge of the core region in an adaptive QM/MM calculation, the atoms that are treated with quantum mechanics throughout the simulation. It is given as a whole number, because the quantum calculation needs the total charge of the atoms it treats. (UNVERIFIED)"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001389 "AMBER 26 Reference Manual, pp. 213, 215 and 479, entry corecharge."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001389 "core region charge"@en)
-SubClassOf(obo:MOLSIM_001389 obo:MOLSIM_001388)
+SubClassOf(obo:MOLSIM_001389 obo:MOLSIM_001245)
 
 # Class: obo:MOLSIM_001390 (buffer region charge)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001390 "A charge distribution descriptor giving the net charge of the buffer region in an adaptive buffered force-mixing QM/MM calculation, the shell of atoms around the atoms that move with quantum mechanical forces. Buffer atoms are included in the larger quantum calculation so that the atoms inside get accurate forces, but their own forces from that calculation are discarded. Their net charge is given as a whole number, because the quantum calculation needs the total charge of the atoms it treats. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001390 "A QM/MM parameter giving the net charge of the buffer region in an adaptive buffered force-mixing QM/MM calculation, the shell of atoms around the atoms that move with quantum mechanical forces. Buffer atoms are included in the larger quantum calculation so that the atoms inside get accurate forces, but their own forces from that calculation are discarded. Their net charge is given as a whole number, because the quantum calculation needs the total charge of the atoms it treats. (UNVERIFIED)"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001390 "AMBER 26 Reference Manual, pp. 213, 215 and 479, entry buffercharge."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001390 "buffer region charge"@en)
-SubClassOf(obo:MOLSIM_001390 obo:MOLSIM_001388)
+SubClassOf(obo:MOLSIM_001390 obo:MOLSIM_001245)
 
 # Class: obo:MOLSIM_001391 (kinetic property)
 
@@ -17998,12 +17999,13 @@ AnnotationAssertion(rdfs:label obo:MOLSIM_001996 "Urey-Bradley potential"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001996 orcid:0000-0003-4411-7342)
 SubClassOf(obo:MOLSIM_001996 obo:MOLSIM_000331)
 
-# Class: obo:MOLSIM_001997 (exclusions)
+# Class: obo:MOLSIM_001997 (exclusion list)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001997 "A non-bonded interaction parameter that lists the pairs of atoms whose ordinary electrostatic and van der Waals interactions are left out of the force calculation. It usually covers atoms joined by 1 or 2 covalent bonds, because their interaction is already described by the bond and angle terms. Force fields differ in how they treat atoms 3 bonds apart, which are often excluded and then added back as separate, scaled or specially parameterised pair interactions, so the rules must be kept when a topology is converted between programs. (UNVERIFIED)"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001997 "GROMACS Documentation, Release 2026.3, p. 473, section 5.6.5 pdb2gmx input files."@en)
 AnnotationAssertion(rdfs:comment obo:MOLSIM_001997 "Defines the concept of the exclusion list/rule.")
-AnnotationAssertion(rdfs:label obo:MOLSIM_001997 "exclusions"@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001997 "exclusions"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_001997 "exclusion list"@en)
 SubClassOf(obo:MOLSIM_001997 obo:MOLSIM_001185)
 
 # Class: obo:MOLSIM_001998 (holonomic constraint)
