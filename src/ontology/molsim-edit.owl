@@ -9285,7 +9285,6 @@ AnnotationAssertion(rdfs:label obo:MOLSIM_000802 "obsolete V-rescale thermostat"
 AnnotationAssertion(owl:deprecated obo:MOLSIM_000802 "true"^^xsd:boolean)
 AnnotationAssertion(obo:IAO_0100001 obo:MOLSIM_000802 obo:MOLSIM_001732)
 AnnotationAssertion(rdfs:comment obo:MOLSIM_000802 "Retired 2026-11-18. It duplicated MOLSIM:001732 Bussi thermostat: V-rescale is the GROMACS name for the stochastic velocity rescaling thermostat of Bussi, Donadio and Parrinello. Its label is kept as an exact synonym on MOLSIM:001732.")
-AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_000802 "tcoupl=v-rescale")
 
 # Class: obo:MOLSIM_000803 (semi-empirical method)
 
@@ -11573,8 +11572,9 @@ SubClassOf(obo:MOLSIM_002269 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001187 (non-bonded cutoff distance)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001187 "A non-bonded interaction parameter that specifies the single distance beyond which both van der Waals and electrostatic interactions are no longer calculated directly. Leaving out pairs farther apart than this distance is one of the main ways to reduce the cost of a simulation, and using one distance for both kinds of interaction is common. Programs that allow the two distances to be set separately use a more specific parameter for each. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001187 "A simulation parameter that specifies the single distance beyond which both van der Waals and electrostatic interactions are no longer calculated directly in real space. Excluding pairs farther apart than this distance from direct pairwise calculations is one of the main ways to reduce the cost of a simulation, and using one distance for both kinds of interaction is common. Long-range contributions beyond the cutoff may still be accounted for through appropriate methods or corrections. Programs that allow the two distances to be set separately use a more specific parameter for each."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001187 "non-bonded cutoff distance"@en)
+AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001187 orcid:0009-0007-1391-4986)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001187 "AMBER 26 Reference Manual, p. 456, entry cut."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001187 "AMBER 26 Reference Manual, p. 467, card CUT, which names this quantity the non-bonded cutoff distance."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001187 "NAMD 3.x User's Guide, p. 55, section 5.2.3, entry cutoff. States that the cutoff is the local interaction distance common to both electrostatic and van der Waals calculations."@en)
@@ -12702,9 +12702,10 @@ SubClassOf(obo:MOLSIM_001321 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 
 # Class: obo:MOLSIM_001322 (Poisson-Boltzmann energy)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001322 "A polar solvation energy obtained by solving the Poisson-Boltzmann equation for a solute of low dielectric constant embedded in a continuum of high dielectric constant. It makes no analytical approximation to the molecule's shape, although the shape it uses still depends on the atomic radii and the surface definition chosen. It is more expensive and more faithful than the generalized Born alternative. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001322 "A polar solvation energy obtained by solving the Poisson-Boltzmann equation for a solute of low dielectric constant embedded in a continuum of high dielectric constant."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001322 "AMBER 26 Reference Manual, pp. 85-86, section 6.1 Introduction, and p. 482, section 23.14.1.1 Data Structures, entry pb."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001322 "Poisson-Boltzmann energy"@en)
+AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001322 orcid:0000-0001-8613-1447)
 SubClassOf(obo:MOLSIM_001322 obo:MOLSIM_001319)
 SubClassOf(obo:MOLSIM_001322 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
 SubClassOf(obo:MOLSIM_001322 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
@@ -14050,8 +14051,9 @@ SubClassOf(obo:MOLSIM_001480 obo:MOLSIM_000006)
 
 # Class: obo:MOLSIM_001481 (bulk solvent model)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001481 "A model of the disordered solvent in a crystal, used during experimental structure refinement to account for the scattering that ordered atoms do not explain. It treats that solvent as a uniform continuum of constant electron density rather than as individual water molecules. Without it, the low-resolution part of a diffraction pattern fits poorly. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001481 "A model of the disordered solvent in a crystal, used during experimental structure refinement to account for the scattering that ordered atoms do not explain. It treats that solvent as a uniform continuum of constant electron density rather than as individual water molecules. Without it, the low-resolution part of a diffraction pattern fits poorly."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001481 "bulk solvent model"@en)
+AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001481 orcid:0000-0001-8613-1447)
 SubClassOf(obo:MOLSIM_001481 obo:MOLSIM_001480)
 
 # Class: obo:MOLSIM_001482 (soft core potential)
@@ -14412,15 +14414,17 @@ SubClassOf(obo:MOLSIM_001527 obo:MOLSIM_001463)
 
 # Class: obo:MOLSIM_001528 (RESP induced dipole charge model)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001528 "A charge model that fits permanent point charges to the electrostatic potential and adds an induced dipole on each atom to represent the response to a field. The permanent part describes the isolated molecule and the induced part its response to the environment. It is one way of deriving the electrostatic parameters of a polarizable force field from quantum calculations. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001528 "A charge model that fits permanent point charges to the electrostatic potential and adds an induced dipole on each atom to represent the response to a field. The permanent part describes the isolated molecule and the induced part its response to the environment. It is one way of deriving the electrostatic parameters of a polarizable force field from quantum calculations."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001528 "AMBER 26 Reference Manual, p. 380, p. 382, p. 393, and p. 464, sections 20 Electrostatic Parameterization with py_resp.py, 20.2 py_resp.py Usage, 20.4.3 Input file format, and 23.8.1 Introduction."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001528 "RESP induced dipole charge model"@en)
+AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001528 orcid:0000-0001-8613-1447)
 SubClassOf(obo:MOLSIM_001528 obo:MOLSIM_000204)
 
 # Class: obo:MOLSIM_001529 (RESP permanent dipole charge model)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001529 "A ligand charge model, the RESP-perm model of the AMBER program py_resp.py, that fits atomic charges together with permanent atomic dipoles to reproduce the electrostatic potential around a molecule. It is meant for polarizable force fields, in which induced dipoles are added on top of the permanent ones. The permanent dipoles capture directional features that point charges alone cannot, such as the uneven charge around a lone pair. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001529 "A ligand charge model, the RESP-perm model of the AMBER program py_resp.py, that fits atomic charges together with permanent atomic dipoles to reproduce the electrostatic potential around a molecule. It is meant for polarizable force fields, in which permanent dipoles are added on top of the induced ones. The permanent dipoles capture directional features that point charges alone cannot, such as the uneven charge around a lone pair."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001529 "RESP permanent dipole charge model"@en)
+AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001529 orcid:0000-0001-8613-1447)
 AnnotationAssertion(oboInOwl:hasRelatedSynonym obo:MOLSIM_001529 "RESP permanent multipole charge model"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001529 "AMBER 26 Reference Manual, p. 380, chapter 20 py_resp.py, and p. 382, entry ipermdip."@en)
 SubClassOf(obo:MOLSIM_001529 obo:MOLSIM_000204)
@@ -14562,8 +14566,9 @@ SubClassOf(obo:MOLSIM_001547 obo:MOLSIM_001546)
 
 # Class: obo:MOLSIM_001548 (RESP permanent virtual dipole charge model)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001548 "A ligand charge model, the RESP-perm-v model of the AMBER program py_resp.py, that extends the RESP-perm model with extra permanent dipoles along virtual bonds between atoms that are two bonds apart. In water, for example, it adds two virtual permanent dipoles between the two hydrogen atoms. Like RESP-perm, it is fitted to the electrostatic potential and is meant for polarizable force fields. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001548 "A ligand charge model, the RESP-perm-v model of the AMBER program py_resp.py, that extends the RESP-perm model with extra permanent dipoles along virtual bonds between atoms that are two bonds apart. In water, for example, the model gains one extra permanent dipole type along the virtual H–H vector. Like RESP-perm, it is fitted to the electrostatic potential and is meant for polarizable force fields."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001548 "RESP permanent virtual dipole charge model"@en)
+AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001548 orcid:0000-0001-8613-1447)
 AnnotationAssertion(oboInOwl:hasRelatedSynonym obo:MOLSIM_001548 "RESP permanent virtual site charge model"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001548 "AMBER 26 Reference Manual, p. 383, entry virtual, and p. 387, RESP-perm-v example for water."@en)
 SubClassOf(obo:MOLSIM_001548 obo:MOLSIM_001529)
@@ -14969,11 +14974,12 @@ SubClassOf(obo:MOLSIM_001600 obo:MOLSIM_001850)
 
 # Class: obo:MOLSIM_001601 (gwh)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001601 "A system setup utility that places the hydrogen atoms of water molecules taken from an experimental structure. Crystallography sees the oxygen of an ordered water and not its hydrogens, so their orientation must be worked out. It chooses orientations that make sensible hydrogen bonds with the surroundings. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001601 "A system setup utility that places the hydrogen atoms of water molecules taken from an experimental structure. X-ray crystallography sees the oxygen of an ordered water and not its hydrogens, so their orientation must be worked out. It chooses orientations that make sensible hydrogen bonds with the surroundings."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001601 "AMBER 26 Reference Manual, p. 239 and p. 240, section 13.7 gwh (guess water hydrogens)."@en)
 AnnotationAssertion(dcterms:source obo:MOLSIM_001601 <https://ambermd.org/doc12/Amber25.pdf>)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001601 "guess water hydrogens"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001601 "gwh"@en)
+AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001601 orcid:0000-0001-8613-1447)
 SubClassOf(obo:MOLSIM_001601 obo:MOLSIM_000490)
 
 # Class: obo:MOLSIM_001602 (pdbremix)
@@ -15119,9 +15125,10 @@ SubClassOf(obo:MOLSIM_001619 obo:MOLSIM_001569)
 
 # Class: obo:MOLSIM_001620 (IPMach.py)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001620 "A utility script in AmberTools, part of the pyMSMT toolbox, that fits Lennard-Jones parameters for an ion, in the 12-6 or 12-6-4 model, to a target hydration free energy, a target ion-oxygen distance, or both. It runs thermodynamic integration simulations of the ion in a chosen water model at trial parameters and adjusts them until the targets are met within a tolerance. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001620 "A utility script in AmberTools, part of the pyMSMT toolbox, that fits Lennard-Jones parameters for an ion, in the 12-6 or 12-6-4 model, to a target hydration free energy, a target ion-oxygen distance, or both. It runs thermodynamic integration simulations of the ion in a chosen water model at trial parameters and adjusts them until the targets are met within a tolerance."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001620 "AMBER 26 Reference Manual, p. 366, section 19.1 Introduction."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001620 "IPMach.py"@en)
+AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001620 orcid:0000-0001-8613-1447)
 SubClassOf(obo:MOLSIM_001620 obo:MOLSIM_001569)
 
 # Class: obo:MOLSIM_001621 (PdbSearcher.py)
@@ -15949,6 +15956,7 @@ AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001732 "CSVR thermostat"
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001732 "V-rescale thermostat"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001732 "stochastic velocity rescaling thermostat"@en)
 AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000217) obo:MOLSIM_002254 obo:MOLSIM_001732 "ntt=11")
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_001732 "tcoupl=v-rescale")
 SubClassOf(obo:MOLSIM_001732 obo:MOLSIM_000038)
 
 # Class: obo:MOLSIM_001733 (velocity-Verlet middle integrator)
@@ -17810,11 +17818,12 @@ SubClassOf(obo:MOLSIM_001972 obo:MOLSIM_000172)
 
 # Class: obo:MOLSIM_001973 (AMBERGS)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001973 "A protein force field from the AMBER family, introduced by García and Sanbonmatsu in 2002, that sets the backbone phi and psi torsion terms of ff94 to 0 to reduce its overly strong preference for helical structure. It was developed to study the balance between helix and coil in peptides. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001973 "A protein force field from the AMBER family, introduced by García and Sanbonmatsu in 2002, who set some of the backbone phi and psi torsion terms of ff94 to 0 to reduce its overly strong preference for helical structure. It was developed to study the balance between helix and coil in alanine-rich peptides."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001973 "Garcia A.E. and Sanbonmatsu K.Y. Alpha-helical stabilization by side chain shielding of backbone hydrogen bonds. Proc. Natl. Acad. Sci. USA 99(5):2782-2787, 2002. doi:10.1073/pnas.042496899"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001973 "GROMACS Documentation, Release 2026.3, p. 492: AMBERGS force field (Garcia and Sanbonmatsu, PNAS 99, 2782-2787, 2002)."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001973 "Sorin E.J. and Pande V.S. Exploring the helix-coil transition via all-atom equilibrium ensemble simulations. Biophys. J. 88(4):2472-2493, 2005. doi:10.1529/biophysj.104.051938. Describes AMBER-GS as AMBER-94 with the phi and psi torsion terms set to zero."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001973 "AMBERGS"@en)
+AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001973 orcid:0000-0001-8613-1447)
 SubClassOf(obo:MOLSIM_001973 obo:MOLSIM_000009)
 
 # Class: obo:MOLSIM_001974 (GROMOS 53a6)
@@ -19500,7 +19509,8 @@ ClassAssertion(obo:MOLSIM_000704 obo:MOLSIM_000964)
 
 # Individual: obo:MOLSIM_000965 (SMART)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000965 "A protein family and domain database for identifying and annotating mobile domains, which are domains found in many different protein contexts, and for analysing the domain architecture of proteins. It is developed at EMBL and holds manually curated models for more than 1,000 domains, many of them involved in signalling, extracellular functions and chromatin regulation."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000965 "A protein family and domain database that recognises the domains in a protein sequence and shows how they are arranged along the chain. It began with mobile domains, which recur in many unrelated proteins, and now holds hand-curated models for more than 1,300 domains. It is maintained at EMBL, and many of its domains occur in signalling, extracellular and chromatin proteins."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000965 "Letunic I., Khedkar S. and Bork P. SMART: recent updates, new developments and status in 2020. Nucleic Acids Res. 49:D458-D460, 2021, p. D458. doi:10.1093/nar/gkaa937"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000965 "SMART"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000965 orcid:0000-0001-8613-1447)
 ClassAssertion(obo:MOLSIM_000704 obo:MOLSIM_000965)
