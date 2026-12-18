@@ -32,8 +32,8 @@
 %%{init: {"xyChart": {"width": 700, "height": 170, "chartOrientation": "horizontal"}, "themeVariables": {"xyChart": {"plotColorPalette": "#3b6ea5"}}}}%%
 xychart-beta
     accTitle: Review state of the live terms
-    accDescr: Of the 2,288 live terms on 2026-12-17, 1,207 had been checked by a reviewer and 1,081 had not been checked yet.
-    title "Live terms by review state, 2026-12-17"
+    accDescr: Of the 2,288 live terms on 2026-12-18, 1,207 had been checked by a reviewer and 1,081 had not been checked yet.
+    title "Live terms by review state, 2026-12-18"
     x-axis ["Checked by a reviewer: 1,207", "Not checked yet: 1,081"]
     y-axis "Live terms" 0 --> 1300
     bar [1207, 1081]
