@@ -2247,6 +2247,7 @@ Declaration(AnnotationProperty(dcterms:subject))
 Declaration(AnnotationProperty(dcterms:title))
 Declaration(AnnotationProperty(oboInOwl:default-namespace))
 Declaration(AnnotationProperty(oboInOwl:hasDbXref))
+Declaration(AnnotationProperty(oboInOwl:hasBroadSynonym))
 Declaration(AnnotationProperty(oboInOwl:hasExactSynonym))
 Declaration(AnnotationProperty(oboInOwl:hasNarrowSynonym))
 Declaration(AnnotationProperty(oboInOwl:hasRelatedSynonym))
@@ -4075,7 +4076,6 @@ SubClassOf(obo:MOLSIM_000128 obo:MOLSIM_000127)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000129 "An error metrics analysis that computes the typical size of the difference between predicted and observed values by squaring the differences, averaging them, and taking the square root. Squaring first makes large errors count disproportionately, so a single bad prediction moves the result noticeably. The resulting value is in the same units as the quantity itself, which makes it directly interpretable. (UNVERIFIED)"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000129 "Chai T. and Draxler R.R. Root mean square error (RMSE) or mean absolute error (MAE)? – Arguments against avoiding RMSE in the literature. Geosci. Model Dev. 7:1247-1250, 2014, pp. 1247-1248. doi:10.5194/gmd-7-1247-2014"@en)
-AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000129 "RMSE"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000129 "root mean square error analysis"@en)
 SubClassOf(obo:MOLSIM_000129 obo:MOLSIM_000127)
 
@@ -4083,7 +4083,6 @@ SubClassOf(obo:MOLSIM_000129 obo:MOLSIM_000127)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000130 "An error metrics analysis that computes the average size of the difference between predicted and observed values, ignoring sign. Because it does not square the differences, every error counts in proportion to its size and one large error does not dominate. It is the analysis to prefer when outliers are expected and should not be allowed to control the score. (UNVERIFIED)"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000130 "Chai T. and Draxler R.R. Root mean square error (RMSE) or mean absolute error (MAE)? – Arguments against avoiding RMSE in the literature. Geosci. Model Dev. 7:1247-1250, 2014, pp. 1247-1248. doi:10.5194/gmd-7-1247-2014"@en)
-AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000130 "MAE"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000130 "mean absolute error analysis"@en)
 SubClassOf(obo:MOLSIM_000130 obo:MOLSIM_000127)
 
@@ -4283,7 +4282,7 @@ SubClassOf(obo:MOLSIM_000156 obo:MOLSIM_002065)
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000157 "Software whose reusable code and design are extended by developers to build their own simulation programs. It works above the level of a single tool or script, and may standardise how simulations are set up, how data are managed, or how separate programs exchange data during a run. Examples include workflows that automate free energy calculations and interfaces that couple a quantum chemistry program to a molecular dynamics program. (UNVERIFIED)"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000157 "ISO/IEC/IEEE 24765:2017, Systems and software engineering, Vocabulary, p. 190, entry 3.1663 framework, and p. 415, entry 3.3749 simulation. doi:10.1109/IEEESTD.2017.8016712"@en)
 AnnotationAssertion(dcterms:source obo:MOLSIM_000157 <https://doi.org/10.1002/jcc>)
-AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000157 "framework"@en)
+AnnotationAssertion(oboInOwl:hasBroadSynonym obo:MOLSIM_000157 "framework"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000157 "simulation framework"@en)
 SubClassOf(obo:MOLSIM_000157 obo:IAO_0000010)
 
@@ -6562,7 +6561,7 @@ AnnotationAssertion(rdfs:comment obo:MOLSIM_000448 "Retired 2026-08-07 on review
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000449 "A function that reduces the electrostatic interaction between two charges as they approach very closely. Without it, a polarizable model can reach a state where two induced dipoles reinforce each other without limit and the energy diverges. Damping prevents that failure, which is called polarization catastrophe."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000449 "Jensen F. Introduction to Computational Chemistry, 3rd edition. Wiley, Chichester, 2017, p. 45, section 2.2.8 The Electrostatic Energy: Polarizability and Charge Penetration Effects, and Cisneros G.A., Karttunen M., Ren P. and Sagui C. Classical Electrostatics for Biomolecular Simulations. Chem. Rev. 114:779-814, 2014, p. 796. doi:10.1021/cr300461d"@en)
-AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000449 "tinker-exponential damping"@en)
+AnnotationAssertion(oboInOwl:hasNarrowSynonym obo:MOLSIM_000449 "tinker-exponential damping"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000449 "electrostatic damping function"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000449 orcid:0000-0003-4411-7342)
 SubClassOf(obo:MOLSIM_000449 obo:MOLSIM_000331)
@@ -8054,7 +8053,7 @@ SubClassOf(obo:MOLSIM_000638 obo:MOLSIM_000843)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000639 "A force field that represents how a molecule's charge distribution is distorted by the electric field around it, rather than fixing the charges in advance. It matters where the environment changes markedly, as when a ligand moves from water into a protein interior. It costs several times more, because the induced response must be solved for at every step."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000639 "Amber 2026 Reference Manual, p. 33, chapter 3 Molecular mechanics force fields; Cisneros G.A., Karttunen M., Ren P., and Sagui C. Classical Electrostatics for Biomolecular Simulations. Chem. Rev. 114:779-814, 2014, p. 795. doi:10.1021/cr300461d"@en)
-AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000639 "fluctuating charge model"@en)
+AnnotationAssertion(oboInOwl:hasNarrowSynonym obo:MOLSIM_000639 "fluctuating charge model"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000639 "polarizable force field"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000639 orcid:0000-0003-4411-7342)
 SubClassOf(obo:MOLSIM_000639 obo:MOLSIM_000007)
@@ -8585,7 +8584,7 @@ SubClassOf(obo:MOLSIM_000709 obo:MOLSIM_000689)
 
 # Class: obo:MOLSIM_000710 (simulation data repository)
 
-AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000710 "A repository specifically designed to store, share, and allow re-analysis of data generated from biomolecular simulations, such as molecular dynamics trajectories and analysis results. These resources promote reproducibility and enable new discoveries from existing simulation data. MDposit and MDrepo are examples."@en)
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000710 "A repository specifically designed to store, share, and allow re-analysis of data generated from biomolecular simulations, such as molecular dynamics trajectories and analysis results. These resources promote reproducibility and enable new discoveries from existing simulation data. MDposit and MDRepo are examples."@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_000710 "simulation data repository"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000710 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_000710 obo:MOLSIM_000709)
@@ -9626,10 +9625,12 @@ AnnotationAssertion(rdfs:label obo:MOLSIM_000845 "enhanced sampling"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000845 orcid:0009-0007-1391-4986)
 SubClassOf(obo:MOLSIM_000845 obo:MOLSIM_000308)
 
-# Class: obo:MOLSIM_000846 (adaptive force bias)
+# Class: obo:MOLSIM_000846 (adaptive biasing force)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000846 "An enhanced sampling method that gradually builds up a force opposing the system's own along a chosen coordinate, until the system moves along that coordinate freely. Once the opposing force matches the true one, the barriers along that coordinate have been flattened. The accumulated force is itself the answer, because it gives the free energy profile. (UNVERIFIED)"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_000846 "adaptive force bias"@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000846 "ABF"@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000846 "adaptive force bias"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_000846 "adaptive biasing force"@en)
 SubClassOf(obo:MOLSIM_000846 obo:MOLSIM_000845)
 
 # Class: obo:MOLSIM_000847 (canonical adiabatic free energy sampling)
@@ -13480,6 +13481,7 @@ SubClassOf(obo:MOLSIM_001406 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
 # Class: obo:MOLSIM_001407 (root mean square error (RMSE))
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001407 "A statistical property giving the typical size of the difference between predicted and observed values, computed by squaring the differences, averaging them and taking the square root. Squaring first makes large errors count disproportionately, so a single bad prediction moves it noticeably. It is in the same units as the quantity itself, which makes it directly interpretable. (UNVERIFIED)"@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001407 "RMSE"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001407 "root mean square error (RMSE)"@en)
 SubClassOf(obo:MOLSIM_001407 obo:MOLSIM_001403)
 
@@ -13487,6 +13489,7 @@ SubClassOf(obo:MOLSIM_001407 obo:MOLSIM_001403)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001408 "A statistical property giving the average size of the difference between predicted and observed values, ignoring sign. Because it does not square the differences, every error counts in proportion to its size and one large error does not dominate. It is the measure to prefer when outliers are expected and should not be allowed to control the score. (UNVERIFIED)"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001408 "Chai T. and Draxler R.R. Root mean square error (RMSE) or mean absolute error (MAE)? – Arguments against avoiding RMSE in the literature. Geosci. Model Dev. 7:1247-1250, 2014, pp. 1247-1248. doi:10.5194/gmd-7-1247-2014"@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_001408 "MAE"@en)
 AnnotationAssertion(rdfs:label obo:MOLSIM_001408 "mean absolute error (MAE)"@en)
 SubClassOf(obo:MOLSIM_001408 obo:MOLSIM_001403)
 
@@ -17646,11 +17649,11 @@ AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001949 "A networking technology d
 AnnotationAssertion(rdfs:label obo:MOLSIM_001949 "omni-path"@en)
 SubClassOf(obo:MOLSIM_001949 obo:MOLSIM_001943)
 
-# Class: obo:MOLSIM_001950 (MDrepo)
+# Class: obo:MOLSIM_001950 (MDRepo)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_001950 "MDRepo is a public repository dedicated to the archival and sharing of molecular dynamics simulation data generated by the research community. It provides a standardized infrastructure for scientists to upload, store, and retrieve simulation trajectories and associated metadata. By centralizing access to these datasets, MDRepo promotes the reproducibility and secondary analysis of biomolecular simulations."@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_001950 "Roy A., Ward E., Choi I., Cosi M., Edgin T., Hughes T.S., Islam M.S., Khan A.M., Kolekar A., Rayl M., Robinson I., Sarando P., Skidmore E., Swetnam T.L., Wall M., Xu Z., Yung M.L., Merchant N. and Wheeler T.J. MDRepo—an open data warehouse for community-contributed molecular dynamics simulations of proteins. Nucleic Acids Res. 53:D477-D486, 2025, pp. D477-D479. doi:10.1093/nar/gkae1109"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_001950 "MDrepo"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_001950 "MDRepo"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_001950 orcid:0000-0002-2294-5393)
 SubClassOf(obo:MOLSIM_001950 obo:MOLSIM_001119)
 
@@ -19647,11 +19650,12 @@ AnnotationAssertion(rdfs:label obo:MOLSIM_000998 "Figshare"@en)
 AnnotationAssertion(obo:IAO_0000117 obo:MOLSIM_000998 orcid:0000-0003-4846-8051)
 ClassAssertion(obo:MOLSIM_000709 obo:MOLSIM_000998)
 
-# Individual: obo:MOLSIM_000999 (MDDBR)
+# Individual: obo:MOLSIM_000999 (MDDB)
 
 AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_000999 "A simulation data repository, based in Europe, for storing and sharing biomolecular simulation data. It accepts trajectories together with the metadata describing how they were produced, which is what makes a deposited trajectory reusable by others. (UNVERIFIED)"@en)
 AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_000999 "Beltrán D., Hospital A., Gelpí J.L. and Orozco M. A new paradigm for molecular dynamics databases: the COVID-19 database, the legacy of a titanic community effort. Nucleic Acids Res. 52:D393-D403, 2024, pp. D393-D394, D396, D401. doi:10.1093/nar/gkad991"@en)
-AnnotationAssertion(rdfs:label obo:MOLSIM_000999 "MDDBR"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_000999 "MDDB"@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000999 "MDDBR"@en)
 AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_000999 "Molecular Dynamics Data Bank"@en)
 ClassAssertion(obo:MOLSIM_000710 obo:MOLSIM_000999)
 
