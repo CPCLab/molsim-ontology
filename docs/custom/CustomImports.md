@@ -10,10 +10,10 @@ For example, we extract the following terms from the unit ontology (UO):
 
 ```
 UO:0000019 # angstrom
-UO:0000063 # nanosecond
-UO:0000030 # meter per second
-UO:0000150 # millimolar
-UO:0000094 # unit of molarity
+UO:0000063 # millimolar
+UO:0000030 # picosecond
+UO:0000150 # nanosecond
+UO:0000094 # meter per second
 ```
 
 ## Desired Extraction Result
@@ -118,10 +118,10 @@ Add the list of terms you want to import to `src/ontology/imports/uo_terms.txt`,
 
 ```
 UO:0000019 # angstrom
-UO:0000063 # nanosecond
-UO:0000030 # meter per second
-UO:0000150 # millimolar
-UO:0000094 # unit of molarity
+UO:0000063 # millimolar
+UO:0000030 # picosecond
+UO:0000150 # nanosecond
+UO:0000094 # meter per second
 ```
 
 ### 4. Update molsim.Makefile
