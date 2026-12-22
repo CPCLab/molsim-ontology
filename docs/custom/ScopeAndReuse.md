@@ -83,7 +83,7 @@ MOLSIM's hierarchy is organised by topic, so that simulation experts can browse 
 | **SO** | 29 classes: protein domains, protein secondary structure (helix types and coil) and modified nucleic-acid bases | MOLSIM's protein domain and secondary structure classes sit under SO classes. 4 MOLSIM helix classes were retired in favour of SO |
 | **UO** | 55 unit classes | the units for 103 MOLSIM quantity classes, across 15 kinds of unit. MOLSIM never defines its own units; see section 6 |
 | **RO** | 8 relations, such as has part, participates in, has input and has output | used instead of defining our own. 2 MOLSIM relations sit under them; see section 5 |
-| **OBI** | 4 relations: has specified input, has specified output and their 2 inverses | declared as narrower versions of RO's has input and has output |
+| **OBI** | 4 relations: has specified input, has specified output and their 2 inverses | available for the planned inputs and outputs of a process, which are often information, such as a parameter set or a trajectory. They are not placed under RO's has input and has output, because RO keeps those for material things whose state the process changes |
 | **GO** | 1 class, nucleosome | placed under a MOLSIM parent |
 | **OMO** | the standard OBO metadata properties | definitions, synonyms and other term metadata |
 
