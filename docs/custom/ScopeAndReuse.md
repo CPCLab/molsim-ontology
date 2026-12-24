@@ -102,7 +102,7 @@ Since 2026-08-12, MOLSIM aligns with [COB](https://obofoundry.org/COB/), the Cor
 | `IAO:0000010 software` (class) | 9, for example simulation and modeling software, analysis tool and visualization tool |
 | `IAO:0000098 data format specification` (class) | 6, for example molecular data format and volumetric data format |
 | `IAO:0000595 software script` (class) | 5, for example utility script and workflow script |
-| `IAO:0000311 publication` (class) | 3: review article, book chapter and conference proceeding |
+| `IAO:0000311 publication` (class) | 3: review article, book chapter and conference paper |
 | `IAO:0000025 programming language` (class) | 2: NAB and R |
 | `IAO:0000027 data entity` (class) | 2: computed observable and parameter |
 | `IAO:0000310 document` (class) | 1: thesis |
