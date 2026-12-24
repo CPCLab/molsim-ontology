@@ -20719,6 +20719,309 @@ AnnotationAssertion(oboInOwl:hasRelatedSynonym obo:MOLSIM_002322 "anisotropic po
 AnnotationAssertion(rdfs:label obo:MOLSIM_002322 "anisotropic pressure scaling"@en)
 SubClassOf(obo:MOLSIM_002322 obo:MOLSIM_002319)
 
+# Class: obo:MOLSIM_002323 (electrostatic cutoff distance)
+
+Declaration(Class(obo:MOLSIM_002323))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002323 "An electrostatic parameter giving the distance beyond which electrostatic interactions are no longer calculated pair by pair. With a method such as particle mesh Ewald, a separate calculation supplies the part beyond this distance; with a plain cutoff, that part is left out. Some programs let it differ from the van der Waals cutoff. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002323 "GROMACS Documentation, Release 2026.3, p. 51, section 3.7 Molecular dynamics parameters (.mdp options), entry rcoulomb, and Amber 2026 Reference Manual, p. 499, entry es_cutoff."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002323 "electrostatic cutoff distance"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000217) obo:MOLSIM_002254 obo:MOLSIM_002323 "es_cutoff")
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002323 "rcoulomb")
+SubClassOf(obo:MOLSIM_002323 obo:MOLSIM_001191)
+SubClassOf(obo:MOLSIM_002323 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_0000001))
+SubClassOf(obo:MOLSIM_002323 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
+
+# Class: obo:MOLSIM_002324 (temperature coupling interval)
+
+Declaration(Class(obo:MOLSIM_002324))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002324 "A temperature control parameter giving how many time steps pass between two adjustments of the velocities by the thermostat. A longer interval saves computing time, because the kinetic energy is needed less often. It has to stay short compared with the time constant of the coupling. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002324 "GROMACS Documentation, Release 2026.3, p. 56, section 3.7 Molecular dynamics parameters (.mdp options), entry nsttcouple."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002324 "temperature coupling interval"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002324 "nsttcouple")
+SubClassOf(obo:MOLSIM_002324 obo:MOLSIM_001173)
+
+# Class: obo:MOLSIM_002325 (velocity output interval)
+
+Declaration(Class(obo:MOLSIM_002325))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002325 "An output control parameter giving how many time steps pass between two moments at which the velocities of the atoms are written to a file. A value of 0 usually means that they are not written. Velocities are needed, for example, to calculate a velocity autocorrelation function. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002325 "GROMACS Documentation, Release 2026.3, p. 48, section 3.7 Molecular dynamics parameters (.mdp options), entry nstvout, and Amber 2026 Reference Manual, p. 432, section 23.6.3 Nature and format of the output, entry ntwv."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002325 "velocity output interval"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000217) obo:MOLSIM_002254 obo:MOLSIM_002325 "ntwv")
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002325 "nstvout")
+SubClassOf(obo:MOLSIM_002325 obo:MOLSIM_002108)
+
+# Class: obo:MOLSIM_002326 (force output interval)
+
+Declaration(Class(obo:MOLSIM_002326))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002326 "An output control parameter giving how many time steps pass between two moments at which the forces on the atoms are written to a file. A value of 0 usually means that they are not written. Stored forces are needed, for example, to fit a coarse-grained model by force matching. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002326 "GROMACS Documentation, Release 2026.3, p. 48, section 3.7 Molecular dynamics parameters (.mdp options), entry nstfout, and Amber 2026 Reference Manual, p. 432, section 23.6.3 Nature and format of the output, entry ntwf."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002326 "force output interval"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000217) obo:MOLSIM_002254 obo:MOLSIM_002326 "ntwf")
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002326 "nstfout")
+SubClassOf(obo:MOLSIM_002326 obo:MOLSIM_002108)
+
+# Class: obo:MOLSIM_002327 (kinetic energy)
+
+Declaration(Class(obo:MOLSIM_002327))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002327 "An energy that a system has because its atoms are moving. For each atom it is half the mass multiplied by the square of the speed, and the values of all atoms are added. The temperature of a simulation is calculated from it. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002327 "GROMACS Documentation, Release 2026.3, p. 381, section 5.4.3 Molecular Dynamics, entry Kinetic energy and temperature, and Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 6, section 1.3 Model systems and interaction potentials. doi:10.1093/oso/9780198803195.001.0001"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002327 "kinetic energy"@en)
+SubClassOf(obo:MOLSIM_002327 obo:MOLSIM_001294)
+SubClassOf(obo:MOLSIM_002327 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_002327 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
+
+# Class: obo:MOLSIM_002328 (enthalpy)
+
+Declaration(Class(obo:MOLSIM_002328))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002328 "A thermodynamic property found by adding to the total energy of a system its pressure multiplied by its volume. At constant pressure, a change in it is the heat that the system takes up or gives off. In a simulation at constant pressure, its fluctuations give the heat capacity. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002328 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 54, section 2.2 Common statistical ensembles. doi:10.1093/oso/9780198803195.001.0001, and IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 562, entry enthalpy."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002328 "enthalpy"@en)
+SubClassOf(obo:MOLSIM_002328 obo:MOLSIM_001293)
+SubClassOf(obo:MOLSIM_002328 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_1000415))
+SubClassOf(obo:MOLSIM_002328 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
+
+# Class: obo:MOLSIM_002329 (pressure tensor)
+
+Declaration(Class(obo:MOLSIM_002329))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002329 "A thermodynamic property giving the pressure of a system for each pair of directions in space, as a table of three rows and three columns. The average of the three values on its diagonal is the ordinary pressure. It is needed when the pressure differs between directions, as in a membrane, and for calculating surface tension and viscosity. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002329 "GROMACS Documentation, Release 2026.3, p. 381, section 5.4.3 Molecular Dynamics, entry Pressure and virial, and Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 459, section 13.6 Various MD Ensembles. doi:10.1007/978-1-4419-6351-2"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002329 "pressure tensor"@en)
+SubClassOf(obo:MOLSIM_002329 obo:MOLSIM_001293)
+SubClassOf(obo:MOLSIM_002329 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_0000109))
+
+# Class: obo:MOLSIM_002330 (LINCS order)
+
+Declaration(Class(obo:MOLSIM_002330))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002330 "A constraint parameter giving the highest power that the LINCS algorithm keeps in the matrix series with which it solves the constraints approximately. A higher order holds the bond lengths more exactly and takes more computing time. An order of 4 is enough for most simulations. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002330 "GROMACS Documentation, Release 2026.3, p. 60, section 3.7 Molecular dynamics parameters (.mdp options), entry lincs-order, and p. 400, section 5.4.5 Constraint algorithms."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002330 "LINCS order"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002330 "lincs-order")
+SubClassOf(obo:MOLSIM_002330 obo:MOLSIM_001202)
+
+# Class: obo:MOLSIM_002331 (number of LINCS iterations)
+
+Declaration(Class(obo:MOLSIM_002331))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002331 "A constraint parameter giving how many times the LINCS algorithm repeats its last correction, which shortens bonds that became too long by turning during the time step. One pass is enough for most simulations. More passes help when the total energy has to be conserved very exactly. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002331 "GROMACS Documentation, Release 2026.3, p. 60, section 3.7 Molecular dynamics parameters (.mdp options), entry lincs-iter, and p. 399, section 5.4.5 Constraint algorithms."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002331 "number of LINCS iterations"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002331 "lincs-iter")
+SubClassOf(obo:MOLSIM_002331 obo:MOLSIM_001202)
+
+# Class: obo:MOLSIM_002332 (Nosé-Hoover chain length)
+
+Declaration(Class(obo:MOLSIM_002332))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002332 "A temperature control parameter giving how many thermostats are linked in a Nosé-Hoover chain, where each thermostat after the first controls the one before it. A value of 1 is the simple Nosé-Hoover thermostat without a chain. More thermostats help small or stiff systems reach the correct distribution of energies. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002332 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, pp. 136-138, section 3.8.2 Deterministic methods. doi:10.1093/oso/9780198803195.001.0001, and GROMACS Documentation, Release 2026.3, p. 56, section 3.7 Molecular dynamics parameters (.mdp options), entry nh-chain-length."@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002332 "Nose-Hoover chain length"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002332 "Nosé-Hoover chain length"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002332 "nh-chain-length")
+SubClassOf(obo:MOLSIM_002332 obo:MOLSIM_001173)
+
+# Class: obo:MOLSIM_002333 (initial minimization step size)
+
+Declaration(Class(obo:MOLSIM_002333))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002333 "A simulation parameter giving the size of the first step of an energy minimization, as a distance. The program then adapts the step: it becomes longer after a step that lowers the energy, and shorter after one that raises it. In the steepest descent method of GROMACS, it is the farthest that any atom may move in that step. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002333 "GROMACS Documentation, Release 2026.3, p. 47, entry emstep, and p. 402, section 5.4.9 Energy Minimization, and Amber 2026 Reference Manual, p. 434, section 23.6.5 Energy minimization, entry dx0."@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002333 "minimization step size"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002333 "initial minimization step size"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000217) obo:MOLSIM_002254 obo:MOLSIM_002333 "dx0")
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002333 "emstep")
+SubClassOf(obo:MOLSIM_002333 obo:MOLSIM_001164)
+SubClassOf(obo:MOLSIM_002333 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_0000001))
+SubClassOf(obo:MOLSIM_002333 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
+
+# Class: obo:MOLSIM_002334 (plain cutoff)
+
+Declaration(Class(obo:MOLSIM_002334))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002334 "A force calculation algorithm that computes a non-bonded interaction only for atoms closer together than a cutoff distance, and sets it to zero for all others. It is simple and fast. Electrostatic interactions become weaker only slowly with distance, so for them it is rarely a good choice. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002334 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 40, section 1.6.3 Potential truncation. doi:10.1093/oso/9780198803195.001.0001, and GROMACS Documentation, Release 2026.3, p. 50 and p. 52, section 3.7 Molecular dynamics parameters (.mdp options), entries coulombtype and vdwtype, option Cut-off."@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002334 "plain cut-off"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002334 "plain cutoff"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002334 "coulombtype=Cut-off")
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002334 "vdwtype=Cut-off")
+SubClassOf(obo:MOLSIM_002334 obo:MOLSIM_000384)
+
+# Class: obo:MOLSIM_002335 (non-bonded interaction modifier)
+
+Declaration(Class(obo:MOLSIM_002335))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002335 "A force calculation algorithm that changes a non-bonded interaction so that its energy, and in some forms also its force, is zero at the cutoff distance. Without it, the energy jumps each time a pair of atoms crosses the cutoff, so the total energy does not stay constant. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002335 "GROMACS Documentation, Release 2026.3, p. 417, section 5.5.1 Non-bonded interactions, entry Modified non-bonded interactions, and p. 52, entry vdw-modifier."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002335 "non-bonded interaction modifier"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002335 "coulomb-modifier")
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002335 "vdw-modifier")
+SubClassOf(obo:MOLSIM_002335 obo:MOLSIM_000384)
+
+# Class: obo:MOLSIM_002336 (potential shift)
+
+Declaration(Class(obo:MOLSIM_002336))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002336 "A non-bonded interaction modifier that moves the whole potential up or down by the value it has at the cutoff distance, which makes it zero there. The forces stay the same, so the motion of the atoms does not change. The force itself still stops suddenly at the cutoff. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002336 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 188, section 5.2.3 Shifted and shifted-force potentials. doi:10.1093/oso/9780198803195.001.0001, and GROMACS Documentation, Release 2026.3, p. 51 and p. 52, entries coulomb-modifier and vdw-modifier, option Potential-shift."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002336 "potential shift"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002336 "coulomb-modifier=Potential-shift")
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002336 "vdw-modifier=Potential-shift")
+SubClassOf(obo:MOLSIM_002336 obo:MOLSIM_002335)
+
+# Class: obo:MOLSIM_002337 (potential switch)
+
+Declaration(Class(obo:MOLSIM_002337))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002337 "A non-bonded interaction modifier that multiplies the potential by a factor that falls smoothly from 1 at the switching distance to 0 at the cutoff distance. At shorter distances nothing changes. The force becomes larger in the switching range, because the potential has to reach zero over a short distance. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002337 "Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, pp. 307-308, section 10.3.4 Potential Switch. doi:10.1007/978-1-4419-6351-2, and GROMACS Documentation, Release 2026.3, p. 53, entry vdw-modifier, option Potential-switch."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002337 "potential switch"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002337 "vdw-modifier=Potential-switch")
+SubClassOf(obo:MOLSIM_002337 obo:MOLSIM_002335)
+
+# Class: obo:MOLSIM_002338 (force switch)
+
+Declaration(Class(obo:MOLSIM_002338))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002338 "A non-bonded interaction modifier that changes the force instead of the potential, and brings it smoothly to zero between the switching distance and the cutoff distance. The potential that belongs to this force is also zero at the cutoff, and it is moved by a constant at distances below the switching distance. GROMACS recommends this setting for the CHARMM36 force field. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002338 "GROMACS Documentation, Release 2026.3, p. 52, entry vdw-modifier, option Force-switch, and p. 418, section 5.5.1 Non-bonded interactions, entry Modified non-bonded interactions."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002338 "force switch"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002338 "vdw-modifier=Force-switch")
+SubClassOf(obo:MOLSIM_002338 obo:MOLSIM_002335)
+
+# Class: obo:MOLSIM_002339 (long-range dispersion correction)
+
+Declaration(Class(obo:MOLSIM_002339))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002339 "A simulation control algorithm that adds to the energy or the pressure of a system an estimate of the van der Waals attraction beyond the cutoff distance. The estimate assumes that atoms beyond the cutoff are spread evenly. It is therefore less suited to systems with an interface, such as a membrane. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000116 obo:MOLSIM_002339 "Not the same as MOLSIM:000641 empirical dispersion correction, which adds the dispersion that a density functional leaves out."@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002339 "GROMACS Documentation, Release 2026.3, p. 53, entry DispCorr, and pp. 456-457, section 5.5.9 Long Range Van der Waals interactions, and Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 79, section 2.8 Long-range corrections. doi:10.1093/oso/9780198803195.001.0001"@en)
+AnnotationAssertion(oboInOwl:hasRelatedSynonym obo:MOLSIM_002339 "tail correction"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002339 "long-range dispersion correction"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000217) obo:MOLSIM_002254 obo:MOLSIM_002339 "vdwmeth")
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002339 "DispCorr")
+SubClassOf(obo:MOLSIM_002339 obo:MOLSIM_000382)
+
+# Class: obo:MOLSIM_002340 (energy dispersion correction)
+
+Declaration(Class(obo:MOLSIM_002340))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002340 "A long-range dispersion correction that is added to the potential energy. It is negative, because the attraction that was left out would lower the energy. It is usually small, but it can matter when the free energies of two systems are compared. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002340 "GROMACS Documentation, Release 2026.3, p. 456, section 5.5.9 Long Range Van der Waals interactions, entry Dispersion correction."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002340 "energy dispersion correction"@en)
+SubClassOf(obo:MOLSIM_002340 obo:MOLSIM_002339)
+
+# Class: obo:MOLSIM_002341 (pressure dispersion correction)
+
+Declaration(Class(obo:MOLSIM_002341))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002341 "A long-range dispersion correction that is added to the pressure. It is negative and can reach hundreds of bar in water. Without it, a simulation at constant pressure can settle at too low a density. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002341 "GROMACS Documentation, Release 2026.3, pp. 456-457, section 5.5.9 Long Range Van der Waals interactions, entry Virial and pressure."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002341 "pressure dispersion correction"@en)
+SubClassOf(obo:MOLSIM_002341 obo:MOLSIM_002339)
+
+# Class: obo:MOLSIM_002342 (translational momentum removal)
+
+Declaration(Class(obo:MOLSIM_002342))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002342 "A momentum removal that takes away the movement of the center of mass, so that the system, or a group of its atoms, does not drift. With periodic boundaries, it is usually the only kind of overall motion that is removed. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002342 "Amber 2026 Reference Manual, p. 434, section 23.6.6 Molecular dynamics, entry nscm, and GROMACS Documentation, Release 2026.3, p. 46, entry comm-mode, option Linear."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002342 "translational momentum removal"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002342 "comm-mode=Linear")
+SubClassOf(obo:MOLSIM_002342 obo:MOLSIM_001774)
+
+# Class: obo:MOLSIM_002343 (rotational momentum removal)
+
+Declaration(Class(obo:MOLSIM_002343))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002343 "A momentum removal that takes away the rotation of the system, or of a chosen group of atoms, around its center of mass. It is used for systems without periodic boundaries, such as a single molecule in vacuum. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002343 "Amber 2026 Reference Manual, p. 434, section 23.6.6 Molecular dynamics, entry nscm, and GROMACS Documentation, Release 2026.3, p. 46, entry comm-mode, option Angular, and p. 381, section 5.4.3 Molecular Dynamics, entry Kinetic energy and temperature."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002343 "rotational momentum removal"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002343 "comm-mode=Angular")
+SubClassOf(obo:MOLSIM_002343 obo:MOLSIM_001774)
+
+# Class: obo:MOLSIM_002344 (net charge)
+
+Declaration(Class(obo:MOLSIM_002344))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002344 "An electronic property giving the sum of the electric charges of all atoms in a molecule or in a whole simulation system. For one molecule it is a whole number, for example −1 for an acetate ion. A simulation box is usually brought to zero by adding ions, because particle mesh Ewald can give errors for a box that carries a charge. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002344 "Amber 2026 Reference Manual, p. 310, section 15.2.2.35 netCharge, and p. 220, section 11.10.3 &sebomd namelist variables, entry charge."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002344 "net charge"@en)
+SubClassOf(obo:MOLSIM_002344 obo:MOLSIM_001375)
+SubClassOf(obo:MOLSIM_002344 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_0000219))
+SubClassOf(obo:MOLSIM_002344 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
+
+# Data Property: obo:MOLSIM_002345 (number of molecules)
+
+Declaration(DataProperty(obo:MOLSIM_002345))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002345 "A relation that gives how many molecules a molecular system contains, counting every copy of every kind, including water and ions. A molecule here is a group of atoms joined by bonds, and a single ion also counts as one. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002345 "GROMACS Documentation, Release 2026.3, p. 117, entry on the [ molecules ] section of a topology."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002345 "number of molecules"@en)
+SubDataPropertyOf(obo:MOLSIM_002345 obo:MOLSIM_001121)
+DataPropertyRange(obo:MOLSIM_002345 xsd:integer)
+
+# Data Property: obo:MOLSIM_002346 (number of molecule types)
+
+Declaration(DataProperty(obo:MOLSIM_002346))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002346 "A relation that gives how many different kinds of molecule a molecular system contains, whatever the number of copies of each. A box with one protein, water, sodium ions and chloride ions has a value of four. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002346 "GROMACS Documentation, Release 2026.3, p. 117, entry on the [ molecules ] section of a topology."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002346 "number of molecule types"@en)
+SubDataPropertyOf(obo:MOLSIM_002346 obo:MOLSIM_001121)
+DataPropertyRange(obo:MOLSIM_002346 xsd:integer)
+
+# Class: obo:MOLSIM_002347 (maximum number of minimization steps)
+
+Declaration(Class(obo:MOLSIM_002347))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002347 "A simulation parameter giving the largest number of steps that an energy minimization may take. The minimization stops earlier when the forces on the atoms have become small enough. It is set as maxcyc in AMBER and as nsteps in GROMACS. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002347 "Amber 2026 Reference Manual, p. 434, section 23.6.5 Energy minimization, entry maxcyc, and GROMACS Documentation, Release 2026.3, p. 45, section 3.7 Molecular dynamics parameters (.mdp options), entry nsteps."@en)
+AnnotationAssertion(oboInOwl:hasRelatedSynonym obo:MOLSIM_002347 "number of minimization steps"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002347 "maximum number of minimization steps"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000217) obo:MOLSIM_002254 obo:MOLSIM_002347 "maxcyc")
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002347 "nsteps")
+SubClassOf(obo:MOLSIM_002347 obo:MOLSIM_001164)
+
+# Class: obo:MOLSIM_002348 (energy consumption of a run)
+
+Declaration(Class(obo:MOLSIM_002348))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002348 "A computational performance metric giving how much energy the computer uses to complete a simulation. It depends on the running time and on the power drawn by the processors, the memory and the cooling. It is the first number needed to estimate the carbon footprint of a simulation. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002348 "Lannelongue L., Grealey J. and Inouye M. Green Algorithms: Quantifying the Carbon Footprint of Computation. Adv. Sci. 8:2100707, 2021, section Experimental Section. doi:10.1002/advs.202100707"@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002348 "energy consumption"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002348 "energy consumption of a run"@en)
+SubClassOf(obo:MOLSIM_002348 obo:MOLSIM_002114)
+SubClassOf(obo:MOLSIM_002348 ObjectAllValuesFrom(obo:IAO_0000039 obo:UO_0000111))
+SubClassOf(obo:MOLSIM_002348 DataAllValuesFrom(obo:IAO_0000004 xsd:decimal))
+
+# Class: obo:MOLSIM_002349 (AlphaFold DB ID)
+
+Declaration(Class(obo:MOLSIM_002349))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002349 "An identifier that the AlphaFold Protein Structure Database gives to one predicted protein structure. Most of them consist of the letters AF, the UniProt accession of the protein and a fragment number, for example AF-B3EWR1-F1. The structure behind it is a prediction and not an experimental result. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002349 "RCSB Protein Data Bank, Computed Structure Models and RCSB.org. https://www.rcsb.org/docs/general-help/computed-structure-models-and-rcsborg, accessed 2026-12-24."@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002349 "AlphaFold ID"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002349 "AlphaFold DB ID"@en)
+SubClassOf(obo:MOLSIM_002349 obo:MOLSIM_000447)
+
+# Class: obo:MOLSIM_002350 (PubChem CID)
+
+Declaration(Class(obo:MOLSIM_002350))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002350 "An identifier that the PubChem Compound database gives to one unique chemical structure. It is a plain number, for example 311 for citric acid. Records sent in by different contributors share this number when their structure is the same. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002350 "Kim S. et al. PubChem Substance and Compound databases. Nucleic Acids Res. 44:D1202-D1213, 2016, section Introduction. doi:10.1093/nar/gkv951"@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002350 "PubChem Compound ID"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002350 "PubChem CID"@en)
+SubClassOf(obo:MOLSIM_002350 obo:MOLSIM_000447)
+
+# Class: obo:MOLSIM_002351 (surface tension coupling)
+
+Declaration(Class(obo:MOLSIM_002351))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002351 "A pressure scaling type in which the area of the box parallel to an interface is adjusted until the tension of that interface reaches a chosen value, while the box length across the interface follows the target pressure. It is used for systems with flat interfaces, such as a lipid bilayer in water. It is set as pcoupltype = surface-tension in GROMACS and through csurften in AMBER. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002351 "GROMACS Documentation, Release 2026.3, p. 57, section 3.7 Molecular dynamics parameters (.mdp options), entry pcoupltype, option surface-tension, and Amber 2026 Reference Manual, p. 439, section 23.6.8 Pressure regulation, entry csurften."@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002351 "surface tension coupling"@en)
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000217) obo:MOLSIM_002254 obo:MOLSIM_002351 "csurften")
+AnnotationAssertion(Annotation(dcterms:source obo:MOLSIM_000247) obo:MOLSIM_002254 obo:MOLSIM_002351 "pcoupltype=surface-tension")
+SubClassOf(obo:MOLSIM_002351 obo:MOLSIM_002319)
+
+# Class: obo:MOLSIM_002352 (Störmer-Verlet integrator)
+
+Declaration(Class(obo:MOLSIM_002352))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002352 "An integration algorithm that finds the next positions of the atoms from their current positions, their positions one step earlier and the current forces, without using velocities. The velocities are calculated afterwards, when they are needed, for example for the temperature. Apart from rounding errors it gives the same path as the leapfrog and velocity Verlet methods. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002352 "Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, pp. 101-103, section 3.2.1 The Verlet algorithm. doi:10.1093/oso/9780198803195.001.0001, and Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, pp. 448-450, section 13.4 The Verlet Algorithm. doi:10.1007/978-1-4419-6351-2"@en)
+AnnotationAssertion(oboInOwl:hasRelatedSynonym obo:MOLSIM_002352 "Verlet algorithm"@en)
+AnnotationAssertion(oboInOwl:hasRelatedSynonym obo:MOLSIM_002352 "Verlet integrator"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002352 "Störmer-Verlet integrator"@en)
+SubClassOf(obo:MOLSIM_002352 obo:MOLSIM_001691)
+
+# Class: obo:MOLSIM_002353 (CCMA algorithm)
+
+Declaration(Class(obo:MOLSIM_002353))
+AnnotationAssertion(obo:IAO_0000115 obo:MOLSIM_002353 "A constraint algorithm that corrects the atomic positions in repeated rounds, using an approximate matrix of the couplings between constraints that is calculated and inverted only once, before the first time step. This works because these couplings hardly change during a run. It can hold both bond lengths and bond angles fixed. (UNVERIFIED)"@en)
+AnnotationAssertion(obo:IAO_0000119 obo:MOLSIM_002353 "Eastman P. and Pande V.S. CCMA: A Robust, Parallelizable Constraint Method for Molecular Simulations. J. Chem. Theory Comput. 6:434-437, 2010, section Constant Constraint Matrix Approximation. doi:10.1021/ct900463w"@en)
+AnnotationAssertion(oboInOwl:hasExactSynonym obo:MOLSIM_002353 "constant constraint matrix approximation"@en)
+AnnotationAssertion(rdfs:label obo:MOLSIM_002353 "CCMA algorithm"@en)
+SubClassOf(obo:MOLSIM_002353 obo:MOLSIM_000049)
+
 # Object Property: obo:MOLSIM_002304 (continues from)
 
 Declaration(ObjectProperty(obo:MOLSIM_002304))
