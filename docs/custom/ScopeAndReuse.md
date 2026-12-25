@@ -1,6 +1,6 @@
 # Scope and reuse of other ontologies
 
-This page explains what MOLSIM covers, how we decide whether a new term belongs, and how MOLSIM reuses and links to other ontologies. The figures were measured on 2026-12-02 in the edit file, `src/ontology/molsim-edit.owl`. The next release carries them.
+This page explains what MOLSIM covers, how we decide whether a new term belongs, and how MOLSIM reuses and links to other ontologies. The figures were measured on 2026-12-24 in the edit file, `src/ontology/molsim-edit.owl`.
 
 ## 1. What MOLSIM covers
 
@@ -81,7 +81,7 @@ MOLSIM's hierarchy is organised by topic, so that simulation experts can browse 
 | **IAO** | 12 classes, such as `IAO:0000010 software` (class), `IAO:0000064 algorithm` (class) and `IAO:0000098 data format specification` (class), and the annotation properties for definitions and term editors | the top of MOLSIM's information branches; see section 5 |
 | **STATO** | 10 statistics classes, such as p-value, standard deviation, correlation coefficient and sample mean | placed under MOLSIM's statistical property branch. 8 MOLSIM duplicates were retired and point to the STATO terms |
 | **SO** | 29 classes: protein domains, protein secondary structure (helix types and coil) and modified nucleic-acid bases | MOLSIM's protein domain and secondary structure classes sit under SO classes. 4 MOLSIM helix classes were retired in favour of SO |
-| **UO** | 55 unit classes | the units for 103 MOLSIM quantity classes, across 15 kinds of unit. MOLSIM never defines its own units; see section 6 |
+| **UO** | 102 unit classes | the units for 144 MOLSIM quantity classes, across 18 kinds of unit. MOLSIM never defines its own units; see section 6 |
 | **RO** | 8 relations, such as has part, participates in, has input and has output | used instead of defining our own. 2 MOLSIM relations sit under them; see section 5 |
 | **OBI** | 4 relations: has specified input, has specified output and their 2 inverses | available for the planned inputs and outputs of a process, which are often information, such as a parameter set or a trajectory. They are not placed under RO's has input and has output, because RO keeps those for material things whose state the process changes |
 | **GO** | 1 class, nucleosome | placed under a MOLSIM parent |
@@ -93,13 +93,13 @@ MOLSIM's hierarchy is organised by topic, so that simulation experts can browse 
 
 Since 2026-08-12, MOLSIM aligns with [COB](https://obofoundry.org/COB/), the Core Ontology for Biology and Biomedicine. OBO Foundry [Principle 5](https://obofoundry.org/principles/fp-005-delineated-content.html) says that mid- and upper-level terms "should be considered for" COB. COB itself includes a few IAO classes, among them `IAO:0000030 information content entity` (class), `IAO:0000104 plan specification` (class) and `IAO:0000027 data entity` (class), which COB calls "data item". The other IAO classes that MOLSIM uses, such as software and algorithm, are not in COB. But in MOLSIM's copy of IAO, each of them leads up to information content entity.
 
-**58 MOLSIM classes sit directly under 10 IAO classes:**
+**59 MOLSIM classes sit directly under 10 IAO classes:**
 
 | IAO class | MOLSIM classes directly under it |
 | --- | --- |
 | `IAO:0000064 algorithm` (class) | 16, for example constraint algorithm, enhanced sampling algorithm and analysis algorithm |
 | `IAO:0000030 information content entity` (class) | 13, for example identifier, data source and molecular system specification |
-| `IAO:0000010 software` (class) | 9, for example simulation and modeling software, analysis tool and visualization tool |
+| `IAO:0000010 software` (class) | 10, for example simulation and modeling software, analysis tool and visualization tool |
 | `IAO:0000098 data format specification` (class) | 6, for example molecular data format and volumetric data format |
 | `IAO:0000595 software script` (class) | 5, for example utility script and workflow script |
 | `IAO:0000311 publication` (class) | 3: review article, book chapter and conference paper |
@@ -124,21 +124,21 @@ Since 2026-08-12, MOLSIM aligns with [COB](https://obofoundry.org/COB/), the Cor
 
 **In short:** a quantity such as a cutoff distance carries a unit from UO and a decimal value. So "1.2 nm" is recorded as a number with a unit, not as free text.
 
-For example, `MOLSIM:001187 non-bonded cutoff distance` (class) says that its unit is a length unit from UO, and that its value is a decimal number. Quantities such as times and energies follow the same pattern: 103 MOLSIM classes carry it, across 15 kinds of unit.
+For example, `MOLSIM:001187 non-bonded cutoff distance` (class) says that its unit is a length unit from UO, and that its value is a decimal number. Quantities such as times and energies follow the same pattern: 144 MOLSIM classes carry it, across 18 kinds of unit.
 
 These statements describe the class. They do not check data. OWL assumes that missing information may exist elsewhere, so it does not report a record that has no unit, or that has the wrong one. Checking records needs a separate validation language such as [SHACL](https://www.w3.org/TR/shacl/). MOLSIM does not provide SHACL rules yet. How to write a value with its unit in your own data is shown on [Writing data with MOLSIM terms](DataPatterns.md).
 
 ## 7. Only the chosen terms are copied in
 
-**In short:** we copy each reused term on its own, without the more general classes above it in its source ontology.
+**In short:** we copy only the terms we need, and leave out the upper-level classes of the source ontology.
 
-Where a source ontology would also bring in its upper-level parents, we copy the term without its parents. Each MOLSIM class that sits under a term from another ontology was placed there on purpose. This keeps unwanted upper-level classes out of MOLSIM, and keeps the hierarchy easy to browse for simulation experts.
+Most reused terms are copied on their own, without the more general classes above them. There are two exceptions. UO units and a group of SO classes, such as the modified DNA bases, come with their parents, because those parents say what kind of unit or molecule part they are. Each MOLSIM class that sits under a term from another ontology was placed there on purpose. This keeps unwanted upper-level classes out of MOLSIM, and keeps the hierarchy easy to browse for simulation experts.
 
 ## 8. Mappings instead of imports
 
 **In short:** when another vocabulary describes the same thing but models it differently, we record a link to it, called a mapping, and copy nothing in.
 
-The mappings are kept in the [SSSOM](https://mapping-commons.github.io/sssom/) format in [`src/ontology/mappings/`](https://github.com/CPCLab/molsim-ontology/tree/main/src/ontology/mappings). 97 mappings reach 15 other vocabularies, among them EDAM for file formats, KiSAO for algorithms such as steepest descent and Metropolis Monte Carlo, and COB. The release also publishes them as SKOS annotations on the MOLSIM terms, so a tool can follow them without reading a separate file.
+The mappings are kept in the [SSSOM](https://mapping-commons.github.io/sssom/) format in [`src/ontology/mappings/`](https://github.com/CPCLab/molsim-ontology/tree/main/src/ontology/mappings). 100 mappings reach 15 other vocabularies, among them EDAM for file formats, KiSAO for algorithms such as steepest descent and Metropolis Monte Carlo, and COB. The release also publishes them as SKOS annotations on the MOLSIM terms, so a tool can follow them without reading a separate file.
 
 A mapping is the right choice in three cases:
 

@@ -6,7 +6,7 @@ This page shows how to describe simulation data with MOLSIM terms, written as RD
 
 **In short:** a number with a unit is written as a node of its own. The node says which MOLSIM class it belongs to, holds one number and one unit from the Unit Ontology (UO), and says what it describes.
 
-This applies to every MOLSIM class that carries a unit rule and a value rule: 100 classes, measured 2026-11-16.
+This applies to every MOLSIM class that carries a unit rule and a value rule: 150 classes, measured 2026-12-24.
 
 ### Example
 
@@ -44,8 +44,7 @@ ex:Cutoff_Setting_1 rdf:type obo:MOLSIM_001187 ;  # non-bonded cutoff distance
 
 ### What this pattern does not cover yet
 
-- **Energy per mole**, such as kJ/mol and kcal/mol. UO accepted these units in November 2026, but they are not in a UO release yet. Until they are, the classes that need them have no unit rule.
-- **Volumes on the scale of a simulation box.** UO accepted the cubic nanometre in November 2026, but it is not in a UO release yet. UO has no cubic ångström, so a volume given in Å³ has to be converted to nm³.
+- **Volumes in cubic ångström.** UO has no cubic ångström, so a volume given in Å³ has to be converted to nm³.
 - **Lists of numbers**, such as the three lengths of a box. MOLSIM records these as data properties holding a text.
 
 ## 2. A statistic over a run
@@ -129,11 +128,11 @@ The cost: the OBO format cannot hold data properties, so they appear only in MOL
 
 ### Data properties that could become classes
 
-If MOLSIM later follows the usual OBO practice, these 68 data properties are the candidates, listed on 2026-11-26. Each would be retired and replaced by a class. A count or a position would be written as in section 1, with `UO:0000189 count unit` where a unit is needed. A yes/no fact would become a class for each answer. The 29 data properties that hold text and the one that holds a date would stay, because OBO ontologies seldom record names, file paths or messages at all. The groups in the second column are data properties too.
+If MOLSIM later follows the usual OBO practice, these 73 data properties are the candidates, listed on 2026-12-24. Each would be retired and replaced by a class. A count or a position would be written as in section 1, with `UO:0000189 count unit` where a unit is needed. A yes/no fact would become a class for each answer. The 34 data properties that hold text and the one that holds a date would stay, because OBO ontologies seldom record names, file paths or messages at all. The groups in the second column are data properties too.
 
 **MOLSIM changes them one at a time, when a record needs it.** A data property holds only the bare value. When a record needs to say more about a value, such as which file it was read from, or that it is the mean over several replicas, MOLSIM turns that one data property into a class, written as in section 1, and as in section 2 for a statistic. Until then, the data property stays.
 
-#### Counts: 48
+#### Counts: 52
 
 | Data property | Group |
 |---|---|
@@ -157,6 +156,10 @@ If MOLSIM later follows the usual OBO practice, these 68 data properties are the
 | `MOLSIM:002224 number of nucleosomes` | `MOLSIM:001121 has composition count` |
 | `MOLSIM:002225 number of nucleotides per DNA strand` | `MOLSIM:001121 has composition count` |
 | `MOLSIM:002316 number of solute residues` | `MOLSIM:001121 has composition count` |
+| `MOLSIM:002345 number of molecules` | `MOLSIM:001121 has composition count` |
+| `MOLSIM:002346 number of molecule types` | `MOLSIM:001121 has composition count` |
+| `MOLSIM:010045 number of QM atoms` | `MOLSIM:001121 has composition count` |
+| `MOLSIM:010049 number of QM/MM boundary atoms` | `MOLSIM:001121 has composition count` |
 | `MOLSIM:001132 number of total bonds with hydrogens` | `MOLSIM:001131 has topological count` |
 | `MOLSIM:001133 number of total bonds without hydrogens` | `MOLSIM:001131 has topological count` |
 | `MOLSIM:001134 number of total angles with hydrogens` | `MOLSIM:001131 has topological count` |
@@ -193,7 +196,7 @@ If MOLSIM later follows the usual OBO practice, these 68 data properties are the
 | `MOLSIM:001125 last solute residue number` | `MOLSIM:002284 has topology index` |
 | `MOLSIM:002121 first solvent molecule index` | `MOLSIM:002284 has topology index` |
 
-#### Yes/no facts: 18
+#### Yes/no facts: 19
 
 | Data property | Group |
 |---|---|
@@ -208,6 +211,7 @@ If MOLSIM later follows the usual OBO practice, these 68 data properties are the
 | `MOLSIM:002244 contains linker histone` | `MOLSIM:001156 has state descriptor` |
 | `MOLSIM:002245 histone tails present` | `MOLSIM:001156 has state descriptor` |
 | `MOLSIM:002261 has symmetric leaflet composition` | `MOLSIM:001156 has state descriptor` |
+| `MOLSIM:010047 reactive simulation flag` | `MOLSIM:001156 has state descriptor` |
 | `MOLSIM:002183 is degraded extraction mode` | `MOLSIM:002149 has diagnostic record` |
 | `MOLSIM:002200 HMR inferred from timestep flag` | `MOLSIM:002149 has diagnostic record` |
 | `MOLSIM:002130 coordinate wrapping flag` | `MOLSIM:002288 has file content flag` |
@@ -246,7 +250,9 @@ ex:Multiplicity_A rdf:type obo:MOLSIM_010042 ;    # spin multiplicity
 2. **The object property names the kind of choice**, for example:
    - `MOLSIM:010051 has wavefunction model` (object property) for the wavefunction model;
    - `MOLSIM:002258 has water model` (object property) for the water model;
-   - `MOLSIM:002303 has force field` (object property) for a force field.
+   - `MOLSIM:002303 has force field` (object property) for a force field;
+   - `MOLSIM:002311 uses method` (object property) for a computational method;
+   - `MOLSIM:002354 uses algorithm` (object property) for an algorithm, such as a thermostat or a constraint algorithm. A run can use several.
 3. **A yes/no field becomes the class of its answer.** For the spin-polarization field:
 
    | Field in the source data | Type of the node |

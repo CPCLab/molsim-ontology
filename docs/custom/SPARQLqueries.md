@@ -46,9 +46,15 @@ WHERE {
   } 
   UNION 
   {
-    ?entity a rdf:Property ;
+    ?entity a owl:ObjectProperty ;
             rdfs:comment ?comment .
-    BIND("Property" AS ?type)
+    BIND("Object Property" AS ?type)
+  }
+  UNION
+  {
+    ?entity a owl:DatatypeProperty ;
+            rdfs:comment ?comment .
+    BIND("Data Property" AS ?type)
   }
 
   FILTER (lang(?comment) = "")
@@ -97,7 +103,8 @@ WHERE {
 }
 ORDER BY ?class ?property
 ```
-3. Get classes or properties without language tag accompanying `definition` (`obo:IAO_0000115`) property
+
+4. Get classes or properties without language tag accompanying `definition` (`obo:IAO_0000115`) property
 
 ```
 PREFIX rdf: <http://www.w3.org/1999/02/22-rdf-syntax-ns#>
@@ -114,9 +121,15 @@ WHERE {
   } 
   UNION 
   {
-    ?entity a rdf:Property ;
+    ?entity a owl:ObjectProperty ;
             obo:IAO_0000115 ?definition .
-    BIND("Property" AS ?type)
+    BIND("Object Property" AS ?type)
+  }
+  UNION
+  {
+    ?entity a owl:DatatypeProperty ;
+            obo:IAO_0000115 ?definition .
+    BIND("Data Property" AS ?type)
   }
 
   FILTER (lang(?definition) = "")
