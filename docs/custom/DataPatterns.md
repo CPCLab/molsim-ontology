@@ -44,8 +44,7 @@ ex:Cutoff_Setting_1 rdf:type obo:MOLSIM_001187 ;  # non-bonded cutoff distance
 
 ### What this pattern does not cover yet
 
-- **Energy per mole**, such as kJ/mol and kcal/mol. UO accepted these units in November 2026, but they are not in a UO release yet. Until they are, the classes that need them have no unit rule.
-- **Volumes on the scale of a simulation box.** UO accepted the cubic nanometre in November 2026, but it is not in a UO release yet. UO has no cubic ångström, so a volume given in Å³ has to be converted to nm³.
+- **Volumes in cubic ångström.** UO has no cubic ångström, so a volume given in Å³ has to be converted to nm³.
 - **Lists of numbers**, such as the three lengths of a box. MOLSIM records these as data properties holding a text.
 
 ## 2. A statistic over a run
