@@ -81,7 +81,7 @@ MOLSIM's hierarchy is organised by topic, so that simulation experts can browse 
 | **IAO** | 12 classes, such as `IAO:0000010 software` (class), `IAO:0000064 algorithm` (class) and `IAO:0000098 data format specification` (class), and the annotation properties for definitions and term editors | the top of MOLSIM's information branches; see section 5 |
 | **STATO** | 10 statistics classes, such as p-value, standard deviation, correlation coefficient and sample mean | placed under MOLSIM's statistical property branch. 8 MOLSIM duplicates were retired and point to the STATO terms |
 | **SO** | 29 classes: protein domains, protein secondary structure (helix types and coil) and modified nucleic-acid bases | MOLSIM's protein domain and secondary structure classes sit under SO classes. 4 MOLSIM helix classes were retired in favour of SO |
-| **UO** | 55 unit classes | the units for 103 MOLSIM quantity classes, across 15 kinds of unit. MOLSIM never defines its own units; see section 6 |
+| **UO** | 102 unit classes | the units for 144 MOLSIM quantity classes, across 18 kinds of unit. MOLSIM never defines its own units; see section 6 |
 | **RO** | 8 relations, such as has part, participates in, has input and has output | used instead of defining our own. 2 MOLSIM relations sit under them; see section 5 |
 | **OBI** | 4 relations: has specified input, has specified output and their 2 inverses | available for the planned inputs and outputs of a process, which are often information, such as a parameter set or a trajectory. They are not placed under RO's has input and has output, because RO keeps those for material things whose state the process changes |
 | **GO** | 1 class, nucleosome | placed under a MOLSIM parent |
@@ -124,7 +124,7 @@ Since 2026-08-12, MOLSIM aligns with [COB](https://obofoundry.org/COB/), the Cor
 
 **In short:** a quantity such as a cutoff distance carries a unit from UO and a decimal value. So "1.2 nm" is recorded as a number with a unit, not as free text.
 
-For example, `MOLSIM:001187 non-bonded cutoff distance` (class) says that its unit is a length unit from UO, and that its value is a decimal number. Quantities such as times and energies follow the same pattern: 103 MOLSIM classes carry it, across 15 kinds of unit.
+For example, `MOLSIM:001187 non-bonded cutoff distance` (class) says that its unit is a length unit from UO, and that its value is a decimal number. Quantities such as times and energies follow the same pattern: 144 MOLSIM classes carry it, across 18 kinds of unit.
 
 These statements describe the class. They do not check data. OWL assumes that missing information may exist elsewhere, so it does not report a record that has no unit, or that has the wrong one. Checking records needs a separate validation language such as [SHACL](https://www.w3.org/TR/shacl/). MOLSIM does not provide SHACL rules yet. How to write a value with its unit in your own data is shown on [Writing data with MOLSIM terms](DataPatterns.md).
 
