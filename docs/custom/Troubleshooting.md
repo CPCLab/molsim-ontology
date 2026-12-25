@@ -19,15 +19,15 @@ This issue typically occurs when there is a problem with **imported ontologies**
 ### Recommended Fix
 
 1. Identify the ontology import suspected to cause the issue.  
-2. Remove or comment it (in this case, ncit) out from the following files:
+2. Remove it, or comment it out, in the following files:
 
    - `molsim-odk.yaml`
    - `molsim-edit.owl`
-   - `catalog-v0001.xml`
+   - `catalog-v001.xml`
    - `molsim.Makefile`
 
 3. Rebuild the ontology using the usual ODK commands (`sh run.sh update_repo` or the corresponding step in your workflow).
 
 ### Reference Example
 
-You can look at **commit [`1232391bdcb6b41964ce71d7cd73335dfe4ef096`](https://github.com/CPCLab/molsim-ontology/commit/1232391bdcb6b41964ce71d7cd73335dfe4ef096)** opn the files mentioned above for an example of how these changes were made.
+You can look at **commit [`1232391bdcb6b41964ce71d7cd73335dfe4ef096`](https://github.com/CPCLab/molsim-ontology/commit/1232391bdcb6b41964ce71d7cd73335dfe4ef096)** on the files mentioned above for an example of how these changes were made.
