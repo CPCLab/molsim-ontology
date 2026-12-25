@@ -2,8 +2,6 @@
 
 This tutorial explains how to import specific terms from external ontologies into the MOLSIM ontology using the Ontology Development Kit (ODK). MOLSIM uses custom imports to fetch relevant terms along with their superclasses.
 
-Ontology Diagram
-
 ## Example: Importing Terms from Unit Ontology (UO)
 
 For example, we extract the following terms from the unit ontology (UO):
@@ -129,20 +127,20 @@ UO:0000094 # meter per second
 Add the following rule to the `molsim.Makefile` to specify how the import should be generated:
 
 ```makefile
-$(IMPORTDIR)/uo_import.owl: $(MIRRORDIR)/uo.owl
-    $(ROBOT) extract --input $< \
-        --method MIREOT \
-        --lower-terms $(IMPORTDIR)/uo_terms.txt \
-        --output $@
+$(IMPORTDIR)/uo_import.owl: $(MIRRORDIR)/uo.owl $(IMPORTDIR)/uo_terms.txt
+	$(ROBOT) extract --input $< \
+		--method MIREOT \
+		--lower-terms $(IMPORTDIR)/uo_terms.txt \
+		--output $@
 ```
 
 This rule tells ROBOT to use the MIREOT method to extract terms from the mirrored UO ontology based on the terms listed in `uo_terms.txt`. For details:
 
 This line is a Makefile rule that defines how to create the file `$(IMPORTDIR)/uo_import.owl` from the file `$(MIRRORDIR)/uo.owl`. The rule has two parts:
 
-1. The dependency declaration: `$(IMPORTDIR)/uo_import.owl: $(MIRRORDIR)/uo.owl`
-   - This states that the target file `$(IMPORTDIR)/uo_import.owl` depends on the prerequisite file `$(MIRRORDIR)/uo.owl`
-   - If the prerequisite file is newer than the target, or if the target doesn't exist, the commands will be executed
+1. The dependency declaration: `$(IMPORTDIR)/uo_import.owl: $(MIRRORDIR)/uo.owl $(IMPORTDIR)/uo_terms.txt`
+   - This states that the target file `$(IMPORTDIR)/uo_import.owl` depends on two prerequisite files: the mirror `$(MIRRORDIR)/uo.owl` and the list of terms `$(IMPORTDIR)/uo_terms.txt`
+   - If one of the prerequisite files is newer than the target, or if the target doesn't exist, the commands will be executed
 
 2. The command: `$(ROBOT) extract --input $< --method MIREOT --lower-terms $(IMPORTDIR)/uo_terms.txt --output $@`
    - This command uses the ROBOT tool to extract a subset of an ontology
@@ -166,7 +164,7 @@ This will create a file `/src/ontology/imports/uo_import.owl`, which includes a 
 
 ### 5. Update molsim-edit.owl
 
-Assuming you have your MOLSIM ontology file already converted to the OFN format and placed as `src/ontology/moslim-edit.owl`, open it and get into the following linfe for MOLSIM ontology declaration:
+Assuming you have your MOLSIM ontology file already converted to the OFN format and placed as `src/ontology/molsim-edit.owl`, open it and get into the following line for MOLSIM ontology declaration:
 
 ```
 Ontology(<http://purl.obolibrary.org/obo/molsim.owl>

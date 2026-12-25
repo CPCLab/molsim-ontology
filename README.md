@@ -24,7 +24,7 @@
 | | |
 | --- | --- |
 | **Prefix** | `MOLSIM`, namespace `http://purl.obolibrary.org/obo/MOLSIM_` |
-| **Live terms** | 2,266 on 2026-12-02: 2,061 classes, 111 data properties, 24 object properties, 69 named individuals, 1 annotation property |
+| **Live terms** | 2,288 on 2026-12-24: 2,077 classes, 116 data properties, 25 object properties, 69 named individuals, 1 annotation property |
 | **Source file** | [`src/ontology/molsim-edit.owl`](src/ontology/molsim-edit.owl), built with ODK and ROBOT |
 | **Browse** | [BioPortal](https://bioportal.bioontology.org/ontologies/MOLSIM) · [all terms on one page](https://cpclab.github.io/molsim-ontology/pylode.html) |
 
@@ -79,17 +79,17 @@ A complete record states what was **configured**, what was **computed**, where t
 ```mermaid
 flowchart TB
     accTitle: Ontologies that MOLSIM reuses or maps to
-    accDescr: MOLSIM's software, algorithm and data format branches sit under classes from IAO, which lead up to COB, the agreed top level. MOLSIM reuses classes from STATO, SO and GO, units from UO, and relations from RO and OBI. It links to 15 other vocabularies, such as EDAM, through mappings only.
+    accDescr: MOLSIM's software, algorithm and data format branches sit under classes from IAO, which lead up to COB, the agreed top level. MOLSIM reuses classes from STATO, SO and GO, units from UO, and relations from RO and OBI. It links to 15 other vocabularies, such as EDAM, through mappings.
     cob["COB<br/>agreed top level"] --> iao["IAO<br/>software, algorithms<br/>data formats"] --> m(("MOLSIM"))
     m --- stato["STATO<br/>10 statistics"]
     m --- so["SO<br/>29 structure classes"]
     m --- go["GO<br/>1 class"]
     m --- uo["UO<br/>102 unit classes"]
     m --- rel["RO and OBI<br/>relations"]
-    m -.-|mappings only| maps["15 other vocabularies<br/>such as EDAM"]
+    m -.-|mappings| maps["15 other vocabularies<br/>such as EDAM"]
 ```
 
-MOLSIM reuses a term from another OBO ontology when that adds no extra layers above its own terms, and copies only the terms it needs, without their parents. Everything else is linked by mappings. Details: [Scope and reuse](https://cpclab.github.io/molsim-ontology/custom/ScopeAndReuse/).
+MOLSIM reuses a term from another OBO ontology when that adds no extra layers above its own terms, and copies only the terms it needs. UO units and some SO classes come with their parents; other terms are copied without them. Everything else is linked by mappings. Details: [Scope and reuse](https://cpclab.github.io/molsim-ontology/custom/ScopeAndReuse/).
 
 ## Files and documentation
 
