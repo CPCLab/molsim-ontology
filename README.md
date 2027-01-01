@@ -24,7 +24,7 @@
 | | |
 | --- | --- |
 | **Prefix** | `MOLSIM`, namespace `http://purl.obolibrary.org/obo/MOLSIM_` |
-| **Live terms** | 2,288 on 2026-12-24: 2,077 classes, 116 data properties, 25 object properties, 69 named individuals, 1 annotation property |
+| **Live terms** | 2,339 on 2027-01-01: 2,125 classes, 118 data properties, 26 object properties, 69 named individuals, 1 annotation property |
 | **Source file** | [`src/ontology/molsim-edit.owl`](src/ontology/molsim-edit.owl), built with ODK and ROBOT |
 | **Browse** | [BioPortal](https://bioportal.bioontology.org/ontologies/MOLSIM) · [all terms on one page](https://cpclab.github.io/molsim-ontology/pylode.html) |
 
@@ -32,11 +32,11 @@
 %%{init: {"xyChart": {"width": 700, "height": 170, "chartOrientation": "horizontal"}, "themeVariables": {"xyChart": {"plotColorPalette": "#3b6ea5"}}}}%%
 xychart-beta
     accTitle: Review state of the live terms
-    accDescr: Of the 2,288 live terms on 2026-12-25, 1,207 had been checked by a reviewer and 1,081 had not been checked yet.
-    title "Live terms by review state, 2026-12-25"
-    x-axis ["Checked by a reviewer: 1,207", "Not checked yet: 1,081"]
+    accDescr: Of the 2,339 live terms on 2027-01-01, 1,207 had been checked by a reviewer and 1,132 had not been checked yet.
+    title "Live terms by review state, 2027-01-01"
+    x-axis ["Checked by a reviewer: 1,207", "Not checked yet: 1,132"]
     y-axis "Live terms" 0 --> 1300
-    bar [1207, 1081]
+    bar [1207, 1132]
 ```
 
 **Expert review is the main work now.** Definitions that end with `(UNVERIFIED)` were drafted with AI assistance and have not been checked yet, so please read them as drafts. A checked term names its reviewer by ORCID.
