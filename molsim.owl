@@ -15,7 +15,7 @@
      xmlns:protege="http://protege.stanford.edu/plugins/owl/protege#"
      xmlns:oboInOwl="http://www.geneontology.org/formats/oboInOwl#">
     <owl:Ontology rdf:about="http://purl.obolibrary.org/obo/molsim.owl">
-        <owl:versionIRI rdf:resource="http://purl.obolibrary.org/obo/molsim/releases/2026-12-25/molsim.owl"/>
+        <owl:versionIRI rdf:resource="http://purl.obolibrary.org/obo/molsim/releases/2027-01-01/molsim.owl"/>
         <protege:defaultLanguage>en</protege:defaultLanguage>
         <dcterms:contributor rdf:resource="https://orcid.org/0000-0002-0476-9699"/>
         <dcterms:contributor rdf:resource="https://orcid.org/0000-0002-2294-5393"/>
@@ -36,7 +36,7 @@
         <rdfs:comment xml:lang="en">AI assistance disclosure: AI assistance via Google Gemini and Anthropic Claude was used to draft the term definitions, and humans curated every draft. A term with an IAO:0000117 (term editor) annotation has been checked by the person whose ORCID it gives; a definition ending in (UNVERIFIED) has not, and is a draft. Retired (owl:deprecated) terms are exempt.</rdfs:comment>
         <rdfs:comment xml:lang="en">Release-format note: molsim.owl and molsim.json, with their -base and -full variants, are the complete releases. molsim.obo leaves out the data properties and named individuals, which the conversion to OBO format drops.</rdfs:comment>
         <rdfs:comment xml:lang="en">Scope note: a term belongs in MOLSIM if a complete record of a simulation dataset would state it, such as what was configured, what was computed, where the inputs came from and what it ran on. Terms from a neighbouring field, such as quantum chemistry, go at most two levels below where that field enters MOLSIM (for terms added since 2026-07-29). MOLSIM links to EMMO-based materials ontologies through mappings. Details: README.</rdfs:comment>
-        <owl:versionInfo>2026-12-25</owl:versionInfo>
+        <owl:versionInfo>2027-01-01</owl:versionInfo>
         <foaf:homepage xml:lang="en">https://github.com/CPCLab/molsim-ontology</foaf:homepage>
     </owl:Ontology>
     
@@ -888,6 +888,19 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <obo:IAO_0000115 xml:lang="en">A relation that links a simulation run to a computational method it applies, such as QM/MM, replica exchange or self-guided Langevin dynamics. A run often applies several methods at once, so the relation can hold more than once. (UNVERIFIED)</obo:IAO_0000115>
         <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 172, p. 516, and p. 575, sections 11.1.6 General QM/MM &amp;qmmm Namelist Variables, 26.1 Self-Guided Langevin dynamics, and 27.4 Replica Exchange Molecular Dynamics (REMD).</obo:IAO_0000119>
         <rdfs:label xml:lang="en">uses method</rdfs:label>
+    </owl:ObjectProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002354 -->
+
+    <owl:ObjectProperty rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002354">
+        <rdfs:subPropertyOf rdf:resource="http://www.w3.org/2002/07/owl#topObjectProperty"/>
+        <rdfs:domain rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000000"/>
+        <rdfs:range rdf:resource="http://purl.obolibrary.org/obo/IAO_0000064"/>
+        <obo:IAO_0000115 xml:lang="en">A relation that links a simulation run to an algorithm that carries out part of its calculation, such as a thermostat, a constraint algorithm or a plain cutoff. A run uses several algorithms at once, so the relation can hold more than once. A broader approach, such as replica exchange, is recorded as a method instead. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 335, section 3.12.4 Energy conservation.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">uses algorithm</rdfs:label>
     </owl:ObjectProperty>
     
 
@@ -2769,6 +2782,30 @@ Some currently missing phenomena that should be considered &quot;about&quot; are
         <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
         <obo:IAO_0000115 xml:lang="en">A relation that associates a molecular system with the number of its residues that are neither solvent nor ions, such as protein, nucleic acid and ligand residues. Structural metal ions are counted as ions. (UNVERIFIED)</obo:IAO_0000115>
         <rdfs:label xml:lang="en">number of solute residues</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002345 -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002345">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001121"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <obo:IAO_0000115 xml:lang="en">A relation that gives how many molecules a molecular system contains, counting every copy of every kind, including water and ions. A molecule here is a group of atoms joined by bonds, and a single ion also counts as one. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 117, entry on the [ molecules ] section of a topology.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">number of molecules</rdfs:label>
+    </owl:DatatypeProperty>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002346 -->
+
+    <owl:DatatypeProperty rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002346">
+        <rdfs:subPropertyOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001121"/>
+        <rdfs:range rdf:resource="http://www.w3.org/2001/XMLSchema#integer"/>
+        <obo:IAO_0000115 xml:lang="en">A relation that gives how many different kinds of molecule a molecular system contains, whatever the number of copies of each. A box with one protein, water, sodium ions and chloride ions has a value of four. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 117, entry on the [ molecules ] section of a topology.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">number of molecule types</rdfs:label>
     </owl:DatatypeProperty>
     
 
@@ -29837,8 +29874,8 @@ Request that IAO either clarify these or change definitions not to use them</rdf
 
     <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002319">
         <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001179"/>
-        <obo:IAO_0000115 xml:lang="en">A pressure control parameter giving how the barostat may change the shape of the simulation box: by the same factor in all directions, separately in the plane of an interface and across it, or separately in every direction. It is set as ntp in AMBER and as pcoupltype in GROMACS, apart from the choice of barostat algorithm. (UNVERIFIED)</obo:IAO_0000115>
-        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 438, section 23.6.8 Pressure regulation, entry ntp.</obo:IAO_0000119>
+        <obo:IAO_0000115 xml:lang="en">A pressure control parameter giving how the barostat may change the simulation box: by the same factor in all directions, separately in the plane of an interface and across it, separately in every direction, or so that the surface tension of an interface reaches a chosen value. It is chosen separately from the barostat algorithm. GROMACS sets it with pcoupltype, and AMBER with ntp, together with csurften for the surface tension. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 57, section 3.7 Molecular dynamics parameters (.mdp options), entry pcoupltype, and Amber 2026 Reference Manual, pp. 438-439, section 23.6.8 Pressure regulation, entries ntp and csurften.</obo:IAO_0000119>
         <oboInOwl:hasExactSynonym xml:lang="en">pressure coupling type</oboInOwl:hasExactSynonym>
         <rdfs:label xml:lang="en">pressure scaling type</rdfs:label>
     </owl:Class>
@@ -29878,6 +29915,828 @@ Request that IAO either clarify these or change definitions not to use them</rdf
         <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 438, section 23.6.8 Pressure regulation, entry ntp.</obo:IAO_0000119>
         <oboInOwl:hasRelatedSynonym xml:lang="en">anisotropic position scaling barostat</oboInOwl:hasRelatedSynonym>
         <rdfs:label xml:lang="en">anisotropic pressure scaling</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002323 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002323">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001191"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000039"/>
+                <owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/UO_0000001"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000004"/>
+                <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">An electrostatic parameter giving the distance beyond which electrostatic interactions are no longer calculated pair by pair. With a method such as particle mesh Ewald, a separate calculation supplies the part beyond this distance; with a plain cutoff, that part is left out. Some programs let it differ from the van der Waals cutoff. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 51, section 3.7 Molecular dynamics parameters (.mdp options), entry rcoulomb, and Amber 2026 Reference Manual, p. 499, entry es_cutoff.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>es_cutoff</obo:MOLSIM_002254>
+        <obo:MOLSIM_002254>rcoulomb</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">electrostatic cutoff distance</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002323"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>es_cutoff</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000217"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002323"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>rcoulomb</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002324 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002324">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001173"/>
+        <obo:IAO_0000115 xml:lang="en">A temperature control parameter giving how many time steps pass between two adjustments of the velocities by the thermostat. A longer interval saves computing time, because the kinetic energy is needed less often. It has to stay short compared with the time constant of the coupling. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 56, section 3.7 Molecular dynamics parameters (.mdp options), entry nsttcouple.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>nsttcouple</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">temperature coupling interval</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002324"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>nsttcouple</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002325 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002325">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002108"/>
+        <obo:IAO_0000115 xml:lang="en">An output control parameter giving how many time steps pass between two moments at which the velocities of the atoms are written to a file. A value of 0 usually means that they are not written. Velocities are needed, for example, to calculate a velocity autocorrelation function. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 48, section 3.7 Molecular dynamics parameters (.mdp options), entry nstvout, and Amber 2026 Reference Manual, p. 432, section 23.6.3 Nature and format of the output, entry ntwv.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>nstvout</obo:MOLSIM_002254>
+        <obo:MOLSIM_002254>ntwv</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">velocity output interval</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002325"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>nstvout</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002325"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>ntwv</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000217"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002326 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002326">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002108"/>
+        <obo:IAO_0000115 xml:lang="en">An output control parameter giving how many time steps pass between two moments at which the forces on the atoms are written to a file. A value of 0 usually means that they are not written. Stored forces are needed, for example, to fit a coarse-grained model by force matching. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 48, section 3.7 Molecular dynamics parameters (.mdp options), entry nstfout, and Amber 2026 Reference Manual, p. 432, section 23.6.3 Nature and format of the output, entry ntwf.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>nstfout</obo:MOLSIM_002254>
+        <obo:MOLSIM_002254>ntwf</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">force output interval</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002326"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>nstfout</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002326"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>ntwf</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000217"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002327 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002327">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001294"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000039"/>
+                <owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/UO_1000415"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000004"/>
+                <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">An energy that a system has because its atoms are moving. For each atom it is half the mass multiplied by the square of the speed, and the values of all atoms are added. The temperature of a simulation is calculated from it. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 381, section 5.4.3 Molecular Dynamics, entry Kinetic energy and temperature, and Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 6, section 1.3 Model systems and interaction potentials. doi:10.1093/oso/9780198803195.001.0001</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">kinetic energy</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002328 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002328">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001293"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000039"/>
+                <owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/UO_1000415"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000004"/>
+                <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">A thermodynamic property found by adding to the total energy of a system its pressure multiplied by its volume. At constant pressure, a change in it is the heat that the system takes up or gives off. In a simulation at constant pressure, its fluctuations give the heat capacity. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 54, section 2.2 Common statistical ensembles. doi:10.1093/oso/9780198803195.001.0001, and IUPAC Compendium of Chemical Terminology (Gold Book) 2.3.3, 2014, PDF page 562, entry enthalpy.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">enthalpy</rdfs:label>
+        <skos:exactMatch rdf:resource="http://biomodels.net/SBO/SBO_0000572"/>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002329 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002329">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001293"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000039"/>
+                <owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/UO_0000109"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">A thermodynamic property giving the pressure of a system for each pair of directions in space, as a table of three rows and three columns. The average of the three values on its diagonal is the ordinary pressure. It is needed when the pressure differs between directions, as in a membrane, and for calculating surface tension and viscosity. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 381, section 5.4.3 Molecular Dynamics, entry Pressure and virial, and Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, p. 459, section 13.6 Various MD Ensembles. doi:10.1007/978-1-4419-6351-2</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">pressure tensor</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002330 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002330">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001202"/>
+        <obo:IAO_0000115 xml:lang="en">A constraint parameter giving the highest power that the LINCS algorithm keeps in the matrix series with which it solves the constraints approximately. A higher order holds the bond lengths more exactly and takes more computing time. An order of 4 is enough for most simulations. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 60, section 3.7 Molecular dynamics parameters (.mdp options), entry lincs-order, and p. 400, section 5.4.5 Constraint algorithms.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>lincs-order</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">LINCS order</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002330"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>lincs-order</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002331 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002331">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001202"/>
+        <obo:IAO_0000115 xml:lang="en">A constraint parameter giving how many times the LINCS algorithm repeats its last correction, which shortens bonds that became too long by turning during the time step. One pass is enough for most simulations. More passes help when the total energy has to be conserved very exactly. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 60, section 3.7 Molecular dynamics parameters (.mdp options), entry lincs-iter, and p. 399, section 5.4.5 Constraint algorithms.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>lincs-iter</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">number of LINCS iterations</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002331"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>lincs-iter</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002332 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002332">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001173"/>
+        <obo:IAO_0000115 xml:lang="en">A temperature control parameter giving how many thermostats are linked in a Nosé-Hoover chain, where each thermostat after the first controls the one before it. A value of 1 is the simple Nosé-Hoover thermostat without a chain. More thermostats help small or stiff systems reach the correct distribution of energies. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, pp. 136-138, section 3.8.2 Deterministic methods. doi:10.1093/oso/9780198803195.001.0001, and GROMACS Documentation, Release 2026.3, p. 56, section 3.7 Molecular dynamics parameters (.mdp options), entry nh-chain-length.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>nh-chain-length</obo:MOLSIM_002254>
+        <oboInOwl:hasExactSynonym xml:lang="en">Nose-Hoover chain length</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">Nosé-Hoover chain length</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002332"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>nh-chain-length</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002333 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002333">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001164"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000039"/>
+                <owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/UO_0000001"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000004"/>
+                <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">A simulation parameter giving the size of the first step of an energy minimization, as a distance. The program then adapts the step: it becomes longer after a step that lowers the energy, and shorter after one that raises it. In the steepest descent method of GROMACS, it is the farthest that any atom may move in that step. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 47, entry emstep, and p. 402, section 5.4.9 Energy Minimization, and Amber 2026 Reference Manual, p. 434, section 23.6.5 Energy minimization, entry dx0.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>dx0</obo:MOLSIM_002254>
+        <obo:MOLSIM_002254>emstep</obo:MOLSIM_002254>
+        <oboInOwl:hasExactSynonym xml:lang="en">minimization step size</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">initial minimization step size</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002333"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>dx0</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000217"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002333"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>emstep</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002334 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002334">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000384"/>
+        <obo:IAO_0000115 xml:lang="en">A force calculation algorithm that computes a non-bonded interaction only for atoms closer together than a cutoff distance, and sets it to zero for all others. It is simple and fast. Electrostatic interactions become weaker only slowly with distance, so for them it is rarely a good choice. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 40, section 1.6.3 Potential truncation. doi:10.1093/oso/9780198803195.001.0001, and GROMACS Documentation, Release 2026.3, p. 50 and p. 52, section 3.7 Molecular dynamics parameters (.mdp options), entries coulombtype and vdwtype, option Cut-off.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>coulombtype=Cut-off</obo:MOLSIM_002254>
+        <obo:MOLSIM_002254>vdwtype=Cut-off</obo:MOLSIM_002254>
+        <oboInOwl:hasExactSynonym xml:lang="en">plain cut-off</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">plain cutoff</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002334"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>coulombtype=Cut-off</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002334"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>vdwtype=Cut-off</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002335 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002335">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000384"/>
+        <obo:IAO_0000115 xml:lang="en">A force calculation algorithm that changes a non-bonded interaction so that its energy, and in some forms also its force, is zero at the cutoff distance. Without it, the energy jumps each time a pair of atoms crosses the cutoff, so the total energy does not stay constant. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 417, section 5.5.1 Non-bonded interactions, entry Modified non-bonded interactions, and p. 52, entry vdw-modifier.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>coulomb-modifier</obo:MOLSIM_002254>
+        <obo:MOLSIM_002254>vdw-modifier</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">non-bonded interaction modifier</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002335"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>coulomb-modifier</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002335"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>vdw-modifier</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002336 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002336">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002335"/>
+        <obo:IAO_0000115 xml:lang="en">A non-bonded interaction modifier that moves the whole potential up or down by the value it has at the cutoff distance, which makes it zero there. The forces stay the same, so the motion of the atoms does not change. The force itself still stops suddenly at the cutoff. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 188, section 5.2.3 Shifted and shifted-force potentials. doi:10.1093/oso/9780198803195.001.0001, and GROMACS Documentation, Release 2026.3, p. 51 and p. 52, entries coulomb-modifier and vdw-modifier, option Potential-shift.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>coulomb-modifier=Potential-shift</obo:MOLSIM_002254>
+        <obo:MOLSIM_002254>vdw-modifier=Potential-shift</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">potential shift</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002336"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>coulomb-modifier=Potential-shift</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002336"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>vdw-modifier=Potential-shift</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002337 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002337">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002335"/>
+        <obo:IAO_0000115 xml:lang="en">A non-bonded interaction modifier that multiplies the potential by a factor that falls smoothly from 1 at the switching distance to 0 at the cutoff distance. At shorter distances nothing changes. The force becomes larger in the switching range, because the potential has to reach zero over a short distance. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, pp. 307-308, section 10.3.4 Potential Switch. doi:10.1007/978-1-4419-6351-2, and GROMACS Documentation, Release 2026.3, p. 53, entry vdw-modifier, option Potential-switch.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>vdw-modifier=Potential-switch</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">potential switch</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002337"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>vdw-modifier=Potential-switch</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002338 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002338">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002335"/>
+        <obo:IAO_0000115 xml:lang="en">A non-bonded interaction modifier that changes the force instead of the potential, and brings it smoothly to zero between the switching distance and the cutoff distance. The potential that belongs to this force is also zero at the cutoff, and it is moved by a constant at distances below the switching distance. GROMACS recommends this setting for the CHARMM36 force field. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 52, entry vdw-modifier, option Force-switch, and p. 418, section 5.5.1 Non-bonded interactions, entry Modified non-bonded interactions.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>vdw-modifier=Force-switch</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">force switch</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002338"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>vdw-modifier=Force-switch</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002339 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002339">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000382"/>
+        <obo:IAO_0000115 xml:lang="en">A simulation control algorithm that adds to the energy or the pressure of a system an estimate of the van der Waals attraction beyond the cutoff distance. The estimate assumes that atoms beyond the cutoff are spread evenly. It is therefore less suited to systems with an interface, such as a membrane. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000116 xml:lang="en">Not the same as MOLSIM:000641 empirical dispersion correction, which adds the dispersion that a density functional leaves out.</obo:IAO_0000116>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 53, entry DispCorr, and pp. 456-457, section 5.5.9 Long Range Van der Waals interactions, and Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, p. 79, section 2.8 Long-range corrections. doi:10.1093/oso/9780198803195.001.0001</obo:IAO_0000119>
+        <obo:MOLSIM_002254>DispCorr</obo:MOLSIM_002254>
+        <obo:MOLSIM_002254>vdwmeth</obo:MOLSIM_002254>
+        <oboInOwl:hasRelatedSynonym xml:lang="en">tail correction</oboInOwl:hasRelatedSynonym>
+        <rdfs:label xml:lang="en">long-range dispersion correction</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002339"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>DispCorr</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002339"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>vdwmeth</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000217"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002340 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002340">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002339"/>
+        <obo:IAO_0000115 xml:lang="en">A long-range dispersion correction that is added to the potential energy. It is negative, because the attraction that was left out would lower the energy. It is usually small, but it can matter when the free energies of two systems are compared. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 456, section 5.5.9 Long Range Van der Waals interactions, entry Dispersion correction.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">energy dispersion correction</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002341 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002341">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002339"/>
+        <obo:IAO_0000115 xml:lang="en">A long-range dispersion correction that is added to the pressure. It is negative and can reach hundreds of bar in water. Without it, a simulation at constant pressure can settle at too low a density. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, pp. 456-457, section 5.5.9 Long Range Van der Waals interactions, entry Virial and pressure.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">pressure dispersion correction</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002342 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002342">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001774"/>
+        <obo:IAO_0000115 xml:lang="en">A momentum removal that takes away the movement of the center of mass, so that the system, or a group of its atoms, does not drift. With periodic boundaries, it is usually the only kind of overall motion that is removed. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 434, section 23.6.6 Molecular dynamics, entry nscm, and GROMACS Documentation, Release 2026.3, p. 46, entry comm-mode, option Linear.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>comm-mode=Linear</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">translational momentum removal</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002342"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>comm-mode=Linear</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002343 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002343">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001774"/>
+        <obo:IAO_0000115 xml:lang="en">A momentum removal that takes away the rotation of the system, or of a chosen group of atoms, around its center of mass. It is used for systems without periodic boundaries, such as a single molecule in vacuum. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 434, section 23.6.6 Molecular dynamics, entry nscm, and GROMACS Documentation, Release 2026.3, p. 46, entry comm-mode, option Angular, and p. 381, section 5.4.3 Molecular Dynamics, entry Kinetic energy and temperature.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>comm-mode=Angular</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">rotational momentum removal</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002343"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>comm-mode=Angular</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002344 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002344">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001375"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000039"/>
+                <owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/UO_0000219"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000004"/>
+                <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">An electronic property giving the sum of the electric charges of all atoms in a molecule or in a whole simulation system. For one molecule it is a whole number, for example −1 for an acetate ion. A simulation box is usually brought to zero by adding ions, because particle mesh Ewald can give errors for a box that carries a charge. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 310, section 15.2.2.35 netCharge, and p. 220, section 11.10.3 &amp;sebomd namelist variables, entry charge.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">net charge</rdfs:label>
+        <skos:closeMatch rdf:resource="http://edamontology.org/data_0845"/>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002347 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002347">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001164"/>
+        <obo:IAO_0000115 xml:lang="en">A simulation parameter giving the largest number of steps that an energy minimization may take. The minimization stops earlier when the forces on the atoms have become small enough. It is set as maxcyc in AMBER and as nsteps in GROMACS. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 434, section 23.6.5 Energy minimization, entry maxcyc, and GROMACS Documentation, Release 2026.3, p. 45, section 3.7 Molecular dynamics parameters (.mdp options), entry nsteps.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>maxcyc</obo:MOLSIM_002254>
+        <obo:MOLSIM_002254>nsteps</obo:MOLSIM_002254>
+        <oboInOwl:hasRelatedSynonym xml:lang="en">number of minimization steps</oboInOwl:hasRelatedSynonym>
+        <rdfs:label xml:lang="en">maximum number of minimization steps</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002347"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>maxcyc</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000217"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002347"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>nsteps</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002348 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002348">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002114"/>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000039"/>
+                <owl:allValuesFrom rdf:resource="http://purl.obolibrary.org/obo/UO_0000111"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <rdfs:subClassOf>
+            <owl:Restriction>
+                <owl:onProperty rdf:resource="http://purl.obolibrary.org/obo/IAO_0000004"/>
+                <owl:allValuesFrom rdf:resource="http://www.w3.org/2001/XMLSchema#decimal"/>
+            </owl:Restriction>
+        </rdfs:subClassOf>
+        <obo:IAO_0000115 xml:lang="en">A computational performance metric giving how much energy the computer uses to complete a simulation. It depends on the running time and on the power drawn by the processors, the memory and the cooling. It is the first number needed to estimate the carbon footprint of a simulation. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Lannelongue L., Grealey J. and Inouye M. Green Algorithms: Quantifying the Carbon Footprint of Computation. Adv. Sci. 8:2100707, 2021, section Experimental Section. doi:10.1002/advs.202100707</obo:IAO_0000119>
+        <oboInOwl:hasExactSynonym xml:lang="en">energy consumption</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">energy consumption of a run</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002349 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002349">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000447"/>
+        <obo:IAO_0000115 xml:lang="en">An identifier that the AlphaFold Protein Structure Database gives to one predicted protein structure. Most of them consist of the letters AF, the UniProt accession of the protein and a fragment number, for example AF-B3EWR1-F1. The structure behind it is a prediction and not an experimental result. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">RCSB Protein Data Bank, Computed Structure Models and RCSB.org. https://www.rcsb.org/docs/general-help/computed-structure-models-and-rcsborg, accessed 2026-12-24.</obo:IAO_0000119>
+        <oboInOwl:hasExactSynonym xml:lang="en">AlphaFold ID</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">AlphaFold DB ID</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002350 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002350">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000447"/>
+        <obo:IAO_0000115 xml:lang="en">An identifier that the PubChem Compound database gives to one unique chemical structure. It is a plain number, for example 311 for citric acid. Records sent in by different contributors share this number when their structure is the same. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Kim S. et al. PubChem Substance and Compound databases. Nucleic Acids Res. 44:D1202-D1213, 2016, section Introduction. doi:10.1093/nar/gkv951</obo:IAO_0000119>
+        <oboInOwl:hasExactSynonym xml:lang="en">PubChem Compound ID</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">PubChem CID</rdfs:label>
+        <skos:exactMatch rdf:resource="http://edamontology.org/data_1172"/>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002351 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002351">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002319"/>
+        <obo:IAO_0000115 xml:lang="en">A pressure scaling type in which the area of the box parallel to an interface is adjusted until the tension of that interface reaches a chosen value, while the box length across the interface follows the target pressure. It is used for systems with flat interfaces, such as a lipid bilayer in water. It is set as pcoupltype = surface-tension in GROMACS and through csurften in AMBER. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 57, section 3.7 Molecular dynamics parameters (.mdp options), entry pcoupltype, option surface-tension, and Amber 2026 Reference Manual, p. 439, section 23.6.8 Pressure regulation, entry csurften.</obo:IAO_0000119>
+        <obo:MOLSIM_002254>csurften</obo:MOLSIM_002254>
+        <obo:MOLSIM_002254>pcoupltype=surface-tension</obo:MOLSIM_002254>
+        <rdfs:label xml:lang="en">surface tension coupling</rdfs:label>
+    </owl:Class>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002351"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>csurften</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000217"/>
+    </owl:Axiom>
+    <owl:Axiom>
+        <owl:annotatedSource rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002351"/>
+        <owl:annotatedProperty rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002254"/>
+        <owl:annotatedTarget>pcoupltype=surface-tension</owl:annotatedTarget>
+        <dcterms:source rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000247"/>
+    </owl:Axiom>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002352 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002352">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001691"/>
+        <obo:IAO_0000115 xml:lang="en">An integration algorithm that finds the next positions of the atoms from their current positions, their positions one step earlier and the current forces, without using velocities. The velocities are calculated afterwards, when they are needed, for example for the temperature. Apart from rounding errors it gives the same path as the leapfrog and velocity Verlet methods. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Allen M.P. and Tildesley D.J. Computer Simulation of Liquids, 2nd edition. Oxford University Press, Oxford, 2017, pp. 101-103, section 3.2.1 The Verlet algorithm. doi:10.1093/oso/9780198803195.001.0001, and Schlick T. Molecular Modeling and Simulation: An Interdisciplinary Guide, 2nd edition. Springer, New York, 2010, pp. 448-450, section 13.4 The Verlet Algorithm. doi:10.1007/978-1-4419-6351-2</obo:IAO_0000119>
+        <oboInOwl:hasRelatedSynonym xml:lang="en">Verlet algorithm</oboInOwl:hasRelatedSynonym>
+        <oboInOwl:hasRelatedSynonym xml:lang="en">Verlet integrator</oboInOwl:hasRelatedSynonym>
+        <rdfs:label xml:lang="en">Störmer-Verlet integrator</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002353 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002353">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000049"/>
+        <obo:IAO_0000115 xml:lang="en">A constraint algorithm that corrects the atomic positions in repeated rounds, using an approximate matrix of the couplings between constraints that is calculated and inverted only once, before the first time step. This works because these couplings hardly change during a run. It can hold both bond lengths and bond angles fixed. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Eastman P. and Pande V.S. CCMA: A Robust, Parallelizable Constraint Method for Molecular Simulations. J. Chem. Theory Comput. 6:434-437, 2010, section Constant Constraint Matrix Approximation. doi:10.1021/ct900463w</obo:IAO_0000119>
+        <oboInOwl:hasExactSynonym xml:lang="en">constant constraint matrix approximation</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">CCMA algorithm</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002355 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002355">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000014"/>
+        <obo:IAO_0000115 xml:lang="en">A water model force field with four interaction points and a rigid shape, whose parameters were fitted automatically to measured properties of water and to theoretical reference data. The letters FB stand for ForceBalance, the fitting method. Its dielectric constant stays close to the measured one over a wide range of temperature and pressure. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Wang L.-P., Martinez T.J. and Pande V.S. Building force fields: an automatic, systematic, and reproducible approach. J. Phys. Chem. Lett. 5:1885-1891, 2014, pp. 1887-1888. doi:10.1021/jz500737m</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">TIP4P-FB</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002356 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002356">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001985"/>
+        <obo:IAO_0000115 xml:lang="en">A polarizable water model in which the oxygen atom and both hydrogen atoms each carry a point polarizability. The dipoles that arise on the atoms change with the surroundings, which fixed charges alone cannot show. It was published by Caldwell and Kollman in 1995. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Ponder J.W. and Case D.A. Force Fields for Protein Simulations. Adv. Protein Chem. 66:27-85, 2003, p. 53. doi:10.1016/S0065-3233(03)66002-X</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">POL3</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002357 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002357">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000770"/>
+        <obo:IAO_0000115 xml:lang="en">A flexible SPC water model made for path-integral molecular dynamics, a method that treats the atomic nuclei with quantum mechanics. SPC/Fw is the related model for classical dynamics. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 56, section 3.7 Solvents.</obo:IAO_0000119>
+        <oboInOwl:hasExactSynonym xml:lang="en">qSPC/Fw</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">q-SPC/Fw</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002358 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002358">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000009"/>
+        <obo:IAO_0000115 xml:lang="en">A protein force field that combines the backbone parameters of AMBER ff99SB with the newer side-chain parameters of AMBER ff14SB. It leaves out the small correction to the backbone that ff14SB also contains, which was fitted to measurements in water. The AMBER manual suggests it for the implicit solvent model GB-Neck2. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 36, section 3.1.1 The SB family of protein forcefields.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">AMBER ff14SBonlysc</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002359 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002359">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000009"/>
+        <obo:IAO_0000115 xml:lang="en">A protein force field made from AMBER ff99SB-ILDN by fitting torsion parameters again and slightly changing the van der Waals terms of the protein and the water. The aim was to describe folded and disordered proteins equally well with one set of parameters. It is used with its own water model, which was derived from TIP4P-D. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Robustelli P., Piana S. and Shaw D.E. Developing a molecular dynamics force field for both folded and disordered protein states. Proc. Natl. Acad. Sci. USA 115:E4758-E4766, 2018, section Introduction. doi:10.1073/pnas.1800690115</obo:IAO_0000119>
+        <oboInOwl:hasExactSynonym xml:lang="en">a99SB-disp</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">AMBER ff99SB-disp</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002360 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002360">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001499"/>
+        <obo:IAO_0000115 xml:lang="en">A force field parameter set for five modified amino acids, made for use with the AMBER ff14SB protein force field. The five are selenomethionine, azidophenylalanine, cyanophenylalanine, acetylated lysine and a residue that carries the spin label MTSL. Several of them serve as probes in fluorescence or electron paramagnetic resonance experiments. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 42, section 3.3.2 Other modified amino acids.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">ff14SB_modAA parameter set</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002361 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002361">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001499"/>
+        <obo:IAO_0000115 xml:lang="en">A force field parameter set for the same five modified amino acids as the set for AMBER ff14SB, adapted for use with the AMBER ff19SB protein force field. The simple backbone torsion terms are set to zero, and the energy correction map of leucine is used for all five residues instead. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 42, section 3.3.2 Other modified amino acids.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">ff19SB_modAA parameter set</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002362 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002362">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000011"/>
+        <obo:IAO_0000115 xml:lang="en">An RNA force field that extends AMBER OL3 with changed van der Waals parameters for the phosphate groups of the backbone. Together with the OPC water model it agrees better with NMR measurements on RNA pieces of four nucleotides. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, pp. 39-40, section 3.2.1 RNA.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">AMBER LJbb</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002363 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002363">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000011"/>
+        <obo:IAO_0000115 xml:lang="en">An RNA force field of the AMBER family whose torsion parameters for the backbone and for the bond between sugar and base were fitted together to energies from quantum chemical calculations. Earlier versions fitted these torsions one at a time. The name comes from Rochester, where the group that developed it works. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 40, section 3.2.1 RNA, and Aytenfisu A.H., Spasic A., Grossfield A., Stern H.A. and Mathews D.H. Revised RNA Dihedral Parameters for the Amber Force Field Improve RNA Molecular Dynamics. J. Chem. Theory Comput. 13:900-915, 2017, section Introduction. doi:10.1021/acs.jctc.6b00870</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">AMBER ROC</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002364 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002364">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000011"/>
+        <obo:IAO_0000115 xml:lang="en">An RNA force field that changes the charges, van der Waals terms and torsions of an earlier AMBER version, so that stacking and pairing of the bases are described better. It was tested together with the TIP4P-D water model on single strands, double helices, hairpins and riboswitches. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 40, section 3.2.1 RNA, and Tan D., Piana S., Dirks R.M. and Shaw D.E. RNA force field with accuracy comparable to state-of-the-art protein force fields. Proc. Natl. Acad. Sci. USA 115:E1346-E1355, 2018, section Introduction. doi:10.1073/pnas.1713027115</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">DE Shaw RNA force field</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002365 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002365">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000772"/>
+        <obo:IAO_0000115 xml:lang="en">A chemical entity-based force field for lignin, the aromatic polymer in the cell walls of plants, and for complexes of lignin with carbohydrates. Its parameters started from GAFF2 and were refined with quantum mechanical calculations. One version is meant to be combined with other AMBER force fields, and another is meant for lignin alone. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 50, section 3.5 Lignin.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">LignAmb25</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002366 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002366">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000736"/>
+        <obo:IAO_0000115 xml:lang="en">A coarse-grained force field in which one site stands for each amino acid residue and the water is not simulated as particles. It was developed for disordered proteins and for the way they gather into dense droplets. How strongly the residues attract each other was fitted to measurements on single protein chains. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Tesei G. and Lindorff-Larsen K. Improved predictions of phase behaviour of intrinsically disordered proteins by tuning the interaction range. Open Res. Europe 2:94, 2022, sections Abstract and 1 Introduction. doi:10.12688/openreseurope.14967.2</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">CALVADOS force field</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002367 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002367">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000160"/>
+        <obo:IAO_0000115 xml:lang="en">A molecular dynamics engine for general use, developed at Daresbury Laboratory in the United Kingdom. It can run in parallel on many processors. The current version is free software under the GNU Lesser General Public License. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">DL_POLY 5.3.0 documentation, page Welcome to DL_POLY Documentation!, section About. https://ccp5.gitlab.io/dl-poly/, accessed 2026-12-24.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">DL_POLY</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002368 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002368">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000160"/>
+        <obo:IAO_0000115 xml:lang="en">A molecular dynamics engine, written as a Python package, that simulates systems of particles on central and graphics processors. It can also run Monte Carlo simulations of hard particles. Many of its functions are made for research on soft matter, such as polymers and colloids. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">HOOMD-blue 7.2.2 documentation, home page. https://hoomd-blue.readthedocs.io/en/latest/, accessed 2026-12-24.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">HOOMD-blue</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002369 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002369">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_000160"/>
+        <obo:IAO_0000115 xml:lang="en">A molecular dynamics engine in AmberTools for force fields that go beyond fixed atomic charges, mainly AMOEBA. It is a variant of PMEMD that runs only on central processors. It does not support replica exchange or soft-core van der Waals interactions. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 17, section 1.1.2 Simulation programs, and p. 709, section 34.1 Introduction.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">gem.pmemd</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002370 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002370">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002041"/>
+        <obo:IAO_0000115 xml:lang="en">A molecular structure visualization tool with which a user can also build and edit molecules. It is open source and runs on several operating systems. It also prepares input files for quantum chemistry programs and shows their results. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Hanwell M.D., Curtis D.E., Lonie D.C., Vandermeersch T., Zurek E. and Hutchison G.R. Avogadro: an advanced semantic chemical editor, visualization, and analysis platform. J. Cheminform. 4:17, 2012, section Abstract. doi:10.1186/1758-2946-4-17</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">Avogadro</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002371 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002371">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_002041"/>
+        <obo:IAO_0000115 xml:lang="en">A molecular structure visualization tool that is the graphical interface of the modelling programs from Schrödinger. With it a user builds and changes structures, starts calculations and looks at their results. It is commercial software. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Schrödinger, Maestro 7.0 User Manual, 2005, p. 1, chapter 1 Maestro Overview.</obo:IAO_0000119>
+        <oboInOwl:hasExactSynonym xml:lang="en">Schrödinger Maestro</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">Maestro</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002372 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002372">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001569"/>
+        <obo:IAO_0000115 xml:lang="en">A utility script, written in Python, that summarizes the information in the output files of the programs sander and pmemd. It is part of the analysis programs that come with AMBER. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">Amber 2026 Reference Manual, p. 17, section 1.1.3 Analysis programs.</obo:IAO_0000119>
+        <rdfs:label xml:lang="en">mdout_analyzer.py</rdfs:label>
+    </owl:Class>
+    
+
+
+    <!-- http://purl.obolibrary.org/obo/MOLSIM_002373 -->
+
+    <owl:Class rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002373">
+        <rdfs:subClassOf rdf:resource="http://purl.obolibrary.org/obo/MOLSIM_001654"/>
+        <obo:IAO_0000115 xml:lang="en">An implementation of the message passing standard made by the company Intel and based on MPICH, another such implementation. Since version 5.0 the two follow the same rules for how a compiled program calls the library, so a program built with one of them can usually run with the other. Simulation programs such as GROMACS and LAMMPS can be built with it. (UNVERIFIED)</obo:IAO_0000115>
+        <obo:IAO_0000119 xml:lang="en">GROMACS Documentation, Release 2026.3, p. 10, section 2.3.3 Compiling with parallelization options, GPU-aware MPI support.</obo:IAO_0000119>
+        <obo:IAO_0000119 xml:lang="en">MPICH ABI Compatibility Initiative. https://www.mpich.org/abi/, accessed 2026-12-24.</obo:IAO_0000119>
+        <oboInOwl:hasExactSynonym xml:lang="en">Intel MPI Library</oboInOwl:hasExactSynonym>
+        <rdfs:label xml:lang="en">Intel MPI</rdfs:label>
     </owl:Class>
     
 
@@ -34430,6 +35289,8 @@ Within the Bayesian framework, use the posterior predictive p-value.</obo:IAO_00
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001443"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001530"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001973"/>
+            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002358"/>
+            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002359"/>
         </owl:members>
     </rdf:Description>
     <rdf:Description>
@@ -34491,6 +35352,7 @@ Within the Bayesian framework, use the posterior predictive p-value.</obo:IAO_00
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001491"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001493"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001985"/>
+            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002355"/>
         </owl:members>
     </rdf:Description>
     <rdf:Description>
@@ -35013,6 +35875,7 @@ Within the Bayesian framework, use the posterior predictive p-value.</obo:IAO_00
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001651"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001652"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001653"/>
+            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002372"/>
         </owl:members>
     </rdf:Description>
     <rdf:Description>
@@ -35489,6 +36352,8 @@ Within the Bayesian framework, use the posterior predictive p-value.</obo:IAO_00
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001933"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001934"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002040"/>
+            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002370"/>
+            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002371"/>
         </owl:members>
     </rdf:Description>
     <rdf:Description>
@@ -35615,6 +36480,9 @@ Within the Bayesian framework, use the posterior predictive p-value.</obo:IAO_00
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001935"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002043"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002064"/>
+            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002367"/>
+            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002368"/>
+            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002369"/>
         </owl:members>
     </rdf:Description>
     <rdf:Description>
@@ -35821,6 +36689,8 @@ Within the Bayesian framework, use the posterior predictive p-value.</obo:IAO_00
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001502"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001503"/>
             <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_001506"/>
+            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002360"/>
+            <rdf:Description rdf:about="http://purl.obolibrary.org/obo/MOLSIM_002361"/>
         </owl:members>
     </rdf:Description>
     <rdf:Description>
